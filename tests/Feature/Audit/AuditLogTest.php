@@ -227,15 +227,15 @@ class AuditLogTest extends TestCase
             $t->string('secret')->nullable();
         });
         $this->actingInTenant($this->a);
-        $n = AuditNote::create(['title' => 'eins', 'secret' => 's1']);
-        $n->update(['title' => 'zwei', 'secret' => 's2']);
+        $n = AuditNote::create(['title' => 'eins', 'secret' => 'GEHEIMWERT-EINS']);
+        $n->update(['title' => 'zwei', 'secret' => 'GEHEIMWERT-ZWEI']);
         $n->delete();
 
         $this->assertSame(['model.created', 'model.updated', 'model.deleted'], $this->events()->pluck('event')->all());
         $upd = $this->events('model.updated')->first();
         $this->assertSame(['title' => 'eins'], $upd->properties['old']);
         $this->assertSame(['title' => 'zwei'], $upd->properties['new']);
-        $this->assertStringNotContainsString('s1', json_encode($this->events()->toArray()));
+        $this->assertStringNotContainsString('GEHEIMWERT', json_encode($this->events()->toArray()));
     }
 
     public function test_aufbewahrungsfrist_loescht_nur_alte_eintraege_und_wird_protokolliert(): void

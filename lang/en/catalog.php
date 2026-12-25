@@ -20,4 +20,12 @@ return [
     'version_mismatch' => 'The type version does not belong to this model\'s device type.',
     'scope_range' => 'The end of the validity period must not be before its start.',
     'type_version_required' => 'Assign an approved type version first.',
+    'rule_interval_required' => 'Choose an interval type.',
+    'rule_time_required' => 'Enter the time interval (value and unit).',
+    'rule_counter_required' => 'Enter the counter field and counter interval.',
+    'rule_grid_needs_time' => 'Fixed grids are only possible for time-based rules.',
+    'rule_source_required' => 'A rule needs a source (kind and reference).',
+    'rule_tolerance_unit' => 'Enter the unit of the tolerance.',
+    'rule_tolerance_source' => 'A tolerance needs a source.',
+    'rule_country' => 'This country is not supported.',
 ];

@@ -5,6 +5,8 @@ namespace Tests\Isolation;
 use App\Enums\OrganizationScope;
 use App\Enums\ReleaseStatus;
 use App\Models\Brand;
+use App\Models\DeadlineRequirement;
+use App\Models\DeadlineRuleVersion;
 use App\Models\Department;
 use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
@@ -113,6 +115,8 @@ final class IsolationFixtures
                 return ['id' => $f->id, 'marker' => $f->label];
             },
             // Modell mit Entwurfsrevision 1 (ohne Typversion); „variant“ und „document“ gehören dazu. Die Revision für Freigabe-Proben hat eine freigegebene Typversion.
+            'requirement' => fn ($tenant) => self::requirement($tenant, true),
+            'rule' => fn ($tenant) => self::requirement($tenant, false),
             'model' => fn ($tenant) => self::model($tenant, 'model'),
             'variant' => fn ($tenant) => self::model($tenant, 'variant'),
             'revision' => fn ($tenant) => self::model($tenant, 'revision'),
@@ -148,6 +152,8 @@ final class IsolationFixtures
             'POST api/v1/catalog/device-type-versions/{version}/fields' => ['key' => 'k'.bin2hex(random_bytes(3)), 'type' => 'text', 'label' => 'Feld '.uniqid()],
             'POST api/v1/catalog/device-type-versions/{version}/validate' => ['values' => []],
             'PATCH api/v1/catalog/field-definitions/{field}' => ['label' => 'Neu '.uniqid()],
+            'PATCH api/v1/catalog/deadline-requirements/{requirement}' => ['name' => 'Umbenannt '.uniqid()],
+            'PATCH api/v1/catalog/deadline-rules/{rule}' => ['source_text' => 'Quelle '.uniqid()],
             'PATCH api/v1/catalog/models/{model}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/catalog/models/{model}/variants' => ['name' => 'Variante '.uniqid()],
             'PATCH api/v1/catalog/model-variants/{variant}' => ['name' => 'Neu '.uniqid()],
@@ -181,5 +187,21 @@ final class IsolationFixtures
             'document' => ['id' => $doc->id, 'marker' => $doc->title],
             default => ['id' => $model->id, 'marker' => $model->name],
         };
+    }
+
+    /** Fristenanforderung mit Version 1: freigegeben (für „neue Version ableiten“) oder als Entwurf (für Freigabe, Änderung, Löschen). */
+    private static function requirement(Tenant $tenant, bool $approved): array
+    {
+        $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+        $req = DeadlineRequirement::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'kind' => 'maintenance', 'name' => 'Fixture-Frist '.uniqid()]);
+        $v = DeadlineRuleVersion::query()->create([
+            'tenant_id' => $tenant->id, 'deadline_requirement_id' => $req->id, 'version' => 1, 'interval_type' => 'time', 'time_value' => 12, 'time_unit' => 'months',
+            'source_kind' => 'manufacturer', 'source_text' => 'Fixture-Quelle '.uniqid(),
+        ]);
+        if ($approved) {
+            $v->forceFill(['status' => ReleaseStatus::Approved])->save();
+        }
+
+        return ['id' => $approved ? $req->id : $v->id, 'marker' => $req->name];
     }
 }

@@ -20,4 +20,12 @@ return [
     'version_mismatch' => 'Tür sürümü bu modelin cihaz türüne ait değil.',
     'scope_range' => 'Geçerlilik süresinin sonu başlangıcından önce olamaz.',
     'type_version_required' => 'Önce onaylı bir tür sürümü atayın.',
+    'rule_interval_required' => 'Bir aralık türü seçin.',
+    'rule_time_required' => 'Zaman aralığını (değer ve birim) girin.',
+    'rule_counter_required' => 'Sayaç alanını ve sayaç aralığını girin.',
+    'rule_grid_needs_time' => 'Sabit ızgara yalnızca zamana dayalı kurallarda mümkündür.',
+    'rule_source_required' => 'Bir kural için kaynak (tür ve bilgi) gerekir.',
+    'rule_tolerance_unit' => 'Toleransın birimini girin.',
+    'rule_tolerance_source' => 'Tolerans için kaynak gerekir.',
+    'rule_country' => 'Bu ülke desteklenmiyor.',
 ];

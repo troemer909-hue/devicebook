@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
+use App\Http\Controllers\Api\V1\DeadlineRequirementController;
+use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
@@ -147,6 +149,19 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/catalog/model-revisions/{revision}/documents', [ModelRevisionController::class, 'storeDocument'])->middleware('can:catalog.manage');
         Route::patch('/catalog/model-documents/{document}', [ModelDocumentController::class, 'update'])->middleware('can:catalog.manage');
         Route::delete('/catalog/model-documents/{document}', [ModelDocumentController::class, 'destroy'])->middleware('can:catalog.manage');
+        // Fristenregeln (Anforderungen und versionierte Regeln)
+        Route::get('/catalog/deadline-requirements', [DeadlineRequirementController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/deadline-requirements', [DeadlineRequirementController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/deadline-requirements/{requirement}', [DeadlineRequirementController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/deadline-requirements/{requirement}', [DeadlineRequirementController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/deadline-requirements/{requirement}', [DeadlineRequirementController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/deadline-requirements/{requirement}/copy', [DeadlineRequirementController::class, 'copy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/deadline-requirements/{requirement}/versions', [DeadlineRequirementController::class, 'deriveVersion'])->middleware('can:catalog.manage');
+        Route::get('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/deadline-rules/{rule}/approve', [DeadlineRuleVersionController::class, 'approve'])->middleware('can:catalog.manage');
+        Route::post('/catalog/deadline-rules/{rule}/withdraw', [DeadlineRuleVersionController::class, 'withdraw'])->middleware('can:catalog.manage');
         // Standorte, Räume, Abteilungen
         Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
         Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');

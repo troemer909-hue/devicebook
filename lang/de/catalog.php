@@ -20,4 +20,12 @@ return [
     'version_mismatch' => 'Die Typversion gehört nicht zum Gerätetyp dieses Modells.',
     'scope_range' => 'Das Ende des Geltungszeitraums darf nicht vor dem Beginn liegen.',
     'type_version_required' => 'Ordnen Sie zuerst eine freigegebene Typversion zu.',
+    'rule_interval_required' => 'Wählen Sie eine Intervallart.',
+    'rule_time_required' => 'Geben Sie das Zeitintervall (Wert und Einheit) an.',
+    'rule_counter_required' => 'Geben Sie Zählerfeld und Zählerintervall an.',
+    'rule_grid_needs_time' => 'Feste Raster sind nur bei zeitbasierten Regeln möglich.',
+    'rule_source_required' => 'Eine Regel braucht eine Quelle (Art und Angabe).',
+    'rule_tolerance_unit' => 'Geben Sie die Einheit der Toleranz an.',
+    'rule_tolerance_source' => 'Eine Toleranz braucht eine Quelle.',
+    'rule_country' => 'Dieses Land wird nicht unterstützt.',
 ];

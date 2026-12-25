@@ -28,6 +28,6 @@ class SupportAccessRequested extends TemplatedMail
         return $mail
             ->line(__('support.mail.duration', ['minutes' => $this->minutes]))
             ->line(__('support.mail.hint'))
-            ->action(__('support.mail.action'), url('/settings/support'));
+            ->action(__('support.mail.action'), url('/support-zugriff'));
     }
 }

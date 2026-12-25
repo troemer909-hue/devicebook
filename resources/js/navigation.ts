@@ -22,6 +22,8 @@ export const NAVIGATION: NavItem[] = [
     { key: 'users', path: '/benutzer', permission: 'users.view' },
     { key: 'audit', path: '/protokoll', permission: 'audit.view' },
     { key: 'settings', path: '/einstellungen', permission: 'settings.view' },
+    { key: 'support', path: '/support-zugriff', permission: 'support.grant' },
+    { key: 'tenants', path: '/mandanten', permission: 'platform.manage_tenants' },
 ];
 
 export function visibleNavigation(can: (permission: string) => boolean, items: NavItem[] = NAVIGATION, ownOperation = false): NavItem[] {

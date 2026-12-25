@@ -14,7 +14,7 @@ export interface SessionUser {
     mfa_enabled: boolean;
     mfa_required: boolean;
     permissions: string[];
-    support_access: { until: string; reason?: string } | null;
+    support_access: { until: string; reason?: string; grant_id?: string; tenant?: { id: string; name: string | null } } | null;
 }
 
 type UserEnvelope = { data: SessionUser };
@@ -97,6 +97,15 @@ export const useAuthStore = defineStore('auth', {
         async disableMfa(password: string): Promise<void> {
             await api('DELETE', '/api/v1/auth/mfa', { password });
             await this.fetchMe();
+        },
+        /** Support-Zugriff betreten (Plattformverwaltung); danach Sitzung neu laden. */
+        async enterSupport(tenantId: string, grantId: string): Promise<void> {
+            await api('POST', '/api/v1/platform/support-access/enter', { tenant_id: tenantId, grant_id: grantId });
+            await this.fetchMe();
+        },
+        async leaveSupport(): Promise<void> {
+            const res = await api<{ data: SessionUser }>('POST', '/api/v1/platform/support-access/leave');
+            this.applyUser(res.data);
         },
         async logout(): Promise<void> {
             try {

@@ -19,3 +19,8 @@
 - **Benutzer** (`/benutzer`, `users.view`): Liste mit Rolle, Status und Kunden; mit `users.manage` einladen, Rolle ändern, Zuständigkeit ändern, sperren/entsperren. Angeboten werden nur vergebbare Rollen; „Alle Kunden“ nur mit eigenem Zugriff auf alle. Serverablehnungen erscheinen als Hinweis, Prüffehler am Feld.
 - **Kunden** (`/kunden`, `organizations.view`): Liste, Anlegen/Bearbeiten (`organizations.manage`), Details mit zuständigen Benutzern, Kundenadministrator einladen, Löschen nach Bestätigung. Im Eigenbetrieb entfallen Anlegen und Löschen, und der Menüpunkt wird ausgeblendet (`NavItem.hideInOwnOperation`).
 - Jede Seite kennt Lade-, Leer- und Fehlerzustand. Die Oberfläche blendet nur aus, die Durchsetzung liegt im Backend.
+
+## Support-Zugriff und Mandantenliste in der Oberfläche
+- **Support-Zugriff** (`/support-zugriff`, `support.grant`, Mandantenadministrator): Anfragen der Plattformverwaltung mit Grund, Ticket und Dauer; Freigeben (Dauer kürzbar), Ablehnen, Widerrufen. Die E-Mail „Anfrage: Support-Zugriff“ verlinkt hierher.
+- **Mandanten** (`/mandanten`, `platform.manage_tenants`, nur Plattformverwaltung): Liste mit Status, Betriebsart und Lizenz; Anlegen mit erstem Administrator, Lizenz zuweisen, sperren/entsperren, Support anfragen und eine freigegebene Anfrage betreten. Es werden nur Verwaltungsdaten angezeigt.
+- **Hinweisleiste**: zeigt Mandant und Ende des Zugriffs; die Plattformverwaltung kann den Zugriff mit „Beenden“ sofort verlassen.

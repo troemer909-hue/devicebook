@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router';
 import { api, ApiError } from '../../api/client';
 import { useAuthStore } from '../../stores/auth';
 import { useToastStore } from '../../stores/toast';
+import CatalogNav from '../../components/catalog/CatalogNav.vue';
 import UiButton from '../../components/ui/UiButton.vue';
 import UiDialog from '../../components/ui/UiDialog.vue';
 import UiEmptyState from '../../components/ui/UiEmptyState.vue';
@@ -103,6 +104,7 @@ async function copy(r: TypeRow) {
                 <UiButton v-if="canManage" variant="primary" data-test="create" @click="openCreate">{{ t('deviceTypes.create') }}</UiButton>
             </template>
         </UiPageHeader>
+        <CatalogNav active="types" />
 
         <p v-if="loading" role="status" class="text-[var(--muted)]">{{ t('common.loading') }}</p>
         <div v-else-if="failed" role="alert" class="flex items-center gap-3">

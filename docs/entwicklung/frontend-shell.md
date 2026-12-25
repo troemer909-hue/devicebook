@@ -30,3 +30,9 @@
 - **Editor** `/katalog/typen/:id`: Versionswahl, Freigeben, Zurückziehen, neue Version ableiten (nur ohne Entwurf), Entwurf löschen. Im Entwurf lassen sich Quelle, Hinweise, Feldgruppen und Felder pflegen; freigegebene und globale Versionen sind nur lesbar (Hinweistext). Feldeditor mit Schlüssel, Typ, Bezeichnung, Einheit, Gruppe, Pflicht, Filter-/Durchsuchbarkeit, Sichtbarkeit, Auswahlwerten (eine Zeile je Wert, `wert | Bezeichnung`) und typabhängigen Regeln. Reihenfolge der Felder per Ziehen oder mit den Pfeiltasten, Gruppen per Pfeiltasten.
 - **Vorschau:** `components/catalog/DynamicFieldForm.vue` baut aus Gruppen und Feldern das Formular (Eingabeelement je Feldtyp); „Eingaben prüfen“ nutzt den Probelauf der API (`…/validate`). Dieselbe Komponente dient später dem Geräteformular (DB-039).
 - Die Eingabesprache der Bezeichnungen ist die Sprache des angemeldeten Benutzers (`content_language`).
+
+## Gerätekatalog (DB-041)
+
+- **Seiten:** `/katalog` (Modelle, mit Suche am Server und Herstellerfilter), `/katalog/modelle/:id` (Detail), `/katalog/hersteller` (Hersteller mit Marken), `/katalog/kategorien`, `/katalog/typen` (Gerätetypen aus DB-038). Die Reiter kommen aus `CatalogNav`.
+- **Global/eigen:** Globale Einträge tragen die Kennzeichnung „Global“ und sind schreibgeschützt; angeboten wird nur „Kopie ableiten“ (bei Modellen samt Varianten und letzter Revision als Entwurf).
+- **Modelldetail:** Revisionsauswahl mit Freigabestatus, Geltungsbereich, technische Daten über `DynamicFieldForm` (gegen die zugeordnete Typversion), Herstellerdokumente (Metadaten). Freigegebene und zurückgezogene Revisionen sind gesperrt (Formular deaktiviert); „Neue Revision ableiten“ nur ohne offenen Entwurf.

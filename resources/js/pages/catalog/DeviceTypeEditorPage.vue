@@ -117,7 +117,7 @@ async function removeType() {
     try {
         await api('DELETE', `/api/v1/catalog/device-types/${type.value!.id}`);
         toast.push(t('deviceTypes.deleted'), 'ok');
-        await router.push({ name: 'catalog' });
+        await router.push({ name: 'device-types' });
     } catch (e) {
         toast.push(messageFor(e), 'error');
         removing.value = false;
@@ -246,7 +246,7 @@ const visibilityOptions = computed(() => [{ value: 'customer_visible', label: t(
         <template v-else>
             <UiPageHeader :title="type.name" :subtitle="type.is_global ? t('deviceTypes.globalHint') : t('deviceTypes.ownHint')">
                 <template #actions>
-                    <UiButton data-test="back" @click="router.push({ name: 'catalog' })">{{ t('deviceTypes.back') }}</UiButton>
+                    <UiButton data-test="back" @click="router.push({ name: 'device-types' })">{{ t('deviceTypes.back') }}</UiButton>
                     <UiButton v-if="canManage && type.editable" variant="danger" data-test="delete-type" @click="removing = true">{{ t('common.delete') }}</UiButton>
                 </template>
             </UiPageHeader>

@@ -3,7 +3,10 @@
 namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
+use App\Models\Brand;
 use App\Models\Department;
+use App\Models\DeviceCategory;
+use App\Models\Manufacturer;
 use App\Models\Organization;
 use App\Models\Site;
 use App\Models\SiteRoom;
@@ -57,6 +60,22 @@ final class IsolationFixtures
 
                 return ['id' => $department->id, 'marker' => $department->name];
             },
+            'manufacturer' => function ($tenant) {
+                $m = Manufacturer::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Hersteller '.uniqid()]);
+
+                return ['id' => $m->id, 'marker' => $m->name];
+            },
+            'brand' => function ($tenant) {
+                $m = Manufacturer::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Hersteller '.uniqid()]);
+                $b = Brand::query()->create(['tenant_id' => $tenant->id, 'manufacturer_id' => $m->id, 'name' => 'Fixture-Marke '.uniqid()]);
+
+                return ['id' => $b->id, 'marker' => $b->name];
+            },
+            'category' => function ($tenant) {
+                $c = DeviceCategory::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Kategorie '.uniqid()]);
+
+                return ['id' => $c->id, 'marker' => $c->name];
+            },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -82,6 +101,7 @@ final class IsolationFixtures
             'PATCH api/v1/sites/{site}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/sites/{site}/rooms', 'POST api/v1/sites/{site}/departments', 'PATCH api/v1/rooms/{room}', 'PATCH api/v1/departments/{department}' => ['name' => 'Neu '.uniqid()],
             'PUT api/v1/sites/{site}/responsibles' => ['user_ids' => []],
+            'PATCH api/v1/catalog/manufacturers/{manufacturer}', 'PATCH api/v1/catalog/brands/{brand}', 'PATCH api/v1/catalog/categories/{category}' => ['name' => 'Umbenannt '.uniqid()],
             'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],

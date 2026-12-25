@@ -6,6 +6,8 @@ return [
     'users_manage' => 'Управление пользователями',
     'organizations_view' => 'Просмотр заказчиков',
     'organizations_manage' => 'Управление заказчиками',
+    'catalog_view' => 'Просмотр каталога',
+    'catalog_manage' => 'Ведение каталога',
     'sites_view' => 'Просмотр объектов',
     'sites_manage' => 'Управление объектами',
     'sites_view_all' => 'Видеть все объекты заказчика',

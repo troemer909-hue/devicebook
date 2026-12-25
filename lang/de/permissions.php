@@ -6,6 +6,8 @@ return [
     'users_manage' => 'Benutzer verwalten',
     'organizations_view' => 'Kunden ansehen',
     'organizations_manage' => 'Kunden verwalten',
+    'catalog_view' => 'Katalog ansehen',
+    'catalog_manage' => 'Katalog pflegen',
     'sites_view' => 'Standorte ansehen',
     'sites_manage' => 'Standorte verwalten',
     'sites_view_all' => 'Alle Standorte des Kunden sehen',

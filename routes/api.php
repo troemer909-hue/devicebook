@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\DepartmentController;
+use App\Http\Controllers\Api\V1\DeviceCategoryController;
+use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
@@ -78,6 +81,25 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::put('/users/{user}/role', [UserController::class, 'changeRole'])->middleware('can:users.manage');
         Route::post('/users/{user}/disable', [UserController::class, 'disable'])->middleware('can:users.manage');
         Route::post('/users/{user}/enable', [UserController::class, 'enable'])->middleware('can:users.manage');
+        // Katalog: Hersteller, Marken, Kategorien (global oder mandanteneigen)
+        Route::get('/catalog/manufacturers', [ManufacturerController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/manufacturers', [ManufacturerController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/manufacturers/{manufacturer}', [ManufacturerController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/manufacturers/{manufacturer}', [ManufacturerController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/manufacturers/{manufacturer}', [ManufacturerController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/manufacturers/{manufacturer}/copy', [ManufacturerController::class, 'copy'])->middleware('can:catalog.manage');
+        Route::get('/catalog/brands', [BrandController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/brands', [BrandController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/brands/{brand}', [BrandController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/brands/{brand}', [BrandController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/brands/{brand}', [BrandController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/brands/{brand}/copy', [BrandController::class, 'copy'])->middleware('can:catalog.manage');
+        Route::get('/catalog/categories', [DeviceCategoryController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/categories', [DeviceCategoryController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/categories/{category}', [DeviceCategoryController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/categories/{category}', [DeviceCategoryController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/categories/{category}', [DeviceCategoryController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/categories/{category}/copy', [DeviceCategoryController::class, 'copy'])->middleware('can:catalog.manage');
         // Standorte, Räume, Abteilungen
         Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
         Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');

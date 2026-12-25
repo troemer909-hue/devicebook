@@ -5,6 +5,7 @@ namespace Tests\Isolation;
 use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
+use Tests\Feature\Catalog\CatalogTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -21,6 +22,7 @@ use Tests\Feature\Users\UserManagementTest;
  *  - probe:   Pfadparameter; IsolationSuiteTest probt automatisch mit fremdem Mandanten und fremdem Kunden
  *  - platform: Pfadparameter nur für die Plattformverwaltung; die Probe prüft, dass Mandantenbenutzer (jeder Mandant) abgewiesen werden,
  *             der Nachweis (Testmethode) zeigt das Verhalten für Plattformadministratoren
+ *  - tenant:  wie probe, aber für mandantsweite Daten ohne Kundenbezug (Katalog): geprobt wird nur mit einem fremden Mandanten
  *  - list:    Liste ohne ID; Nachweis = Testmethode, die fremde Mandanten/Kunden aus der Liste ausschließt
  *
  * Neue Route → Eintrag ergänzen (und den Nachweis schreiben). Format des Schlüssels: "METHODE uri".
@@ -97,6 +99,24 @@ final class IsolationCatalog
             'POST api/v1/sites/{site}/departments' => ['type' => 'probe'],
             'PATCH api/v1/departments/{department}' => ['type' => 'probe'],
             'DELETE api/v1/departments/{department}' => ['type' => 'probe'],
+            'GET api/v1/catalog/manufacturers' => ['type' => 'list', 'test' => CatalogTest::class.'::test_liste_zeigt_globale_und_eigene_eintraege_aber_keine_fremden'],
+            'POST api/v1/catalog/manufacturers' => ['type' => 'self', 'test' => CatalogTest::class.'::test_eintraege_anlegen_aendern_loeschen'],
+            'GET api/v1/catalog/manufacturers/{manufacturer}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/manufacturers/{manufacturer}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/manufacturers/{manufacturer}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/manufacturers/{manufacturer}/copy' => ['type' => 'tenant'],
+            'GET api/v1/catalog/brands' => ['type' => 'list', 'test' => CatalogTest::class.'::test_liste_zeigt_globale_und_eigene_eintraege_aber_keine_fremden'],
+            'POST api/v1/catalog/brands' => ['type' => 'self', 'test' => CatalogTest::class.'::test_eintraege_anlegen_aendern_loeschen'],
+            'GET api/v1/catalog/brands/{brand}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/brands/{brand}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/brands/{brand}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/brands/{brand}/copy' => ['type' => 'tenant'],
+            'GET api/v1/catalog/categories' => ['type' => 'list', 'test' => CatalogTest::class.'::test_liste_zeigt_globale_und_eigene_eintraege_aber_keine_fremden'],
+            'POST api/v1/catalog/categories' => ['type' => 'self', 'test' => CatalogTest::class.'::test_eintraege_anlegen_aendern_loeschen'],
+            'GET api/v1/catalog/categories/{category}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/categories/{category}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/categories/{category}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/categories/{category}/copy' => ['type' => 'tenant'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

@@ -6,6 +6,8 @@ return [
     'users_manage' => 'Kullanıcıları yönet',
     'organizations_view' => 'Müşterileri görüntüle',
     'organizations_manage' => 'Müşterileri yönet',
+    'catalog_view' => 'Kataloğu görüntüle',
+    'catalog_manage' => 'Kataloğu yönet',
     'sites_view' => 'Konumları görüntüle',
     'sites_manage' => 'Konumları yönet',
     'sites_view_all' => 'Müşterinin tüm konumlarını gör',

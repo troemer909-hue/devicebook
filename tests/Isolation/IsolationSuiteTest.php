@@ -42,7 +42,7 @@ class IsolationSuiteTest extends TestCase
     public function test_eintraege_sind_vollstaendig_und_nachweise_existieren(): void
     {
         foreach (IsolationCatalog::entries() as $key => $e) {
-            $this->assertContains($e['type'], ['public', 'self', 'probe', 'list', 'platform'], $key);
+            $this->assertContains($e['type'], ['public', 'self', 'probe', 'list', 'platform', 'tenant'], $key);
             if ($e['type'] === 'public') {
                 $this->assertNotEmpty($e['reason'] ?? '', "$key braucht eine Begründung");
             }
@@ -62,7 +62,7 @@ class IsolationSuiteTest extends TestCase
                 continue;
             }
             foreach (array_diff($route->methods(), ['HEAD']) as $m) {
-                $this->assertContains(IsolationCatalog::entries()["$m {$route->uri()}"]['type'] ?? null, ['probe', 'platform'], "$m {$route->uri()} hat Pfadparameter und muss Typ probe oder platform haben");
+                $this->assertContains(IsolationCatalog::entries()["$m {$route->uri()}"]['type'] ?? null, ['probe', 'platform', 'tenant'], "$m {$route->uri()} hat Pfadparameter und muss Typ probe oder platform haben");
             }
             foreach ($route->parameterNames() as $p) {
                 $this->assertArrayHasKey($p, IsolationFixtures::creators(), "Fixture für Parameter {{$p}} fehlt");
@@ -122,7 +122,7 @@ class IsolationSuiteTest extends TestCase
         $attackers = ['Mandant B' => $mk($b, SystemRole::TenantAdmin, null), 'Kunde A2' => $mk($a, SystemRole::CustomerAdmin, $a2)];
         $owner = $mk($a, SystemRole::TenantAdmin, null);
 
-        $probeKeys = array_keys(array_filter(IsolationCatalog::entries(), fn ($e) => $e['type'] === 'probe'));
+        $probeKeys = array_keys(array_filter(IsolationCatalog::entries(), fn ($e) => in_array($e['type'], ['probe', 'tenant'], true)));
         $this->assertNotEmpty($probeKeys);
         $violations = [];
         $call = fn (User $u, array $body = []) => function (string $method, string $uri) use ($u, $body) {
@@ -147,7 +147,9 @@ class IsolationSuiteTest extends TestCase
                 $markers[] = $made['marker'];
             }
             $body = IsolationFixtures::payload($key, $ids, $a1);
-            foreach ($attackers as $label => $attacker) {
+            // Typ „tenant“: mandantsweite Daten ohne Kundenbezug (z. B. Katalog) – Kunden desselben Mandanten dürfen lesen, nur fremde Mandanten nicht
+            $who = IsolationCatalog::entries()[$key]['type'] === 'tenant' ? ['Mandant B' => $attackers['Mandant B']] : $attackers;
+            foreach ($who as $label => $attacker) {
                 $violations = array_merge($violations, IsolationProbe::violations($route, $method, $ids, $markers, $call($attacker, $body), $label));
             }
             // Gegenprobe: der berechtigte Eigentümer erreicht die Route (die Probe scheitert also nicht an einem falschen Aufruf)

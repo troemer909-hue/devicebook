@@ -28,6 +28,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Katalog: Hersteller, Marken, Kategorien (später auch Gerätetypen und Modelle)
+        'catalog' => [
+            'permissions' => ['view', 'manage'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage'],
+                'customer_admin' => ['view'],
+                'site_manager' => ['view'],
+                'employee' => ['view'],
+                'technician' => ['view'],
+                'service_lead' => ['view', 'manage'],
+                'read_only' => ['view'],
+            ],
+        ],
         // Standorte, Räume, Abteilungen. view_all = alle Standorte des Kunden; ohne view_all nur Standorte, für die man verantwortlich ist
         'sites' => [
             'permissions' => ['view', 'manage', 'view_all'],

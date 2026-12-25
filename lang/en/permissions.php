@@ -6,6 +6,8 @@ return [
     'users_manage' => 'Manage users',
     'organizations_view' => 'View customers',
     'organizations_manage' => 'Manage customers',
+    'catalog_view' => 'View catalog',
+    'catalog_manage' => 'Manage catalog',
     'sites_view' => 'View sites',
     'sites_manage' => 'Manage sites',
     'sites_view_all' => 'See all sites of the customer',

@@ -126,11 +126,11 @@ class LabelTest extends TestCase
 
     private function skipWithoutDecoder(): void
     {
-        if (trim((string) shell_exec('command -v pdftoppm; python3 -c "import zxingcpp" 2>&1 && echo ok')) === '') {
-            $this->markTestSkipped('pdftoppm/zxingcpp nicht verfügbar');
+        if (trim((string) shell_exec('command -v pdftoppm 2>/dev/null')) === '') {
+            $this->markTestSkipped('pdftoppm nicht verfügbar');
         }
-        if (! str_contains((string) shell_exec('python3 -c "import zxingcpp; print(1)" 2>&1'), '1')) {
-            $this->markTestSkipped('QR-Dekoder (zxing-cpp) nicht verfügbar');
+        if (trim((string) shell_exec('python3 -c "import zxingcpp, PIL; print(1)" 2>/dev/null')) !== '1') {
+            $this->markTestSkipped('QR-Dekoder (zxing-cpp, pillow) nicht verfügbar');
         }
     }
 

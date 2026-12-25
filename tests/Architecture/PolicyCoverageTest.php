@@ -2,6 +2,7 @@
 
 namespace Tests\Architecture;
 
+use App\Models\ArchivedFieldValue;
 use App\Models\DeviceFieldIndex;
 use App\Models\Role;
 use App\Models\UserOrganization;
@@ -28,6 +29,7 @@ class PolicyCoverageTest extends TestCase
         UserOrganization::class,
         UserSession::class,
         DeviceFieldIndex::class, // interner Index (ADR 0001), keine eigene API; Zugriff nur über das Gerätemodul
+        ArchivedFieldValue::class, // nur anfügbares Archiv der Typmigration, kein eigener Endpunkt
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

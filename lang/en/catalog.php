@@ -28,4 +28,5 @@ return [
     'rule_tolerance_unit' => 'Enter the unit of the tolerance.',
     'rule_tolerance_source' => 'A tolerance needs a source.',
     'rule_country' => 'This country is not supported.',
+    'migration_target_not_approved' => 'The target version must be approved (a dry run is also possible for a draft).',
 ];

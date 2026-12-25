@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\V1\ResponsibilityController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
+use App\Http\Controllers\Api\V1\TypeMigrationController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -162,6 +163,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::delete('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'destroy'])->middleware('can:catalog.manage');
         Route::post('/catalog/deadline-rules/{rule}/approve', [DeadlineRuleVersionController::class, 'approve'])->middleware('can:catalog.manage');
         Route::post('/catalog/deadline-rules/{rule}/withdraw', [DeadlineRuleVersionController::class, 'withdraw'])->middleware('can:catalog.manage');
+        // Migration von Geräten auf neue Typversionen (Probelauf, Ausführung, Bericht)
+        Route::post('/catalog/device-type-versions/{version}/migrations', [TypeMigrationController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/type-migrations', [TypeMigrationController::class, 'index'])->middleware('can:catalog.view');
+        Route::get('/catalog/type-migrations/{run}', [TypeMigrationController::class, 'show'])->middleware('can:catalog.view');
+        Route::get('/catalog/type-migrations/{run}/export', [TypeMigrationController::class, 'export'])->middleware('can:catalog.view');
         // Standorte, Räume, Abteilungen
         Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
         Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');

@@ -9,6 +9,7 @@ use Tests\Feature\Catalog\CatalogTest;
 use Tests\Feature\Catalog\DeadlineRuleTest;
 use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Catalog\ModelCatalogTest;
+use Tests\Feature\Catalog\TypeMigrationTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -169,6 +170,10 @@ final class IsolationCatalog
             'DELETE api/v1/catalog/deadline-rules/{rule}' => ['type' => 'tenant'],
             'POST api/v1/catalog/deadline-rules/{rule}/approve' => ['type' => 'tenant'],
             'POST api/v1/catalog/deadline-rules/{rule}/withdraw' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/migrations' => ['type' => 'tenant'],
+            'GET api/v1/catalog/type-migrations' => ['type' => 'list', 'test' => TypeMigrationTest::class.'::test_liste_und_mandantentrennung'],
+            'GET api/v1/catalog/type-migrations/{run}' => ['type' => 'tenant'],
+            'GET api/v1/catalog/type-migrations/{run}/export' => ['type' => 'tenant'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

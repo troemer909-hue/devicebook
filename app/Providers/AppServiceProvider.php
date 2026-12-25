@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Audit\AuditEvent;
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
+use App\Catalog\Migration\DeviceValueStore;
+use App\Catalog\Migration\EmptyDeviceValueStore;
 use App\Models\Brand;
 use App\Models\DeadlineRequirement;
 use App\Models\DeadlineRuleVersion;
@@ -27,6 +29,7 @@ use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
 use App\Models\TenantModule;
 use App\Models\TenantSetting;
+use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Modules\LicenseService;
 use App\Modules\ModuleManager;
@@ -54,6 +57,7 @@ use App\Policies\SupportAccessGrantPolicy;
 use App\Policies\TenantModulePolicy;
 use App\Policies\TenantPolicy;
 use App\Policies\TenantSettingPolicy;
+use App\Policies\TypeMigrationRunPolicy;
 use App\Policies\UserPolicy;
 use App\Tenancy\SupportAccessContext;
 use App\Tenancy\TenantAwareUserProvider;
@@ -73,6 +77,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TenantContext::class);
+        $this->app->bind(DeviceValueStore::class, EmptyDeviceValueStore::class); // bis zur Geräteakte (DB-047)
 
         // Alle Manifeste: Kernmodule aus config/modules.php (core) und optionale Module (manifests)
         $this->app->singleton(ModuleRegistry::class, function ($app) {
@@ -131,6 +136,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(FieldDefinition::class, FieldDefinitionPolicy::class);
         Gate::policy(DeadlineRequirement::class, DeadlineRequirementPolicy::class);
         Gate::policy(DeadlineRuleVersion::class, DeadlineRuleVersionPolicy::class);
+        Gate::policy(TypeMigrationRun::class, TypeMigrationRunPolicy::class);
         Gate::policy(Site::class, SitePolicy::class);
         Gate::policy(SiteRoom::class, SiteRoomPolicy::class);
         Gate::policy(Department::class, DepartmentPolicy::class);

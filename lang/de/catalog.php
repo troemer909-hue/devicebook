@@ -28,4 +28,5 @@ return [
     'rule_tolerance_unit' => 'Geben Sie die Einheit der Toleranz an.',
     'rule_tolerance_source' => 'Eine Toleranz braucht eine Quelle.',
     'rule_country' => 'Dieses Land wird nicht unterstützt.',
+    'migration_target_not_approved' => 'Die Zielversion muss freigegeben sein (ein Probelauf ist auch für einen Entwurf möglich).',
 ];

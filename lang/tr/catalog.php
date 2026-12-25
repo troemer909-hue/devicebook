@@ -28,4 +28,5 @@ return [
     'rule_tolerance_unit' => 'Toleransın birimini girin.',
     'rule_tolerance_source' => 'Tolerans için kaynak gerekir.',
     'rule_country' => 'Bu ülke desteklenmiyor.',
+    'migration_target_not_approved' => 'Hedef sürüm onaylı olmalıdır (taslak için deneme çalıştırması da yapılabilir).',
 ];

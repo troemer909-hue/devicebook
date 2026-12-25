@@ -23,6 +23,7 @@ use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
+use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
 
@@ -115,6 +116,13 @@ final class IsolationFixtures
                 return ['id' => $f->id, 'marker' => $f->label];
             },
             // Modell mit Entwurfsrevision 1 (ohne Typversion); „variant“ und „document“ gehören dazu. Die Revision für Freigabe-Proben hat eine freigegebene Typversion.
+            'run' => function ($tenant) {
+                $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                $v = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1]);
+                $r = TypeMigrationRun::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'target_version_id' => $v->id, 'mode' => 'dry_run', 'status' => 'done', 'report' => [], 'initiated_by_name' => 'Fixture-Person '.uniqid()]);
+
+                return ['id' => $r->id, 'marker' => $r->initiated_by_name];
+            },
             'requirement' => fn ($tenant) => self::requirement($tenant, true),
             'rule' => fn ($tenant) => self::requirement($tenant, false),
             'model' => fn ($tenant) => self::model($tenant, 'model'),
@@ -152,6 +160,7 @@ final class IsolationFixtures
             'POST api/v1/catalog/device-type-versions/{version}/fields' => ['key' => 'k'.bin2hex(random_bytes(3)), 'type' => 'text', 'label' => 'Feld '.uniqid()],
             'POST api/v1/catalog/device-type-versions/{version}/validate' => ['values' => []],
             'PATCH api/v1/catalog/field-definitions/{field}' => ['label' => 'Neu '.uniqid()],
+            'POST api/v1/catalog/device-type-versions/{version}/migrations' => ['mode' => 'dry_run'],
             'PATCH api/v1/catalog/deadline-requirements/{requirement}' => ['name' => 'Umbenannt '.uniqid()],
             'PATCH api/v1/catalog/deadline-rules/{rule}' => ['source_text' => 'Quelle '.uniqid()],
             'PATCH api/v1/catalog/models/{model}' => ['name' => 'Umbenannt '.uniqid()],

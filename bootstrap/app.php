@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\DeclareAccess;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetRequestLocale;
 use App\Http\Middleware\SetTenantContext;
 use Illuminate\Foundation\Application;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        $middleware->append(SecurityHeaders::class);
         // Der Mandantenkontext muss vor der Routenmodell-Bindung stehen, sonst scheitert jede {parameter}-Route.
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: SetTenantContext::class);
         $middleware->api(append: [SetRequestLocale::class]);

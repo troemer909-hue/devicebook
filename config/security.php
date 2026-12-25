@@ -18,4 +18,19 @@ return [
     'password' => [
         'min_length' => 12,
     ],
+    // Ratenbegrenzung je Minute (Konzept 17.1). Treffer liefern HTTP 429 mit Retry-After.
+    'rate_limits' => [
+        'login' => (int) env('RATE_LIMIT_LOGIN', 10),               // je E-Mail-Adresse und IP
+        'password_reset' => (int) env('RATE_LIMIT_PASSWORD_RESET', 5), // je IP
+        'mfa' => (int) env('RATE_LIMIT_MFA', 10),                   // je Sitzung und IP
+        'api' => (int) env('RATE_LIMIT_API', 120),                  // je Benutzer (sonst IP), alle /api/v1-Routen
+        'qr' => (int) env('RATE_LIMIT_QR', 30),                     // QR-Auflösung je IP (Route folgt mit dem Gerätemodul)
+    ],
+    // HTTP-Sicherheitsheader (nur HSTS ist umgebungsabhängig)
+    'headers' => [
+        'hsts' => (bool) env('SECURITY_HSTS', env('APP_ENV') === 'production'),
+        'hsts_max_age' => 31536000,
+    ],
+    // Erlaubte fremde Ursprünge für API-Aufrufe (leer = nur gleicher Ursprung, die SPA wird vom selben Server ausgeliefert)
+    'cors_origins' => array_values(array_filter(array_map('trim', explode(',', (string) env('CORS_ALLOWED_ORIGINS', ''))))),
 ];

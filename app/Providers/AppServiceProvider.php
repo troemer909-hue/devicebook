@@ -57,8 +57,12 @@ class AppServiceProvider extends ServiceProvider
 
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by(mb_strtolower((string) $request->input('email')).'|'.$request->ip()));
-        RateLimiter::for('mfa', fn (Request $request) => Limit::perMinute(10)->by(($request->hasSession() ? $request->session()->getId() : '').'|'.$request->ip()));
-        RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute((int) config('security.rate_limits.login'))->by(mb_strtolower((string) $request->input('email')).'|'.$request->ip()));
+        RateLimiter::for('mfa', fn (Request $request) => Limit::perMinute((int) config('security.rate_limits.mfa'))->by(($request->hasSession() ? $request->session()->getId() : '').'|'.$request->ip()));
+        RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute((int) config('security.rate_limits.password_reset'))->by($request->ip()));
+        // Allgemeine Grenze für die API: je angemeldetem Benutzer, sonst je IP
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute((int) config('security.rate_limits.api'))->by($request->user()?->getAuthIdentifier() ?? $request->ip()));
+        // QR-Auflösung (öffentlich erreichbar, Aufzählung von Geräten verhindern); wird von der Gerätemodul-Route verwendet
+        RateLimiter::for('qr', fn (Request $request) => Limit::perMinute((int) config('security.rate_limits.qr'))->by($request->ip()));
     }
 }

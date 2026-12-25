@@ -29,4 +29,8 @@ return [
     'rule_tolerance_source' => 'Eine Toleranz braucht eine Quelle.',
     'rule_country' => 'Dieses Land wird nicht unterstützt.',
     'migration_target_not_approved' => 'Die Zielversion muss freigegeben sein (ein Probelauf ist auch für einen Entwurf möglich).',
+    'pack_name_conflict' => 'Paketeintrag „:key“ (:entity): Es gibt bereits einen globalen Eintrag mit diesem Namen.',
+    'pack_locked' => 'Paketeintrag „:key“ (:entity) ist nicht mehr Entwurf und wurde nicht geändert; leiten Sie eine neue Version ab.',
+    'pack_unknown_ref' => 'Unbekannter Verweis im Paket: :key.',
+    'pack_duplicate_key' => 'Der Schlüssel „:key“ kommt mehrfach vor.',
 ];

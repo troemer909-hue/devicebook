@@ -29,4 +29,8 @@ return [
     'rule_tolerance_source' => 'A tolerance needs a source.',
     'rule_country' => 'This country is not supported.',
     'migration_target_not_approved' => 'The target version must be approved (a dry run is also possible for a draft).',
+    'pack_name_conflict' => 'Pack entry “:key” (:entity): a global entry with this name already exists.',
+    'pack_locked' => 'Pack entry “:key” (:entity) is no longer a draft and was not changed; derive a new version.',
+    'pack_unknown_ref' => 'Unknown reference in the pack: :key.',
+    'pack_duplicate_key' => 'The key “:key” occurs more than once.',
 ];

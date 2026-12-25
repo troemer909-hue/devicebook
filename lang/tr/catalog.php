@@ -29,4 +29,8 @@ return [
     'rule_tolerance_source' => 'Tolerans için kaynak gerekir.',
     'rule_country' => 'Bu ülke desteklenmiyor.',
     'migration_target_not_approved' => 'Hedef sürüm onaylı olmalıdır (taslak için deneme çalıştırması da yapılabilir).',
+    'pack_name_conflict' => 'Paket girdisi “:key” (:entity): bu adda genel bir kayıt zaten var.',
+    'pack_locked' => 'Paket girdisi “:key” (:entity) artık taslak değil ve değiştirilmedi; yeni bir sürüm türetin.',
+    'pack_unknown_ref' => 'Pakette bilinmeyen başvuru: :key.',
+    'pack_duplicate_key' => '“:key” anahtarı birden fazla kez geçiyor.',
 ];

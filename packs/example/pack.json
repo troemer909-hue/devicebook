@@ -1,0 +1,51 @@
+{
+  "pack": {
+    "id": "example",
+    "name": "Beispielpaket (Testdaten, nicht für den Echtbetrieb)",
+    "version": "0.1.0",
+    "country": "DE",
+    "note": "Fiktive Daten zur Demonstration des Paketformats. Echte ALVI-Daten stammen aus freigegebenen Herstellerunterlagen und werden von der Fachperson eingetragen."
+  },
+  "manufacturers": [{ "key": "hersteller", "name": "Beispielhersteller", "country": "CZ" }],
+  "brands": [{ "key": "marke", "manufacturer": "hersteller", "name": "Beispielmarke" }],
+  "device_types": [
+    {
+      "key": "laser",
+      "name": "Beispiel-Lasergerät",
+      "description": "Fiktiver Gerätetyp für Tests",
+      "source": { "kind": "internal", "text": "Fiktives Beispiel, kein Herstellerdokument", "date": "2026-12-25" },
+      "groups": [{ "key": "technik", "name": "Technik" }],
+      "fields": [
+        { "key": "leistung", "type": "decimal", "label": "Leistung", "unit": "W", "group": "technik", "filterable": true, "rules": { "min": 0, "max": 1000 } },
+        { "key": "betriebsstunden", "type": "integer", "label": "Betriebsstunden", "unit": "h", "group": "technik" },
+        { "key": "klasse", "type": "select", "label": "Klasse", "options": [{ "value": "a", "label": "A" }, { "value": "b", "label": "B" }] }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "key": "modell",
+      "manufacturer": "hersteller",
+      "brand": "marke",
+      "device_type": "laser",
+      "name": "Beispielmodell 1",
+      "article_number": "BSP-001",
+      "variants": [{ "name": "Basis" }],
+      "revision": {
+        "source": { "kind": "internal", "text": "Fiktives Beispiel, kein Herstellerdokument", "date": "2026-12-25" },
+        "technical_data": { "leistung": 100, "klasse": "a" },
+        "documents": [{ "kind": "manual", "title": "Beispiel-Handbuch (fiktiv)", "reference": "nicht vorhanden" }]
+      }
+    }
+  ],
+  "deadline_requirements": [
+    {
+      "key": "wartung",
+      "device_type": "laser",
+      "kind": "maintenance",
+      "name": "Beispielwartung (fiktiv)",
+      "source": { "kind": "internal", "text": "Fiktives Beispiel, kein Herstellerdokument", "date": "2026-12-25" },
+      "rule": { "interval_type": "time", "time_value": 12, "time_unit": "months", "reference": "last_done", "warn_days": 30, "country": "DE" }
+    }
+  ]
+}

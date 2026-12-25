@@ -6,6 +6,7 @@ use App\Actions\Support\SupportAccessManager;
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
 use App\Enums\TenantStatus;
+use App\Enums\UserStatus;
 use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
 use App\Models\User;
@@ -33,6 +34,10 @@ class SetTenantContext
             // Ein gesperrter Mandant ist auch für bestehende Sitzungen gesperrt
             if ($user->tenant?->status !== TenantStatus::Active) {
                 abort(403, __('tenants.suspended'));
+            }
+            // Gesperrte Benutzer verlieren auch bestehende Sitzungen
+            if ($user->status === UserStatus::Disabled) {
+                abort(403, __('users.disabled'));
             }
             $this->context->set($user->tenant_id, $user->contextOrganizationIds());
         } elseif ($user !== null && $user->is_platform_admin && $user->active_support_grant_id !== null) {

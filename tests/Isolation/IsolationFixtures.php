@@ -58,6 +58,7 @@ final class IsolationFixtures
         return match ($routeKey) {
             'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/organizations/{organization}/admins' => ['name' => 'Probe Admin', 'email' => 'probe-'.uniqid().'@probe.example.test'],
+            'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],
         };

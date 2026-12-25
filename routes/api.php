@@ -7,8 +7,10 @@ use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupportAccessController;
 use App\Http\Controllers\Api\V1\Platform\TenantController;
+use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\ResponsibilityController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
+use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function () {
@@ -66,6 +68,13 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/support-access/{grant}/approve', [SupportAccessController::class, 'approve'])->middleware('can:support.grant');
         Route::post('/support-access/{grant}/deny', [SupportAccessController::class, 'deny'])->middleware('can:support.grant');
         Route::post('/support-access/{grant}/revoke', [SupportAccessController::class, 'revoke'])->middleware('can:support.grant');
+        Route::patch('/profile', [ProfileController::class, 'update']);
+        Route::get('/users', [UserController::class, 'index'])->middleware('can:users.view');
+        Route::get('/users/roles', [UserController::class, 'assignableRoles'])->middleware('can:users.view');
+        Route::post('/users', [UserController::class, 'store'])->middleware('can:users.manage');
+        Route::put('/users/{user}/role', [UserController::class, 'changeRole'])->middleware('can:users.manage');
+        Route::post('/users/{user}/disable', [UserController::class, 'disable'])->middleware('can:users.manage');
+        Route::post('/users/{user}/enable', [UserController::class, 'enable'])->middleware('can:users.manage');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
         Route::post('/organizations', [OrganizationController::class, 'store'])->middleware('can:organizations.manage');
         Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->middleware('can:organizations.view');

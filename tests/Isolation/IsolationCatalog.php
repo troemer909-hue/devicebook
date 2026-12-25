@@ -10,6 +10,7 @@ use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
+use Tests\Feature\Users\UserManagementTest;
 
 /**
  * Isolationsnachweis je API-Route (Konzept 19, 22.4). Jede Route unter /api/ MUSS hier stehen,
@@ -74,6 +75,13 @@ final class IsolationCatalog
             'POST api/v1/support-access/{grant}/approve' => ['type' => 'probe'],
             'POST api/v1/support-access/{grant}/deny' => ['type' => 'probe'],
             'POST api/v1/support-access/{grant}/revoke' => ['type' => 'probe'],
+            'PATCH api/v1/profile' => ['type' => 'self', 'test' => UserManagementTest::class.'::test_profil_aendern'],
+            'GET api/v1/users' => ['type' => 'list', 'test' => UserManagementTest::class.'::test_liste_zeigt_nur_verwaltbare_benutzer'],
+            'GET api/v1/users/roles' => ['type' => 'list', 'test' => UserManagementTest::class.'::test_vergebbare_rollen_ohne_rechteausweitung'],
+            'POST api/v1/users' => ['type' => 'self', 'test' => UserManagementTest::class.'::test_einladen_mit_rolle_und_zustaendigkeit'],
+            'PUT api/v1/users/{user}/role' => ['type' => 'probe'],
+            'POST api/v1/users/{user}/disable' => ['type' => 'probe'],
+            'POST api/v1/users/{user}/enable' => ['type' => 'probe'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

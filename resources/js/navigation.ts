@@ -11,6 +11,7 @@ export interface NavItem {
 export const NAVIGATION: NavItem[] = [
     { key: 'dashboard', path: '/' },
     { key: 'devices', path: '/geraete', permission: 'devices.view' },
+    { key: 'scan', path: '/scan', permission: 'devices.view' },
     { key: 'catalog', path: '/katalog', permission: 'catalog.view' },
     { key: 'sites', path: '/standorte', permission: 'sites.view' },
     { key: 'maintenance', path: '/wartungen', permission: 'maintenance.view' },

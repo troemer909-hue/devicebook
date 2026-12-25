@@ -18,7 +18,8 @@
     "customers": "Kunden",
     "audit": "Protokoll",
     "support": "Support-Zugriff",
-    "tenants": "Mandanten"
+    "tenants": "Mandanten",
+    "scan": "QR-Scan"
   },
   "theme": {
     "dark": "Dunkel",
@@ -650,6 +651,24 @@
     "componentDevice": "Gerät",
     "componentLabel": "Bezeichnung (z. B. Handstück)",
     "componentHistory": "Frühere Komponenten",
-    "since": "seit {date}"
+    "since": "seit {date}",
+    "qrTitle": "QR-Code",
+    "qrInvalid": "Code nicht gültig",
+    "qrInvalidText": "Dieser Code ist nicht gültig oder nicht verfügbar.",
+    "scanAgain": "Erneut scannen",
+    "qrForeign": "Dieser QR-Code gehört nicht zu DeviceBook.",
+    "qrTooMany": "Zu viele Versuche. Bitte kurz warten.",
+    "qrFormat": "Das ist kein gültiger DeviceBook-Code.",
+    "scanSubtitle": "Etikett am Gerät scannen, um die Geräteakte zu öffnen",
+    "cameraStarting": "Kamera wird gestartet …",
+    "cameraDenied": "Der Kamerazugriff wurde nicht erlaubt. Erlauben Sie die Kamera in den Browsereinstellungen oder geben Sie den Code unten ein.",
+    "cameraNone": "Es wurde keine Kamera gefunden. Geben Sie den Code unten ein.",
+    "cameraUnsupported": "Dieser Browser oder diese Verbindung erlaubt keinen Kamerazugriff (nötig ist eine sichere Verbindung per HTTPS). Geben Sie den Code unten ein.",
+    "cameraError": "Die Kamera konnte nicht gestartet werden.",
+    "cameraRetry": "Kamera erneut starten",
+    "manualTitle": "Code eingeben",
+    "manualLabel": "Code oder Link vom Etikett",
+    "manualHint": "Der Link beginnt mit …/q/ gefolgt von 43 Zeichen.",
+    "open": "Öffnen"
   }
 }

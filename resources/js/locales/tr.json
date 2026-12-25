@@ -18,7 +18,8 @@
     "customers": "Müşteriler",
     "audit": "Kayıt defteri",
     "support": "Destek erişimi",
-    "tenants": "Kiracılar"
+    "tenants": "Kiracılar",
+    "scan": "QR tarama"
   },
   "theme": {
     "dark": "Koyu",
@@ -650,6 +651,24 @@
     "componentDevice": "Cihaz",
     "componentLabel": "Ad (ör. el aleti)",
     "componentHistory": "Eski bileşenler",
-    "since": "{date} tarihinden beri"
+    "since": "{date} tarihinden beri",
+    "qrTitle": "QR kodu",
+    "qrInvalid": "Kod geçerli değil",
+    "qrInvalidText": "Bu kod geçerli değil veya kullanılamıyor.",
+    "scanAgain": "Yeniden tara",
+    "qrForeign": "Bu QR kodu DeviceBook'a ait değil.",
+    "qrTooMany": "Çok fazla deneme. Lütfen biraz bekleyin.",
+    "qrFormat": "Bu geçerli bir DeviceBook kodu değil.",
+    "scanSubtitle": "Cihaz dosyasını açmak için cihazdaki etiketi tarayın",
+    "cameraStarting": "Kamera başlatılıyor …",
+    "cameraDenied": "Kamera erişimine izin verilmedi. Tarayıcı ayarlarında kameraya izin verin veya kodu aşağıya girin.",
+    "cameraNone": "Kamera bulunamadı. Kodu aşağıya girin.",
+    "cameraUnsupported": "Bu tarayıcı veya bağlantı kamera erişimine izin vermiyor (güvenli HTTPS bağlantısı gerekir). Kodu aşağıya girin.",
+    "cameraError": "Kamera başlatılamadı.",
+    "cameraRetry": "Kamerayı yeniden başlat",
+    "manualTitle": "Kodu gir",
+    "manualLabel": "Etiketteki kod veya bağlantı",
+    "manualHint": "Bağlantı …/q/ ile başlar ve 43 karakter içerir.",
+    "open": "Aç"
   }
 }

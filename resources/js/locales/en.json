@@ -18,7 +18,8 @@
     "customers": "Customers",
     "audit": "Audit log",
     "support": "Support access",
-    "tenants": "Tenants"
+    "tenants": "Tenants",
+    "scan": "QR scan"
   },
   "theme": {
     "dark": "Dark",
@@ -650,6 +651,24 @@
     "componentDevice": "Device",
     "componentLabel": "Label (e.g. handpiece)",
     "componentHistory": "Former components",
-    "since": "since {date}"
+    "since": "since {date}",
+    "qrTitle": "QR code",
+    "qrInvalid": "Code not valid",
+    "qrInvalidText": "This code is not valid or not available.",
+    "scanAgain": "Scan again",
+    "qrForeign": "This QR code does not belong to DeviceBook.",
+    "qrTooMany": "Too many attempts. Please wait a moment.",
+    "qrFormat": "This is not a valid DeviceBook code.",
+    "scanSubtitle": "Scan the label on the device to open its device file",
+    "cameraStarting": "Starting camera …",
+    "cameraDenied": "Camera access was not allowed. Allow the camera in your browser settings or enter the code below.",
+    "cameraNone": "No camera was found. Enter the code below.",
+    "cameraUnsupported": "This browser or connection does not allow camera access (a secure HTTPS connection is required). Enter the code below.",
+    "cameraError": "The camera could not be started.",
+    "cameraRetry": "Restart camera",
+    "manualTitle": "Enter code",
+    "manualLabel": "Code or link from the label",
+    "manualHint": "The link starts with …/q/ followed by 43 characters.",
+    "open": "Open"
   }
 }

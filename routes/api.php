@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
 use App\Http\Controllers\Api\V1\DeviceComponentController;
 use App\Http\Controllers\Api\V1\DeviceController;
+use App\Http\Controllers\Api\V1\DeviceQrController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
@@ -107,6 +108,12 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/devices/{device}/components', [DeviceComponentController::class, 'store'])->middleware('can:devices.manage');
         Route::post('/device-components/{link}/detach', [DeviceComponentController::class, 'detach'])->middleware('can:devices.manage');
         Route::post('/device-components/{link}/swap', [DeviceComponentController::class, 'swap'])->middleware('can:devices.manage');
+        Route::get('/devices/{device}/qr-tokens', [DeviceQrController::class, 'index'])->middleware('can:devices.view');
+        Route::post('/devices/{device}/qr-tokens', [DeviceQrController::class, 'store'])->middleware('can:devices.manage');
+        Route::post('/devices/{device}/qr-tokens/reissue', [DeviceQrController::class, 'reissue'])->middleware('can:devices.manage');
+        Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
+        // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
+        Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
         // Katalog: Hersteller, Marken, Kategorien (global oder mandanteneigen)
         Route::get('/catalog/manufacturers', [ManufacturerController::class, 'index'])->middleware('can:catalog.view');
         Route::post('/catalog/manufacturers', [ManufacturerController::class, 'store'])->middleware('can:catalog.manage');

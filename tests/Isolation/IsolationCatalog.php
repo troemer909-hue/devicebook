@@ -10,6 +10,7 @@ use Tests\Feature\Catalog\DeadlineRuleTest;
 use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Catalog\ModelCatalogTest;
 use Tests\Feature\Catalog\TypeMigrationTest;
+use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
@@ -171,6 +172,11 @@ final class IsolationCatalog
             'POST api/v1/devices/{device}/components' => ['type' => 'probe'],
             'POST api/v1/device-components/{link}/detach' => ['type' => 'probe'],
             'POST api/v1/device-components/{link}/swap' => ['type' => 'probe'],
+            'GET api/v1/devices/{device}/qr-tokens' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/qr-tokens' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/qr-tokens/reissue' => ['type' => 'probe'],
+            'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['type' => 'probe'],
+            'POST api/v1/qr/resolve' => ['type' => 'self', 'test' => DeviceQrTest::class.'::test_fremde_deaktivierte_und_unbekannte_token_liefern_dieselbe_neutrale_antwort'],
             'GET api/v1/catalog/deadline-requirements' => ['type' => 'list', 'test' => DeadlineRuleTest::class.'::test_liste_filter_und_mandantentrennung'],
             'POST api/v1/catalog/deadline-requirements' => ['type' => 'self', 'test' => DeadlineRuleTest::class.'::test_anlegen_verlangt_quelle_und_beginnt_mit_entwurf'],
             'GET api/v1/catalog/deadline-requirements/{requirement}' => ['type' => 'tenant'],

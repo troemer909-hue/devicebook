@@ -51,6 +51,8 @@ return [
         'device_component_attached' => 'Компонент установлен',
         'device_component_detached' => 'Компонент снят',
         'device_component_swapped' => 'Компонент заменён',
+        'device_qr_issued' => 'QR-код выдан',
+        'device_qr_deactivated' => 'QR-код деактивирован',
         'model_created' => 'Запись создана',
         'model_updated' => 'Запись изменена',
         'model_deleted' => 'Запись удалена',

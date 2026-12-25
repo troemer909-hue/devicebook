@@ -6,6 +6,7 @@ use App\Models\ArchivedFieldValue;
 use App\Models\DeviceAssignment;
 use App\Models\DeviceComponentLink;
 use App\Models\DeviceFieldIndex;
+use App\Models\DeviceQrToken;
 use App\Models\DeviceStatusEvent;
 use App\Models\Role;
 use App\Models\UserOrganization;
@@ -36,6 +37,7 @@ class PolicyCoverageTest extends TestCase
         DeviceAssignment::class, // Zuordnungshistorie, Zugriff nur über das Gerät (DevicePolicy)
         DeviceStatusEvent::class, // Statusereignisse, Zugriff nur über das Gerät (DevicePolicy)
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
+        DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

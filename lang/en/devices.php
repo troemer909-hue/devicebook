@@ -27,4 +27,7 @@ return [
     'already_blocked' => 'The device is already blocked.',
     'not_blocked' => 'The device is not blocked.',
     'status_unchanged' => 'The device already has this status.',
+    'qr_neutral' => 'This code is not valid or not available.',
+    'qr_active_exists' => 'The device already has an active QR code. Reissue the code to replace it.',
+    'qr_already_deactivated' => 'This QR code is already deactivated.',
 ];

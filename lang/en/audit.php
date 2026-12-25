@@ -51,6 +51,8 @@ return [
         'device_component_attached' => 'Component attached',
         'device_component_detached' => 'Component detached',
         'device_component_swapped' => 'Component swapped',
+        'device_qr_issued' => 'QR code issued',
+        'device_qr_deactivated' => 'QR code deactivated',
         'model_created' => 'Record created',
         'model_updated' => 'Record changed',
         'model_deleted' => 'Record deleted',

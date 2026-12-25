@@ -51,6 +51,8 @@ return [
         'device_component_attached' => 'Komponente angebaut',
         'device_component_detached' => 'Komponente abgebaut',
         'device_component_swapped' => 'Komponente getauscht',
+        'device_qr_issued' => 'QR-Code ausgestellt',
+        'device_qr_deactivated' => 'QR-Code deaktiviert',
         'model_created' => 'Datensatz angelegt',
         'model_updated' => 'Datensatz geändert',
         'model_deleted' => 'Datensatz gelöscht',

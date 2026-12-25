@@ -51,6 +51,8 @@ return [
         'device_component_attached' => 'Bileşen takıldı',
         'device_component_detached' => 'Bileşen çıkarıldı',
         'device_component_swapped' => 'Bileşen değiştirildi',
+        'device_qr_issued' => 'QR kodu verildi',
+        'device_qr_deactivated' => 'QR kodu devre dışı bırakıldı',
         'model_created' => 'Kayıt oluşturuldu',
         'model_updated' => 'Kayıt değiştirildi',
         'model_deleted' => 'Kayıt silindi',

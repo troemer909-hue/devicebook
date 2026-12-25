@@ -27,4 +27,7 @@ return [
     'already_blocked' => 'Das Gerät ist bereits gesperrt.',
     'not_blocked' => 'Das Gerät ist nicht gesperrt.',
     'status_unchanged' => 'Das Gerät hat diesen Status bereits.',
+    'qr_neutral' => 'Dieser Code ist nicht gültig oder nicht verfügbar.',
+    'qr_active_exists' => 'Das Gerät hat bereits einen aktiven QR-Code. Zum Ersetzen den Code neu ausstellen.',
+    'qr_already_deactivated' => 'Dieser QR-Code ist bereits deaktiviert.',
 ];

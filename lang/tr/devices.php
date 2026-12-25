@@ -27,4 +27,7 @@ return [
     'already_blocked' => 'Cihaz zaten engelli.',
     'not_blocked' => 'Cihaz engelli değil.',
     'status_unchanged' => 'Cihaz zaten bu durumda.',
+    'qr_neutral' => 'Bu kod geçerli değil veya kullanılamıyor.',
+    'qr_active_exists' => 'Cihazın zaten etkin bir QR kodu var. Değiştirmek için kodu yeniden verin.',
+    'qr_already_deactivated' => 'Bu QR kodu zaten devre dışı.',
 ];

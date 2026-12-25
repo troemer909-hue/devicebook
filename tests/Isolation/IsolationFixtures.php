@@ -12,6 +12,7 @@ use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\DeviceComponentLink;
 use App\Models\DeviceModel;
+use App\Models\DeviceQrToken;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
 use App\Models\FieldDefinition;
@@ -132,6 +133,15 @@ final class IsolationFixtures
 
                 return ['id' => $device->id, 'marker' => $device->name];
             },
+            // Aktiver QR-Token eines Geräts des Kunden A1; marker = Name des Geräts
+            'qrToken' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $token = DeviceQrToken::query()->create([
+                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'token_hash' => hash('sha256', 'fixture-'.uniqid()), 'status' => 'active', 'issued_at' => now(),
+                ]);
+
+                return ['id' => $token->id, 'marker' => $device->name];
+            },
             // Aktive Komponentenverknüpfung zweier Geräte des Kunden A1; marker = Name der Komponente
             'link' => function ($tenant, $org) {
                 $parent = self::device($tenant, $org);
@@ -196,7 +206,7 @@ final class IsolationFixtures
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
-            'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach' => ['reason' => 'Fixture-Grund'],
+            'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
             'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],
             'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],

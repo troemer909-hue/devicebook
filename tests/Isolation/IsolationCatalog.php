@@ -7,6 +7,7 @@ use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
+use Tests\Feature\Platform\TenantAdministrationTest;
 
 /**
  * Isolationsnachweis je API-Route (Konzept 19, 22.4). Jede Route unter /api/ MUSS hier stehen,
@@ -14,6 +15,8 @@ use Tests\Feature\Organizations\OrganizationListTest;
  *  - public:  keine mandantenbezogenen Daten (Begründung Pflicht)
  *  - self:    wirkt nur auf den angemeldeten Benutzer, keine Objekt-IDs in der Anfrage; Nachweis = Testmethode
  *  - probe:   Pfadparameter; IsolationSuiteTest probt automatisch mit fremdem Mandanten und fremdem Kunden
+ *  - platform: Pfadparameter nur für die Plattformverwaltung; die Probe prüft, dass Mandantenbenutzer (jeder Mandant) abgewiesen werden,
+ *             der Nachweis (Testmethode) zeigt das Verhalten für Plattformadministratoren
  *  - list:    Liste ohne ID; Nachweis = Testmethode, die fremde Mandanten/Kunden aus der Liste ausschließt
  *
  * Neue Route → Eintrag ergänzen (und den Nachweis schreiben). Format des Schlüssels: "METHODE uri".
@@ -44,6 +47,16 @@ final class IsolationCatalog
             'GET api/v1/modules' => ['type' => 'list', 'test' => ModuleManagementTest::class.'::test_modulliste_zeigt_nur_den_eigenen_mandanten'],
             'POST api/v1/modules/enable' => ['type' => 'self', 'test' => ModuleManagementTest::class.'::test_aktivierung_wirkt_nur_im_eigenen_mandanten'],
             'POST api/v1/modules/disable' => ['type' => 'self', 'test' => ModuleManagementTest::class.'::test_aktivierung_wirkt_nur_im_eigenen_mandanten'],
+            // Plattformverwaltung: Nur Plattformadministratoren; die Probe prüft, dass Mandantenbenutzer abgewiesen werden
+            'GET api/v1/platform/tenants' => ['type' => 'list', 'test' => TenantAdministrationTest::class.'::test_liste_nur_fuer_plattformverwaltung_und_ohne_mandantendaten'],
+            'POST api/v1/platform/tenants' => ['type' => 'self', 'test' => TenantAdministrationTest::class.'::test_anlage_erzeugt_standardeinstellungen_lizenz_und_einladung'],
+            'GET api/v1/platform/tenants/{tenant}' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_liste_nur_fuer_plattformverwaltung_und_ohne_mandantendaten'],
+            'PATCH api/v1/platform/tenants/{tenant}' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_stammdaten_aendern'],
+            'POST api/v1/platform/tenants/{tenant}/suspend' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_sperren_beendet_sitzungen_und_verhindert_zugriff'],
+            'POST api/v1/platform/tenants/{tenant}/activate' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_sperren_beendet_sitzungen_und_verhindert_zugriff'],
+            'PUT api/v1/platform/tenants/{tenant}/license' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_lizenz_zuweisen_und_verlaengern'],
+            'POST api/v1/platform/tenants/{tenant}/license/renew' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_lizenz_zuweisen_und_verlaengern'],
+            'POST api/v1/platform/tenants/{tenant}/admins' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_weiteren_mandantenadministrator_einladen'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

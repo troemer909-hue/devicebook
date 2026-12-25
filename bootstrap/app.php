@@ -5,6 +5,7 @@ use App\Http\Middleware\EnsureModuleEnabled;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetRequestLocale;
 use App\Http\Middleware\SetTenantContext;
+use App\Tenancy\MissingTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -30,6 +31,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'tenant.context' => SetTenantContext::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Zugriff auf Mandantendaten ohne Mandantenkontext (z. B. Plattformverwaltung): verweigern statt Serverfehler.
+        // Wird weiterhin protokolliert, damit fehlende Kontexte in eigenem Code auffallen.
+        $exceptions->render(fn (MissingTenantContext $e, Request $request) => $request->is('api/*') || $request->expectsJson()
+            ? response()->json(['message' => __('auth.no_tenant')], 403)
+            : null);
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

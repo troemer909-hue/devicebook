@@ -22,6 +22,7 @@ return [
             'expire' => 'The link is valid for :minutes minutes.',
         ],
     ],
+    'no_tenant' => 'There is no tenant access for this request.',
     'mfa_invalid' => 'The code is invalid or has expired.',
     'mfa_session_required' => 'Please sign in with your password first.',
     'mfa_already_enabled' => 'The second factor is already active.',

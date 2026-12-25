@@ -28,7 +28,7 @@ class LicenseManager
     /**
      * @param  string[]|null  $features  ausdrückliche Modulliste; sonst aus dem Paket
      */
-    public function assign(User $actor, Tenant $tenant, string $plan, ?CarbonInterface $startsAt = null, ?CarbonInterface $expiresAt = null, ?array $features = null): License
+    public function assign(?User $actor, Tenant $tenant, string $plan, ?CarbonInterface $startsAt = null, ?CarbonInterface $expiresAt = null, ?array $features = null): License
     {
         $plans = (array) config('licenses.plans');
         if (! isset($plans[$plan])) {
@@ -61,7 +61,7 @@ class LicenseManager
     }
 
     /** Verlängert die Laufzeit (null = unbefristet). Module bleiben so aktiviert, wie sie waren. */
-    public function renew(User $actor, Tenant $tenant, ?CarbonInterface $expiresAt): License
+    public function renew(?User $actor, Tenant $tenant, ?CarbonInterface $expiresAt): License
     {
         $license = $this->context->runForTenant($tenant->id, function () use ($expiresAt) {
             $license = License::query()->first() ?? throw ValidationException::withMessages(['license' => __('licenses.none')]);

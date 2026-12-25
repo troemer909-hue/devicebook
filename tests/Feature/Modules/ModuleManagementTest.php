@@ -64,6 +64,7 @@ class ModuleManagementTest extends TestCase
         $this->flushSession();
         $this->app['auth']->forgetGuards();
         $this->context()->clear();
+        $user->unsetRelation('tenant');
         $user->forgetPermissionCache(); // jede Anfrage lädt den Benutzer neu; hier ist es dieselbe Instanz
 
         return $this->actingAs($user, 'web')->json($method, $uri, $data);

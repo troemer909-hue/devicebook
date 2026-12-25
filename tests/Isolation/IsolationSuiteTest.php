@@ -42,11 +42,11 @@ class IsolationSuiteTest extends TestCase
     public function test_eintraege_sind_vollstaendig_und_nachweise_existieren(): void
     {
         foreach (IsolationCatalog::entries() as $key => $e) {
-            $this->assertContains($e['type'], ['public', 'self', 'probe', 'list'], $key);
+            $this->assertContains($e['type'], ['public', 'self', 'probe', 'list', 'platform'], $key);
             if ($e['type'] === 'public') {
                 $this->assertNotEmpty($e['reason'] ?? '', "$key braucht eine Begründung");
             }
-            if (in_array($e['type'], ['self', 'list'], true)) {
+            if (in_array($e['type'], ['self', 'list', 'platform'], true)) {
                 [$class, $method] = explode('::', $e['test'] ?? '::');
                 $this->assertTrue(class_exists($class) && method_exists($class, $method), "$key: Nachweis {$e['test']} existiert nicht");
                 $this->assertTrue((new ReflectionMethod($class, $method))->isPublic());
@@ -62,7 +62,7 @@ class IsolationSuiteTest extends TestCase
                 continue;
             }
             foreach (array_diff($route->methods(), ['HEAD']) as $m) {
-                $this->assertSame('probe', IsolationCatalog::entries()["$m {$route->uri()}"]['type'] ?? null, "$m {$route->uri()} hat Pfadparameter und muss Typ probe haben");
+                $this->assertContains(IsolationCatalog::entries()["$m {$route->uri()}"]['type'] ?? null, ['probe', 'platform'], "$m {$route->uri()} hat Pfadparameter und muss Typ probe oder platform haben");
             }
             foreach ($route->parameterNames() as $p) {
                 $this->assertArrayHasKey($p, IsolationFixtures::creators(), "Fixture für Parameter {{$p}} fehlt");
@@ -152,6 +152,51 @@ class IsolationSuiteTest extends TestCase
             // Gegenprobe: der berechtigte Eigentümer erreicht die Route (die Probe scheitert also nicht an einem falschen Aufruf)
             $ok = $call($owner)($method, '/'.str_replace(array_map(fn ($n) => '{'.$n.'}', array_keys($ids)), array_values($ids), $uri));
             $this->assertContains($ok->getStatusCode(), [200, 201, 202, 204], "$key: Eigentümer erreicht die Route nicht ({$ok->getStatusCode()}) ".substr((string) $ok->getContent(), 0, 600));
+        }
+        $this->assertSame([], $violations, implode("\n", $violations));
+    }
+
+    /** Routen der Plattformverwaltung: Benutzer jedes Mandanten (auch des betroffenen) werden abgewiesen. */
+    public function test_plattformrouten_weisen_mandantenbenutzer_ab(): void
+    {
+        app(PermissionSync::class)->handle();
+        $this->actingAsSystem();
+        $a = Tenant::factory()->create();
+        $b = Tenant::factory()->create();
+        $a1 = Organization::factory()->create(['tenant_id' => $a->id]);
+        $mk = function (Tenant $t, SystemRole $role) {
+            $u = User::factory()->create(['tenant_id' => $t->id, 'organization_scope' => OrganizationScope::All]);
+            $u->roles()->attach(Role::query()->where('key', $role->value)->firstOrFail()->id);
+
+            return $u->fresh();
+        };
+        $attackers = ['Admin Mandant A' => $mk($a, SystemRole::TenantAdmin), 'Admin Mandant B' => $mk($b, SystemRole::TenantAdmin), 'Kundenadmin A' => $mk($a, SystemRole::CustomerAdmin)];
+        $keys = array_keys(array_filter(IsolationCatalog::entries(), fn ($e) => $e['type'] === 'platform'));
+        $this->assertNotEmpty($keys);
+
+        $violations = [];
+        foreach ($keys as $key) {
+            [$method, $uri] = explode(' ', $key, 2);
+            $route = collect(Route::getRoutes()->getRoutes())->first(fn ($r) => $r->uri() === $uri && in_array($method, $r->methods(), true));
+            $this->assertNotNull($route, $key);
+            $this->actingAsSystem();
+            $ids = [];
+            $markers = [];
+            foreach ($route->parameterNames() as $param) {
+                $made = IsolationFixtures::creators()[$param]($a, $a1);
+                $ids[$param] = $made['id'];
+                $markers[] = $made['marker'];
+            }
+            foreach ($attackers as $label => $attacker) {
+                $violations = array_merge($violations, IsolationProbe::violations($route, $method, $ids, $markers, function (string $m, string $u) use ($attacker) {
+                    $this->flushSession();
+                    $this->app['auth']->forgetGuards();
+                    $this->context()->clear();
+                    $this->context()->leaveSystem();
+
+                    return $this->actingAs($attacker, 'web')->json($m, $u, ['plan' => 'voll', 'name' => 'x', 'expires_at' => null]);
+                }, $label));
+            }
         }
         $this->assertSame([], $violations, implode("\n", $violations));
     }

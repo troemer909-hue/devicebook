@@ -22,6 +22,7 @@ return [
             'expire' => 'Der Link ist :minutes Minuten gültig.',
         ],
     ],
+    'no_tenant' => 'Für diese Anfrage gibt es keinen Mandantenzugriff.',
     'mfa_invalid' => 'Der Code ist ungültig oder abgelaufen.',
     'mfa_session_required' => 'Bitte melden Sie sich zuerst mit Ihrem Passwort an.',
     'mfa_already_enabled' => 'Der zweite Faktor ist bereits aktiv.',

@@ -20,6 +20,7 @@ final class IsolationFixtures
     {
         return [
             'organization' => fn ($tenant, $org) => ['id' => $org->id, 'marker' => $org->name],
+            'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
                 UserOrganization::create(['user_id' => $u->id, 'organization_id' => $org->id]);

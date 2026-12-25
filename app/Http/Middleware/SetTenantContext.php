@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\TenantStatus;
 use App\Models\User;
 use App\Tenancy\TenantContext;
 use Closure;
@@ -18,6 +19,10 @@ class SetTenantContext
         /** @var User|null $user */
         $user = $request->user();
         if ($user !== null && $user->tenant_id !== null) {
+            // Ein gesperrter Mandant ist auch für bestehende Sitzungen gesperrt
+            if ($user->tenant?->status !== TenantStatus::Active) {
+                abort(403, __('tenants.suspended'));
+            }
             $this->context->set($user->tenant_id, $user->contextOrganizationIds());
         } else {
             // Plattformadministration oder anonym: kein Mandantenkontext → mandantengebundene Daten bleiben gesperrt

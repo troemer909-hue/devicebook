@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
+use App\Http\Controllers\Api\V1\Platform\TenantController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function () {
@@ -39,6 +40,18 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('/modules', [ModuleController::class, 'index'])->middleware('can:settings.view');
         Route::post('/modules/enable', [ModuleController::class, 'enable'])->middleware('can:settings.manage');
         Route::post('/modules/disable', [ModuleController::class, 'disable'])->middleware('can:settings.manage');
+        // Plattformverwaltung: nur Verwaltungsdaten der Mandanten (kein Zugriff auf Mandantendaten)
+        Route::prefix('platform')->middleware('can:platform.manage_tenants')->group(function () {
+            Route::get('/tenants', [TenantController::class, 'index']);
+            Route::post('/tenants', [TenantController::class, 'store']);
+            Route::get('/tenants/{tenant}', [TenantController::class, 'show']);
+            Route::patch('/tenants/{tenant}', [TenantController::class, 'update']);
+            Route::post('/tenants/{tenant}/suspend', [TenantController::class, 'suspend']);
+            Route::post('/tenants/{tenant}/activate', [TenantController::class, 'activate']);
+            Route::put('/tenants/{tenant}/license', [TenantController::class, 'assignLicense']);
+            Route::post('/tenants/{tenant}/license/renew', [TenantController::class, 'renewLicense']);
+            Route::post('/tenants/{tenant}/admins', [TenantController::class, 'inviteAdmin']);
+        });
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
     });
 });

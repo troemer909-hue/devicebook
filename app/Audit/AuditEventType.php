@@ -23,6 +23,11 @@ enum AuditEventType: string
     case MfaFailed = 'mfa.failed';
     case MfaRecoveryUsed = 'mfa.recovery_used';
     case MfaRecoveryRegenerated = 'mfa.recovery_regenerated';
+    case TenantCreated = 'tenant.created';
+    case TenantUpdated = 'tenant.updated';
+    case TenantSuspended = 'tenant.suspended';
+    case TenantActivated = 'tenant.activated';
+    case PlatformAdminCreated = 'platform.admin_created';
     case ModuleEnabled = 'module.enabled';
     case ModuleDisabled = 'module.disabled';
     case LicenseAssigned = 'license.assigned';

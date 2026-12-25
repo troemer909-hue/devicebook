@@ -22,6 +22,7 @@ return [
             'expire' => 'Bağlantı :minutes dakika geçerlidir.',
         ],
     ],
+    'no_tenant' => 'Bu istek için kiracı erişimi yok.',
     'mfa_invalid' => 'Kod geçersiz veya süresi dolmuş.',
     'mfa_session_required' => 'Lütfen önce parolanızla oturum açın.',
     'mfa_already_enabled' => 'İkinci faktör zaten etkin.',

@@ -33,4 +33,7 @@ return [
     ],
     // Erlaubte fremde Ursprünge für API-Aufrufe (leer = nur gleicher Ursprung, die SPA wird vom selben Server ausgeliefert)
     'cors_origins' => array_values(array_filter(array_map('trim', explode(',', (string) env('CORS_ALLOWED_ORIGINS', ''))))),
+
+    // Unbeantwortete Support-Anfragen verfallen nach dieser Zeit (Tage)
+    'support_request_ttl_days' => (int) env('SUPPORT_REQUEST_TTL_DAYS', 7),
 ];

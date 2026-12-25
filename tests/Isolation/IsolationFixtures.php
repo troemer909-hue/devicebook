@@ -4,6 +4,7 @@ namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
 use App\Models\Organization;
+use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\UserOrganization;
@@ -24,6 +25,16 @@ final class IsolationFixtures
                 $fresh = Organization::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Kunde '.uniqid()]);
 
                 return ['id' => $fresh->id, 'marker' => $fresh->name];
+            },
+            // Jede Probe erhält eine frische offene Anfrage: Freigeben, Ablehnen und Widerrufen verbrauchen sie.
+            'grant' => function ($tenant, $org) {
+                $platform = User::factory()->create(['tenant_id' => null, 'is_platform_admin' => true, 'email' => 'fixture-'.uniqid().'@plattform.example.test']);
+                $grant = SupportAccessGrant::query()->create([
+                    'tenant_id' => $tenant->id, 'requested_by_user_id' => $platform->id, 'requested_by_name' => $platform->name,
+                    'reason' => 'Fixture-Grund '.uniqid(), 'status' => 'requested', 'duration_minutes' => 60, 'requested_at' => now(),
+                ]);
+
+                return ['id' => $grant->id, 'marker' => $grant->reason];
             },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {

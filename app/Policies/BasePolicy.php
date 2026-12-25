@@ -72,7 +72,9 @@ abstract class BasePolicy
     /** Schritt 1 */
     protected function sameTenant(User $user, Model $model): bool
     {
-        return $user->tenant_id !== null && $model->getAttribute('tenant_id') === $user->tenant_id;
+        $tenantId = $user->effectiveTenantId();
+
+        return $tenantId !== null && $model->getAttribute('tenant_id') === $tenantId;
     }
 
     /** Schritt 2a: Kundenorganisation */

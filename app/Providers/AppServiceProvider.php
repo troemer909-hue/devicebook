@@ -7,6 +7,7 @@ use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
 use App\Models\License;
 use App\Models\Organization;
+use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
 use App\Models\TenantModule;
 use App\Models\TenantSetting;
@@ -17,10 +18,12 @@ use App\Modules\ModuleRegistry;
 use App\Policies\AuditEventPolicy;
 use App\Policies\LicensePolicy;
 use App\Policies\OrganizationPolicy;
+use App\Policies\SupportAccessGrantPolicy;
 use App\Policies\TenantModulePolicy;
 use App\Policies\TenantPolicy;
 use App\Policies\TenantSettingPolicy;
 use App\Policies\UserPolicy;
+use App\Tenancy\SupportAccessContext;
 use App\Tenancy\TenantAwareUserProvider;
 use App\Tenancy\TenantContext;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -62,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
 
             return new PermissionRegistry($manifests);
         });
+        $this->app->scoped(SupportAccessContext::class);
         $this->app->scoped(LicenseService::class);
         $this->app->scoped(ModuleManager::class);
     }
@@ -82,6 +86,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(License::class, LicensePolicy::class);
         Gate::policy(TenantModule::class, TenantModulePolicy::class);
         Gate::policy(TenantSetting::class, TenantSettingPolicy::class);
+        Gate::policy(SupportAccessGrant::class, SupportAccessGrantPolicy::class);
         Gate::policy(Tenant::class, TenantPolicy::class);
 
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));

@@ -5,8 +5,10 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
+use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupportAccessController;
 use App\Http\Controllers\Api\V1\Platform\TenantController;
 use App\Http\Controllers\Api\V1\ResponsibilityController;
+use App\Http\Controllers\Api\V1\SupportAccessController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function () {
@@ -53,6 +55,17 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
             Route::post('/tenants/{tenant}/license/renew', [TenantController::class, 'renewLicense']);
             Route::post('/tenants/{tenant}/admins', [TenantController::class, 'inviteAdmin']);
         });
+        Route::prefix('platform')->middleware('can:platform.request_support')->group(function () {
+            Route::get('/tenants/{tenant}/support-access', [PlatformSupportAccessController::class, 'index']);
+            Route::post('/tenants/{tenant}/support-access', [PlatformSupportAccessController::class, 'store']);
+            Route::post('/support-access/enter', [PlatformSupportAccessController::class, 'enter']);
+            Route::post('/support-access/leave', [PlatformSupportAccessController::class, 'leave']);
+        });
+        // Mandantenseite: Anfragen der Plattformverwaltung freigeben
+        Route::get('/support-access', [SupportAccessController::class, 'index'])->middleware('can:support.grant');
+        Route::post('/support-access/{grant}/approve', [SupportAccessController::class, 'approve'])->middleware('can:support.grant');
+        Route::post('/support-access/{grant}/deny', [SupportAccessController::class, 'deny'])->middleware('can:support.grant');
+        Route::post('/support-access/{grant}/revoke', [SupportAccessController::class, 'revoke'])->middleware('can:support.grant');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
         Route::post('/organizations', [OrganizationController::class, 'store'])->middleware('can:organizations.manage');
         Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->middleware('can:organizations.view');

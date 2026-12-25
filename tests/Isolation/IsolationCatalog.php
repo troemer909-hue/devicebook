@@ -8,6 +8,7 @@ use Tests\Feature\Auth\MfaTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
+use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
 
 /**
@@ -65,6 +66,14 @@ final class IsolationCatalog
             'PUT api/v1/platform/tenants/{tenant}/license' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_lizenz_zuweisen_und_verlaengern'],
             'POST api/v1/platform/tenants/{tenant}/license/renew' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_lizenz_zuweisen_und_verlaengern'],
             'POST api/v1/platform/tenants/{tenant}/admins' => ['type' => 'platform', 'test' => TenantAdministrationTest::class.'::test_weiteren_mandantenadministrator_einladen'],
+            'GET api/v1/platform/tenants/{tenant}/support-access' => ['type' => 'platform', 'test' => SupportAccessTest::class.'::test_anfrage_freigabe_zugriff_und_protokoll'],
+            'POST api/v1/platform/tenants/{tenant}/support-access' => ['type' => 'platform', 'test' => SupportAccessTest::class.'::test_anfrage_freigabe_zugriff_und_protokoll'],
+            'POST api/v1/platform/support-access/enter' => ['type' => 'self', 'test' => SupportAccessTest::class.'::test_ohne_freigabe_kein_zugriff'],
+            'POST api/v1/platform/support-access/leave' => ['type' => 'self', 'test' => SupportAccessTest::class.'::test_anfrage_freigabe_zugriff_und_protokoll'],
+            'GET api/v1/support-access' => ['type' => 'list', 'test' => SupportAccessTest::class.'::test_mandant_sieht_nur_eigene_anfragen'],
+            'POST api/v1/support-access/{grant}/approve' => ['type' => 'probe'],
+            'POST api/v1/support-access/{grant}/deny' => ['type' => 'probe'],
+            'POST api/v1/support-access/{grant}/revoke' => ['type' => 'probe'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

@@ -9,6 +9,7 @@ use App\Enums\UserStatus;
 use App\Modules\ModuleManager;
 use App\Notifications\PasswordResetNotification;
 use App\Tenancy\BelongsToTenant;
+use App\Tenancy\SupportAccessContext;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -80,6 +81,16 @@ class User extends Authenticatable
             $keys = array_values(array_filter($keys, fn (string $key) => $modules->permissionActive($this->tenant_id, $key)));
         }
 
+        // Support-Zugriff: zusätzlich nur lesende Rechte des Mandanten, nie Schreibrechte (Konzept 5.3)
+        if (($grant = app(SupportAccessContext::class)->activeFor($this)) !== null) {
+            $modules = app(ModuleManager::class);
+            $view = array_filter(
+                app(PermissionRegistry::class)->keys(),
+                fn (string $key) => ! PermissionRegistry::isPlatformKey($key) && str_ends_with($key, '.view') && $modules->permissionActive($grant->tenant_id, $key),
+            );
+            $keys = array_values(array_unique([...$keys, ...$view]));
+        }
+
         return $this->permissionCache = $keys;
     }
 
@@ -112,7 +123,17 @@ class User extends Authenticatable
     /** Für den Kontext: null = alle Organisationen des Mandanten. */
     public function contextOrganizationIds(): ?array
     {
+        if (app(SupportAccessContext::class)->activeFor($this) !== null) {
+            return null; // Support-Zugriff sieht alle Kunden des Mandanten (lesend)
+        }
+
         return $this->organization_scope === OrganizationScope::All ? null : $this->assignedOrganizationIds();
+    }
+
+    /** Mandant des Benutzers; für Plattformadministratoren im Support-Zugriff der freigegebene Mandant. */
+    public function effectiveTenantId(): ?string
+    {
+        return $this->tenant_id ?? app(SupportAccessContext::class)->activeFor($this)?->tenant_id;
     }
 
     public function isLocked(): bool

@@ -3,8 +3,11 @@
 namespace App\Http\Resources;
 
 use App\Auth\Mfa\MfaService;
+use App\Models\Tenant;
 use App\Models\User;
 use App\Modules\ModuleManager;
+use App\Tenancy\SupportAccessContext;
+use App\Tenancy\TenantContext;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -26,7 +29,23 @@ class UserResource extends JsonResource
             'mfa_enabled' => app(MfaService::class)->isEnabled($this->resource),
             'mfa_required' => $this->requiresMfa(),
             'permissions' => $this->permissionKeys(),
-            'support_access' => null, // folgt mit dem Support-Zugriff (Konzept 5.3)
+            'support_access' => $this->supportAccess(),
+        ];
+    }
+
+    /** Nur für Plattformadministratoren im freigegebenen Support-Zugriff. */
+    private function supportAccess(): ?array
+    {
+        $grant = app(SupportAccessContext::class)->activeFor($this->resource);
+        if ($grant === null) {
+            return null;
+        }
+
+        return [
+            'grant_id' => $grant->id,
+            'until' => $grant->expires_at->toIso8601String(),
+            'reason' => $grant->reason,
+            'tenant' => ['id' => $grant->tenant_id, 'name' => app(TenantContext::class)->runAsSystem('support.me', fn () => Tenant::query()->whereKey($grant->tenant_id)->value('name'))],
         ];
     }
 }

@@ -15,6 +15,14 @@ enum AuditEventType: string
     case ResponsibilityChanged = 'user.responsibility_changed';
     case UserDisabled = 'user.disabled';
     case UserEnabled = 'user.enabled';
+    case SupportRequested = 'support.requested';
+    case SupportApproved = 'support.approved';
+    case SupportDenied = 'support.denied';
+    case SupportRevoked = 'support.revoked';
+    case SupportExpired = 'support.expired';
+    case SupportEntered = 'support.entered';
+    case SupportLeft = 'support.left';
+    case SupportUsed = 'support.used';
     case RoleCreated = 'role.created';
     case RoleUpdated = 'role.updated';
     case RoleDeleted = 'role.deleted';

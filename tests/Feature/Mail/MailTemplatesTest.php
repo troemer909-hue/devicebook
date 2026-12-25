@@ -7,6 +7,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Notifications\InvitationNotification;
 use App\Notifications\PasswordResetNotification;
+use App\Notifications\SupportAccessRequested;
 use App\Notifications\TemplatedMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
@@ -60,7 +61,7 @@ class MailTemplatesTest extends TestCase
 
     public function test_alle_vorlagen_sind_erfasst(): void
     {
-        $this->assertEqualsCanonicalizing([InvitationNotification::class, PasswordResetNotification::class], $this->templates());
+        $this->assertEqualsCanonicalizing([InvitationNotification::class, PasswordResetNotification::class, SupportAccessRequested::class], $this->templates());
     }
 
     public function test_jede_vorlage_erscheint_in_der_sprache_des_empfaengers(): void
@@ -80,11 +81,13 @@ class MailTemplatesTest extends TestCase
                 $subject = $this->inLocale($locale, fn () => $notification->toMail($user)->subject);
                 $this->assertNotEmpty($subject);
                 $this->assertStringNotContainsString('auth.mail', $html, "$class/$locale: Textschlüssel statt Text");
-                $this->assertDoesNotMatchRegularExpression('/(?<![a-z])(mail|auth)\.[a-z_]+\.?[a-z_]*(?=[\s<])/', strip_tags($html), "$class/$locale: Textschlüssel sichtbar");
+                $this->assertDoesNotMatchRegularExpression('/(?<![a-z])(mail|auth|support)\.[a-z_]+\.?[a-z_]*(?=[\s<])/', strip_tags($html), "$class/$locale: Textschlüssel sichtbar");
                 $this->assertStringContainsString('Erika Muster', $html);
                 $this->assertStringContainsString(self::FOOTER[$locale], $html, "$class/$locale: Fußzeile");
                 $this->assertStringContainsString('DeviceBook', $html);
-                $this->assertStringContainsString('beispiel-token', $html, 'Link mit Token');
+                if (property_exists($class, 'token')) {
+                    $this->assertStringContainsString('beispiel-token', $html, 'Link mit Token');
+                }
                 $seenSubjects[$class][$locale] = $subject;
             }
         }

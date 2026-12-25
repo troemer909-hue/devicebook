@@ -27,5 +27,6 @@ return [
     'documents_manage' => 'Управление документами',
     'devices_import' => 'Импорт устройств',
     'devices_export' => 'Экспорт устройств',
+    'devices_handover' => 'Передавать устройства другим клиентам',
     'devices_release' => 'Снять блокировку устройства',
 ];

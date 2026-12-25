@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Device;
+use App\Models\DeviceHandover;
 use App\Models\Document;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -23,8 +24,12 @@ class DocumentPolicy extends BasePolicy
         if ($user->hasPermission('sites.view_all')) {
             return true;
         }
-        $deviceIds = $model instanceof Document ? $model->links()->where('linkable_type', 'device')->pluck('linkable_id') : collect();
+        $links = $model instanceof Document ? $model->links() : null;
+        $deviceIds = $links?->where('linkable_type', 'device')->pluck('linkable_id') ?? collect();
+        // Zurückbehaltene Dokumente hängen an der Archivkopie der Übergabe (nur der Vorbesitzer sieht sie)
+        $handoverIds = $model instanceof Document ? $model->links()->where('linkable_type', 'handover')->pluck('linkable_id') : collect();
 
-        return $deviceIds->isNotEmpty() && Device::query()->visibleTo($user)->whereIn('id', $deviceIds)->exists();
+        return ($deviceIds->isNotEmpty() && Device::query()->visibleTo($user)->whereIn('id', $deviceIds)->exists())
+            || ($handoverIds->isNotEmpty() && DeviceHandover::query()->whereIn('id', $handoverIds)->exists());
     }
 }

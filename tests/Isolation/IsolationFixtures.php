@@ -11,6 +11,7 @@ use App\Models\Department;
 use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\DeviceComponentLink;
+use App\Models\DeviceHandover;
 use App\Models\DeviceModel;
 use App\Models\DeviceQrToken;
 use App\Models\DeviceType;
@@ -167,6 +168,17 @@ final class IsolationFixtures
 
                 return ['id' => $run->id, 'marker' => $run->original_name];
             },
+            // Übergabe-Archivkopie des Kunden A1 (Vorbesitzer); marker = Name der durchführenden Person
+            'handover' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $to = Organization::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Zielkunde '.uniqid()]);
+                $h = DeviceHandover::query()->create([
+                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'to_organization_id' => $to->id, 'device_id' => $device->id, 'reason' => 'sale', 'handover_date' => '2026-01-01',
+                    'categories' => ['core' => true], 'open_items' => 'block', 'device_ids' => [$device->id], 'archive' => ['from' => ['id' => $org->id, 'name' => $org->name]], 'performed_by_name' => 'Fixture-Übergabe '.uniqid(),
+                ]);
+
+                return ['id' => $h->id, 'marker' => $h->performed_by_name];
+            },
             // Fertiger Export mit Datei; marker = Name der erstellenden Person
             'exportRun' => function ($tenant) {
                 $id = (string) Str::uuid();
@@ -254,6 +266,17 @@ final class IsolationFixtures
         return ['reason' => 'Fixture-Freigabe'];
     }
 
+    /** Zielkunde mit Standort im selben Mandanten für die Übergabeprobe. */
+    private static function handoverTarget(Organization $org): array
+    {
+        return app(TenantContext::class)->runAsSystem('isolation.fixture', function () use ($org) {
+            $to = Organization::factory()->create(['tenant_id' => $org->tenant_id, 'name' => 'Fixture-Zielkunde '.uniqid()]);
+            $site = Site::factory()->create(['tenant_id' => $org->tenant_id, 'organization_id' => $to->id]);
+
+            return ['target_organization_id' => $to->id, 'handover_date' => '2026-02-01', 'reason' => 'sale', 'site_id' => $site->id];
+        });
+    }
+
     private static function spare(Organization $org): string
     {
         return app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => self::device(Tenant::query()->findOrFail($org->tenant_id), $org)->id);
@@ -281,6 +304,7 @@ final class IsolationFixtures
     {
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
+            'POST api/v1/devices/{device}/handover' => self::handoverTarget($org),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
             'POST api/v1/devices/{device}/labels' => ['layout' => 'small'],
             'PUT api/v1/imports/{importRun}/mapping' => ['mapping' => ['name' => 'Bezeichnung']],

@@ -27,5 +27,6 @@ return [
     'documents_manage' => 'Belgeleri yönet',
     'devices_import' => 'Cihazları içe aktar',
     'devices_export' => 'Cihazları dışa aktar',
+    'devices_handover' => 'Cihazları başka müşterilere devret',
     'devices_release' => 'Cihaz engelini kaldır',
 ];

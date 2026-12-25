@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
 use App\Http\Controllers\Api\V1\DeviceComponentController;
 use App\Http\Controllers\Api\V1\DeviceController;
+use App\Http\Controllers\Api\V1\DeviceHandoverController;
 use App\Http\Controllers\Api\V1\DeviceQrController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
@@ -118,6 +119,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Geräteübergabe an einen anderen Kunden (nur Serviceorganisation, devices.handover) und Archivkopien
+        Route::get('/devices/{device}/handover', [DeviceHandoverController::class, 'preview'])->middleware('can:devices.handover');
+        Route::post('/devices/{device}/handover', [DeviceHandoverController::class, 'store'])->middleware('can:devices.handover');
+        Route::get('/device-handovers', [DeviceHandoverController::class, 'index'])->middleware('can:devices.view');
+        Route::get('/device-handovers/{handover}', [DeviceHandoverController::class, 'show'])->middleware('can:devices.view');
         // CSV-Export von Gerätelisten (Berechtigung devices.export; Datei zeitlich begrenzt abrufbar)
         Route::get('/exports/columns', [ExportController::class, 'columns'])->middleware('can:devices.export');
         Route::post('/exports/devices', [ExportController::class, 'storeDevices'])->middleware('can:devices.export');

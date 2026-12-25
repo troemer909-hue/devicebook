@@ -27,5 +27,6 @@ return [
     'documents_manage' => 'Manage documents',
     'devices_import' => 'Import devices',
     'devices_export' => 'Export devices',
+    'devices_handover' => 'Hand over devices to other customers',
     'devices_release' => 'Release device lock',
 ];

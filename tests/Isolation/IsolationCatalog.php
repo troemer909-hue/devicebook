@@ -12,6 +12,7 @@ use Tests\Feature\Catalog\ModelCatalogTest;
 use Tests\Feature\Catalog\TypeMigrationTest;
 use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
+use Tests\Feature\Devices\HandoverTest;
 use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
@@ -182,6 +183,10 @@ final class IsolationCatalog
             'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['type' => 'probe'],
             'POST api/v1/qr/resolve' => ['type' => 'self', 'test' => DeviceQrTest::class.'::test_fremde_deaktivierte_und_unbekannte_token_liefern_dieselbe_neutrale_antwort'],
             'POST api/v1/devices/{device}/labels' => ['type' => 'probe'],
+            'GET api/v1/devices/{device}/handover' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/handover' => ['type' => 'probe'],
+            'GET api/v1/device-handovers/{handover}' => ['type' => 'probe'],
+            'GET api/v1/device-handovers' => ['type' => 'list', 'test' => HandoverTest::class.'::test_vorbesitzer_verliert_zugriff_und_behaelt_archivkopie'],
             'GET api/v1/exports/{exportRun}' => ['type' => 'probe'],
             'GET api/v1/exports/{exportRun}/download' => ['type' => 'probe'],
             'GET api/v1/exports/columns' => ['type' => 'self', 'test' => ExportTest::class.'::test_spalten_enthalten_nur_sichtbare_felder_und_werte_bleiben_verborgen'],

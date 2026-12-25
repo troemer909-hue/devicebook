@@ -27,5 +27,6 @@ return [
     'documents_manage' => 'Dokumente verwalten',
     'devices_import' => 'Geräte importieren',
     'devices_export' => 'Geräte exportieren',
+    'devices_handover' => 'Geräte an andere Kunden übergeben',
     'devices_release' => 'Gerätesperre aufheben',
 ];

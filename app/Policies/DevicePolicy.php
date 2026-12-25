@@ -15,12 +15,17 @@ class DevicePolicy extends BasePolicy
 
     protected function permissionFor(string $ability): string
     {
-        return in_array($ability, ['decommission', 'release'], true) ? $ability : parent::permissionFor($ability);
+        return in_array($ability, ['decommission', 'release', 'handover'], true) ? $ability : parent::permissionFor($ability);
     }
 
     public function decommission(User $user, Model $model): bool
     {
         return $this->allows($user, 'decommission', $model);
+    }
+
+    public function handover(User $user, Model $model): bool
+    {
+        return $this->allows($user, 'handover', $model);
     }
 
     public function release(User $user, Model $model): bool

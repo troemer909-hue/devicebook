@@ -1,0 +1,25 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); margin: 0; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill.soon { background: var(--soon-bg); color: var(--soon-fg); }
+.pill.over { background: var(--over-bg); color: var(--over-fg); }
+.pill.na { background: var(--na-bg); color: var(--na-fg); }
+.pill.lock { background: var(--lock-bg); color: var(--lock-fg); }
+.pill.svc { background: var(--svc-bg); color: var(--svc-fg); }

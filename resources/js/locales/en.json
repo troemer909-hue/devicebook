@@ -1,0 +1,10 @@
+{
+  "app": { "name": "DeviceBook", "tagline": "Digital device file" },
+  "nav": {
+    "dashboard": "Dashboard", "devices": "Devices", "catalog": "Device catalog", "sites": "Sites",
+    "maintenance": "Maintenance", "inspections": "Inspections", "service": "Service requests",
+    "documents": "Documents", "warranties": "Warranties", "users": "Users", "settings": "Settings"
+  },
+  "theme": { "dark": "Dark", "light": "Light" },
+  "dashboard": { "title": "Dashboard", "placeholder": "The dashboard will be built here (issue DB-0xx)." }
+}

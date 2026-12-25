@@ -1,0 +1,10 @@
+{
+  "app": { "name": "DeviceBook", "tagline": "Цифровое досье устройства" },
+  "nav": {
+    "dashboard": "Панель", "devices": "Устройства", "catalog": "Каталог устройств", "sites": "Объекты",
+    "maintenance": "Обслуживание", "inspections": "Проверки", "service": "Заявки на сервис",
+    "documents": "Документы", "warranties": "Гарантии", "users": "Пользователи", "settings": "Настройки"
+  },
+  "theme": { "dark": "Тёмная", "light": "Светлая" },
+  "dashboard": { "title": "Панель", "placeholder": "Здесь будет панель (задача DB-0xx)." }
+}

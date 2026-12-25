@@ -1,0 +1,10 @@
+{
+  "app": { "name": "DeviceBook", "tagline": "Digitale Geräteakte" },
+  "nav": {
+    "dashboard": "Dashboard", "devices": "Geräte", "catalog": "Gerätekatalog", "sites": "Standorte",
+    "maintenance": "Wartungen", "inspections": "Prüfungen", "service": "Serviceanfragen",
+    "documents": "Dokumente", "warranties": "Garantien", "users": "Benutzer", "settings": "Einstellungen"
+  },
+  "theme": { "dark": "Dunkel", "light": "Hell" },
+  "dashboard": { "title": "Dashboard", "placeholder": "Hier entsteht das Dashboard (Issue DB-0xx)." }
+}

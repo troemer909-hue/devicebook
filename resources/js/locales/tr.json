@@ -1,0 +1,10 @@
+{
+  "app": { "name": "DeviceBook", "tagline": "Dijital cihaz dosyası" },
+  "nav": {
+    "dashboard": "Panel", "devices": "Cihazlar", "catalog": "Cihaz kataloğu", "sites": "Konumlar",
+    "maintenance": "Bakımlar", "inspections": "Muayeneler", "service": "Servis talepleri",
+    "documents": "Belgeler", "warranties": "Garantiler", "users": "Kullanıcılar", "settings": "Ayarlar"
+  },
+  "theme": { "dark": "Koyu", "light": "Açık" },
+  "dashboard": { "title": "Panel", "placeholder": "Panel burada oluşturulacak (görev DB-0xx)." }
+}

@@ -1,0 +1,17 @@
+/* Design-Tokens (Grundlage: UI-Prototyp). Hell/Dunkel über die Klasse .dark am <html>-Element. */
+:root {
+    --bg: #F4F6F9; --surface: #fff; --ink: #0F1B2D; --text2: #2B3647; --muted: #4A576B;
+    --line: #E1E6EF; --line2: #EEF1F6; --line3: #D5DBE6; --thead: #F8FAFC; --hover: #F6F8FC; --tile: #F0F3F9;
+    --link: #2236A0; --chipbg: #E0E7FF; --side: #0F1B2D; --danger: #8F1A1A; --accent: #3B5BDB;
+    --ok-bg: #E1F4E8; --ok-fg: #0F5B34; --soon-bg: #FFEFC2; --soon-fg: #74460A;
+    --over-bg: #FCDDDA; --over-fg: #8F1A1A; --na-bg: #E6EAF1; --na-fg: #414D60;
+    --lock-bg: #0F1B2D; --lock-fg: #fff; --svc-bg: #E0E7FF; --svc-fg: #2236A0;
+}
+.dark {
+    --bg: #0B1220; --surface: #131C2E; --ink: #EAF0FA; --text2: #CBD5E6; --muted: #A3B0C5;
+    --line: #25314A; --line2: #202B42; --line3: #33425F; --thead: #101828; --hover: #18233A; --tile: #1C2740;
+    --link: #9DB2FF; --chipbg: #1E2A5C; --side: #070C16; --danger: #FF9C94;
+    --ok-bg: #123524; --ok-fg: #7FE0A8; --soon-bg: #3A2C0A; --soon-fg: #F5C65B;
+    --over-bg: #3F1616; --over-fg: #FF9C94; --na-bg: #26324A; --na-fg: #B7C3D9;
+    --lock-bg: #E6ECF7; --lock-fg: #0F1B2D; --svc-bg: #1E2A5C; --svc-fg: #A9BBFF;
+}

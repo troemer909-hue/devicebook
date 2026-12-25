@@ -47,6 +47,7 @@ return [
         'document_uploaded' => 'Belge yüklendi',
         'document_updated' => 'Belge değiştirildi',
         'document_blocked' => 'Belge engellendi',
+        'export_downloaded' => 'Dışa aktarım indirildi',
         'export_created' => 'Dışa aktarma oluşturuldu',
         'status_changed' => 'Durum değişti',
         'record_locked' => 'Kayıt kilitlendi',

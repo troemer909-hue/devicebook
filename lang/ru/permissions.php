@@ -26,5 +26,6 @@ return [
     'documents_view' => 'Просмотр документов',
     'documents_manage' => 'Управление документами',
     'devices_import' => 'Импорт устройств',
+    'devices_export' => 'Экспорт устройств',
     'devices_release' => 'Снять блокировку устройства',
 ];

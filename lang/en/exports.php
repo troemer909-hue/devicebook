@@ -1,0 +1,35 @@
+<?php
+
+return [
+    'column_unknown' => 'The column “:column” does not exist or is not visible.',
+    'too_large' => 'The export contains more than :max devices. Please narrow the selection.',
+    'creator_missing' => 'The person who requested the export no longer exists.',
+    'failed' => 'The export could not be created.',
+    'no_file' => 'There is no file for this export.',
+    'expired' => 'The download has expired. Please create the export again.',
+    'yes' => 'Yes',
+    'no' => 'No',
+    'status' => [
+        'active' => 'Active',
+        'fault' => 'Fault',
+        'blocked' => 'Blocked',
+        'out_of_service' => 'Out of service',
+        'unclear' => 'Unclear',
+    ],
+    'columns' => [
+        'name' => 'Name',
+        'serial_number' => 'Serial number',
+        'inventory_number' => 'Inventory number',
+        'organization' => 'Customer',
+        'site' => 'Site',
+        'device_type' => 'Device type',
+        'manufacturer' => 'Manufacturer',
+        'model' => 'Model',
+        'operating_status' => 'Operating status',
+        'purchased_on' => 'Purchase date',
+        'commissioned_on' => 'Commissioning',
+        'decommissioned_on' => 'Out of service since',
+        'incomplete' => 'Incomplete',
+        'id' => 'ID',
+    ],
+];

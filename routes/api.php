@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\DeviceQrController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\DocumentController;
+use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ImportController;
@@ -117,6 +118,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // CSV-Export von Gerätelisten (Berechtigung devices.export; Datei zeitlich begrenzt abrufbar)
+        Route::get('/exports/columns', [ExportController::class, 'columns'])->middleware('can:devices.export');
+        Route::post('/exports/devices', [ExportController::class, 'storeDevices'])->middleware('can:devices.export');
+        Route::get('/exports/{exportRun}', [ExportController::class, 'show'])->middleware('can:devices.export');
+        Route::get('/exports/{exportRun}/download', [ExportController::class, 'download'])->middleware('can:devices.export');
         // CSV-Import von Geräten (Berechtigung devices.import); Upload-Route ohne Pfadparameter
         Route::get('/imports', [ImportController::class, 'index'])->middleware('can:devices.import');
         Route::post('/imports', [ImportController::class, 'store'])->middleware('can:devices.import');

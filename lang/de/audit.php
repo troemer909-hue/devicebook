@@ -47,6 +47,7 @@ return [
         'document_uploaded' => 'Dokument hochgeladen',
         'document_updated' => 'Dokument geändert',
         'document_blocked' => 'Dokument gesperrt',
+        'export_downloaded' => 'Export heruntergeladen',
         'export_created' => 'Export erstellt',
         'status_changed' => 'Status geändert',
         'record_locked' => 'Datensatz gesperrt',

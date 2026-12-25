@@ -47,6 +47,7 @@ return [
         'document_uploaded' => 'Document uploaded',
         'document_updated' => 'Document changed',
         'document_blocked' => 'Document blocked',
+        'export_downloaded' => 'Export downloaded',
         'export_created' => 'Export created',
         'status_changed' => 'Status changed',
         'record_locked' => 'Record locked',

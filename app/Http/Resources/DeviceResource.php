@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Exports\VisibleFieldKeys;
 use App\Models\Device;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -33,7 +34,8 @@ class DeviceResource extends JsonResource
             'purchased_on' => $this->purchased_on?->toDateString(),
             'commissioned_on' => $this->commissioned_on?->toDateString(),
             'operating_status' => $this->operating_status->value,
-            'values' => $this->field_values ?? (object) [],
+            // Nur Felder, die der Benutzer sehen darf (interne Felder bleiben Kunden verborgen)
+            'values' => (object) VisibleFieldKeys::filter($request->user(), $this->device_type_version_id, $this->field_values),
             'incomplete' => $this->incomplete,
             'decommissioned_on' => $this->decommissioned_on?->toDateString(),
             'decommission_reason' => $this->decommission_reason,

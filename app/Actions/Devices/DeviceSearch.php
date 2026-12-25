@@ -2,6 +2,7 @@
 
 namespace App\Actions\Devices;
 
+use App\Exports\VisibleFieldKeys;
 use App\Models\Device;
 use App\Models\DeviceFieldIndex;
 use App\Models\DeviceTypeVersion;
@@ -18,7 +19,17 @@ class DeviceSearch
     /** @param  array<string, mixed>  $f */
     public function paginate(User $user, array $f): LengthAwarePaginator
     {
-        $query = Device::query()->visibleTo($user)->with(['site', 'organization', 'type', 'manufacturer', 'model']);
+        $query = $this->query($user, $f)->with(['site', 'organization', 'type', 'manufacturer', 'model']);
+        $sort = in_array($f['sort'] ?? '', self::SORTS, true) ? $f['sort'] : 'name';
+        $query->orderBy($sort, ($f['direction'] ?? 'asc') === 'desc' ? 'desc' : 'asc')->orderBy('id');
+
+        return $query->paginate(min(max((int) ($f['per_page'] ?? 25), 1), 100));
+    }
+
+    /** Gefilterte Geräte, soweit der Benutzer sie sehen darf (ohne Sortierung und Seitenaufteilung). */
+    public function query(User $user, array $f): Builder
+    {
+        $query = Device::query()->visibleTo($user);
         foreach (['organization_id', 'site_id', 'room_id', 'department_id', 'device_type_id', 'manufacturer_id', 'device_model_id', 'operating_status'] as $column) {
             if (! empty($f[$column])) {
                 $query->whereIn($column, (array) $f[$column]);
@@ -33,30 +44,28 @@ class DeviceSearch
             default => $query->whereNull('decommissioned_on'),
         };
         if (($f['q'] ?? '') !== '') {
-            $this->text($query, (string) $f['q']);
+            $this->text($query, (string) $f['q'], $user);
         }
         foreach ((array) ($f['fields'] ?? []) as $key => $condition) {
-            $this->dynamic($query, (string) $f['device_type_id'] ?? '', (string) $key, $condition);
+            $this->dynamic($query, (string) ($f['device_type_id'] ?? ''), (string) $key, $condition, $user);
         }
-        $sort = in_array($f['sort'] ?? '', self::SORTS, true) ? $f['sort'] : 'name';
-        $query->orderBy($sort, ($f['direction'] ?? 'asc') === 'desc' ? 'desc' : 'asc')->orderBy('id');
 
-        return $query->paginate(min(max((int) ($f['per_page'] ?? 25), 1), 100));
+        return $query;
     }
 
-    private function text(Builder $query, string $q): void
+    private function text(Builder $query, string $q, User $user): void
     {
         $like = '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q).'%';
-        $query->where(function (Builder $w) use ($like) {
+        $query->where(function (Builder $w) use ($like, $user) {
             $w->whereRaw("name LIKE ? ESCAPE '!'", [$like])->orWhereRaw("serial_number LIKE ? ESCAPE '!'", [$like])->orWhereRaw("inventory_number LIKE ? ESCAPE '!'", [$like])
-                ->orWhereIn('id', DeviceFieldIndex::query()->whereRaw("v_str LIKE ? ESCAPE '!'", [$like])->whereIn('field_id', FieldDefinition::query()->where('searchable', true)->select('id'))->select('device_id'));
+                ->orWhereIn('id', DeviceFieldIndex::query()->whereRaw("v_str LIKE ? ESCAPE '!'", [$like])->whereIn('field_id', VisibleFieldKeys::restrict(FieldDefinition::query()->where('searchable', true), $user)->select('id'))->select('device_id'));
         });
     }
 
     /** @param  mixed  $condition  Wert (gleich) oder ['min' => …, 'max' => …] */
-    private function dynamic(Builder $query, string $typeId, string $key, mixed $condition): void
+    private function dynamic(Builder $query, string $typeId, string $key, mixed $condition, User $user): void
     {
-        $fieldIds = FieldDefinition::query()->where('key', $key)->where('filterable', true)
+        $fieldIds = VisibleFieldKeys::restrict(FieldDefinition::query()->where('key', $key)->where('filterable', true), $user)
             ->whereIn('device_type_version_id', DeviceTypeVersion::query()->where('device_type_id', $typeId)->select('id'))->get();
         if ($fieldIds->isEmpty()) {
             $query->whereRaw('1 = 0');

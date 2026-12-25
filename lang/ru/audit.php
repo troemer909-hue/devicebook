@@ -47,6 +47,7 @@ return [
         'document_uploaded' => 'Документ загружен',
         'document_updated' => 'Документ изменён',
         'document_blocked' => 'Документ заблокирован',
+        'export_downloaded' => 'Экспорт скачан',
         'export_created' => 'Экспорт создан',
         'status_changed' => 'Статус изменён',
         'record_locked' => 'Запись заблокирована',

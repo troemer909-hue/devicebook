@@ -18,6 +18,7 @@ use App\Models\DeviceTypeVersion;
 use App\Models\Document;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
+use App\Models\ExportRun;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\ImportRun;
@@ -165,6 +166,18 @@ final class IsolationFixtures
                 ]);
 
                 return ['id' => $run->id, 'marker' => $run->original_name];
+            },
+            // Fertiger Export mit Datei; marker = Name der erstellenden Person
+            'exportRun' => function ($tenant) {
+                $id = (string) Str::uuid();
+                $path = 'exports/'.$tenant->id.'/'.$id.'.csv';
+                Storage::disk('local')->put($path, "Bezeichnung\n");
+                $run = ExportRun::query()->create([
+                    'id' => $id, 'tenant_id' => $tenant->id, 'created_by_name' => 'Fixture-Export '.uniqid(), 'kind' => 'devices', 'columns' => ['name'], 'filters' => [], 'status' => 'done', 'total' => 0,
+                    'file_path' => $path, 'file_size' => 12, 'expires_at' => now()->addHour(),
+                ]);
+
+                return ['id' => $run->id, 'marker' => $run->created_by_name];
             },
             // Fertiger Etikettenauftrag mit PDF; marker = Name der erstellenden Person
             'batch' => function ($tenant) {

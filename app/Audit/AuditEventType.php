@@ -51,6 +51,7 @@ enum AuditEventType: string
     case DocumentUpdated = 'document.updated';
     case DocumentBlocked = 'document.blocked';
     case ExportCreated = 'export.created';
+    case ExportDownloaded = 'export.downloaded';
     case StatusChanged = 'status.changed';
     case Locked = 'record.locked';
     case Released = 'record.released';

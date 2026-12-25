@@ -26,5 +26,6 @@ return [
     'documents_view' => 'Dokumente ansehen',
     'documents_manage' => 'Dokumente verwalten',
     'devices_import' => 'Geräte importieren',
+    'devices_export' => 'Geräte exportieren',
     'devices_release' => 'Gerätesperre aufheben',
 ];

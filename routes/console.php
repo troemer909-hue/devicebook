@@ -22,3 +22,6 @@ Schedule::command('labels:purge')->hourly();
 
 // Dokumentenzentrum (DB-056): offene oder fehlgeschlagene Virenscans wiederholen
 Schedule::command('documents:rescan')->everyFiveMinutes();
+
+// CSV-Exporte (DB-060): abgelaufene Dateien löschen
+Schedule::command('exports:purge')->hourly();

@@ -1,0 +1,35 @@
+<?php
+
+return [
+    'column_unknown' => 'Die Spalte „:column“ gibt es nicht oder sie ist nicht sichtbar.',
+    'too_large' => 'Der Export enthält mehr als :max Geräte. Bitte die Auswahl einschränken.',
+    'creator_missing' => 'Die Person, die den Export angefordert hat, existiert nicht mehr.',
+    'failed' => 'Der Export konnte nicht erstellt werden.',
+    'no_file' => 'Für diesen Export gibt es keine Datei.',
+    'expired' => 'Der Download ist abgelaufen. Bitte den Export neu erstellen.',
+    'yes' => 'Ja',
+    'no' => 'Nein',
+    'status' => [
+        'active' => 'Aktiv',
+        'fault' => 'Störung',
+        'blocked' => 'Gesperrt',
+        'out_of_service' => 'Außer Betrieb',
+        'unclear' => 'Unklar',
+    ],
+    'columns' => [
+        'name' => 'Bezeichnung',
+        'serial_number' => 'Seriennummer',
+        'inventory_number' => 'Inventarnummer',
+        'organization' => 'Kunde',
+        'site' => 'Standort',
+        'device_type' => 'Gerätetyp',
+        'manufacturer' => 'Hersteller',
+        'model' => 'Modell',
+        'operating_status' => 'Betriebsstatus',
+        'purchased_on' => 'Kaufdatum',
+        'commissioned_on' => 'Inbetriebnahme',
+        'decommissioned_on' => 'Außer Betrieb seit',
+        'incomplete' => 'Unvollständig',
+        'id' => 'Kennung',
+    ],
+];

@@ -26,5 +26,6 @@ return [
     'documents_view' => 'Belgeleri görüntüle',
     'documents_manage' => 'Belgeleri yönet',
     'devices_import' => 'Cihazları içe aktar',
+    'devices_export' => 'Cihazları dışa aktar',
     'devices_release' => 'Cihaz engelini kaldır',
 ];

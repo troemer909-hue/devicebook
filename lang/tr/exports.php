@@ -1,0 +1,35 @@
+<?php
+
+return [
+    'column_unknown' => '“:column” sütunu yok veya görünür değil.',
+    'too_large' => 'Dışa aktarım :max cihazdan fazlasını içeriyor. Lütfen seçimi daraltın.',
+    'creator_missing' => 'Dışa aktarımı isteyen kişi artık yok.',
+    'failed' => 'Dışa aktarım oluşturulamadı.',
+    'no_file' => 'Bu dışa aktarım için dosya yok.',
+    'expired' => 'İndirme süresi doldu. Lütfen dışa aktarımı yeniden oluşturun.',
+    'yes' => 'Evet',
+    'no' => 'Hayır',
+    'status' => [
+        'active' => 'Etkin',
+        'fault' => 'Arıza',
+        'blocked' => 'Engelli',
+        'out_of_service' => 'Hizmet dışı',
+        'unclear' => 'Belirsiz',
+    ],
+    'columns' => [
+        'name' => 'Ad',
+        'serial_number' => 'Seri numarası',
+        'inventory_number' => 'Envanter numarası',
+        'organization' => 'Müşteri',
+        'site' => 'Konum',
+        'device_type' => 'Cihaz türü',
+        'manufacturer' => 'Üretici',
+        'model' => 'Model',
+        'operating_status' => 'Çalışma durumu',
+        'purchased_on' => 'Satın alma tarihi',
+        'commissioned_on' => 'Devreye alma',
+        'decommissioned_on' => 'Hizmet dışı tarihi',
+        'incomplete' => 'Eksik',
+        'id' => 'Kimlik',
+    ],
+];

@@ -26,5 +26,6 @@ return [
     'documents_view' => 'View documents',
     'documents_manage' => 'Manage documents',
     'devices_import' => 'Import devices',
+    'devices_export' => 'Export devices',
     'devices_release' => 'Release device lock',
 ];

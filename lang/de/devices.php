@@ -30,4 +30,10 @@ return [
     'qr_neutral' => 'Dieser Code ist nicht gültig oder nicht verfügbar.',
     'qr_active_exists' => 'Das Gerät hat bereits einen aktiven QR-Code. Zum Ersetzen den Code neu ausstellen.',
     'qr_already_deactivated' => 'Dieser QR-Code ist bereits deaktiviert.',
+    'labels_too_many' => 'Es sind höchstens :max Geräte je Auftrag möglich.',
+    'labels_unknown_device' => 'Mindestens ein Gerät ist unbekannt.',
+    'labels_failed' => 'Die Etiketten konnten nicht erzeugt werden. Es wurden keine QR-Codes geändert.',
+    'labels_reissue_reason' => 'Etikett neu gedruckt',
+    'labels_no_file' => 'Für diesen Auftrag gibt es keine Datei.',
+    'labels_expired' => 'Der Download ist abgelaufen. Bitte die Etiketten neu erzeugen.',
 ];

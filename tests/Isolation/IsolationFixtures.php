@@ -17,6 +17,7 @@ use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
+use App\Models\LabelBatch;
 use App\Models\Manufacturer;
 use App\Models\ModelDocument;
 use App\Models\ModelRevision;
@@ -30,6 +31,8 @@ use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
 use App\Tenancy\TenantContext;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Wie die Probe an echte Objekte von Mandant A / Kunde A kommt: Pfadparametername → Erzeuger.
@@ -133,6 +136,18 @@ final class IsolationFixtures
 
                 return ['id' => $device->id, 'marker' => $device->name];
             },
+            // Fertiger Etikettenauftrag mit PDF; marker = Name der erstellenden Person
+            'batch' => function ($tenant) {
+                $id = (string) Str::uuid();
+                $path = 'labels/'.$tenant->id.'/'.$id.'.pdf';
+                Storage::disk('local')->put($path, '%PDF-1.4 fixture');
+                $batch = LabelBatch::query()->create([
+                    'id' => $id, 'tenant_id' => $tenant->id, 'created_by_name' => 'Fixture-Person '.uniqid(), 'layout' => 'standard', 'mode' => 'new_only', 'options' => [], 'device_ids' => [],
+                    'status' => 'done', 'total' => 1, 'printed' => 1, 'file_path' => $path, 'file_size' => 16, 'expires_at' => now()->addHour(),
+                ]);
+
+                return ['id' => $batch->id, 'marker' => $batch->created_by_name];
+            },
             // Aktiver QR-Token eines Geräts des Kunden A1; marker = Name des Geräts
             'qrToken' => function ($tenant, $org) {
                 $device = self::device($tenant, $org);
@@ -206,6 +221,7 @@ final class IsolationFixtures
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
+            'POST api/v1/devices/{device}/labels' => ['layout' => 'small'],
             'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
             'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],

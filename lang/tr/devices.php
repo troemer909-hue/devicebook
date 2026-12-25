@@ -30,4 +30,10 @@ return [
     'qr_neutral' => 'Bu kod geçerli değil veya kullanılamıyor.',
     'qr_active_exists' => 'Cihazın zaten etkin bir QR kodu var. Değiştirmek için kodu yeniden verin.',
     'qr_already_deactivated' => 'Bu QR kodu zaten devre dışı.',
+    'labels_too_many' => 'Bir işte en fazla :max cihaz olabilir.',
+    'labels_unknown_device' => 'En az bir cihaz bilinmiyor.',
+    'labels_failed' => 'Etiketler oluşturulamadı. Hiçbir QR kodu değiştirilmedi.',
+    'labels_reissue_reason' => 'Etiket yeniden yazdırıldı',
+    'labels_no_file' => 'Bu iş için dosya yok.',
+    'labels_expired' => 'İndirme süresi doldu. Lütfen etiketleri yeniden oluşturun.',
 ];

@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
+use App\Http\Controllers\Api\V1\LabelController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModelController;
@@ -114,6 +115,13 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // QR-Etiketten (PDF als Hintergrundjob)
+        Route::get('/labels/settings', [LabelController::class, 'settings'])->middleware('can:devices.view');
+        Route::put('/labels/settings', [LabelController::class, 'saveSettings'])->middleware('can:settings.manage');
+        Route::post('/labels', [LabelController::class, 'store'])->middleware('can:devices.manage');
+        Route::post('/devices/{device}/labels', [LabelController::class, 'storeForDevice'])->middleware('can:devices.manage');
+        Route::get('/label-batches/{batch}', [LabelController::class, 'show'])->middleware('can:devices.manage');
+        Route::get('/label-batches/{batch}/download', [LabelController::class, 'download'])->middleware('can:devices.manage');
         // Katalog: Hersteller, Marken, Kategorien (global oder mandanteneigen)
         Route::get('/catalog/manufacturers', [ManufacturerController::class, 'index'])->middleware('can:catalog.view');
         Route::post('/catalog/manufacturers', [ManufacturerController::class, 'store'])->middleware('can:catalog.manage');

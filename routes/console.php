@@ -16,3 +16,6 @@ Schedule::command('support:expire')->everyMinute();
 Schedule::command('jobs:health --log')->everyFiveMinutes();
 Schedule::command('queue:prune-failed --hours='.config('jobs.prune_failed_hours'))->dailyAt('04:00');
 Schedule::command('queue:prune-batches --hours=48')->dailyAt('04:10');
+
+// QR-Etiketten (DB-053): abgelaufene PDFs löschen
+Schedule::command('labels:purge')->hourly();

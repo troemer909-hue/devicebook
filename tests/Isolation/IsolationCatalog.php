@@ -12,6 +12,7 @@ use Tests\Feature\Catalog\ModelCatalogTest;
 use Tests\Feature\Catalog\TypeMigrationTest;
 use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
+use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -177,6 +178,12 @@ final class IsolationCatalog
             'POST api/v1/devices/{device}/qr-tokens/reissue' => ['type' => 'probe'],
             'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['type' => 'probe'],
             'POST api/v1/qr/resolve' => ['type' => 'self', 'test' => DeviceQrTest::class.'::test_fremde_deaktivierte_und_unbekannte_token_liefern_dieselbe_neutrale_antwort'],
+            'POST api/v1/devices/{device}/labels' => ['type' => 'probe'],
+            'GET api/v1/label-batches/{batch}' => ['type' => 'probe'],
+            'GET api/v1/label-batches/{batch}/download' => ['type' => 'probe'],
+            'GET api/v1/labels/settings' => ['type' => 'self', 'test' => LabelTest::class.'::test_einstellungen_je_mandant'],
+            'PUT api/v1/labels/settings' => ['type' => 'self', 'test' => LabelTest::class.'::test_einstellungen_je_mandant'],
+            'POST api/v1/labels' => ['type' => 'self', 'test' => LabelTest::class.'::test_sammelauftrag_nur_eigene_geraete_und_grenzen'],
             'GET api/v1/catalog/deadline-requirements' => ['type' => 'list', 'test' => DeadlineRuleTest::class.'::test_liste_filter_und_mandantentrennung'],
             'POST api/v1/catalog/deadline-requirements' => ['type' => 'self', 'test' => DeadlineRuleTest::class.'::test_anlegen_verlangt_quelle_und_beginnt_mit_entwurf'],
             'GET api/v1/catalog/deadline-requirements/{requirement}' => ['type' => 'tenant'],

@@ -30,4 +30,10 @@ return [
     'qr_neutral' => 'This code is not valid or not available.',
     'qr_active_exists' => 'The device already has an active QR code. Reissue the code to replace it.',
     'qr_already_deactivated' => 'This QR code is already deactivated.',
+    'labels_too_many' => 'A job can contain at most :max devices.',
+    'labels_unknown_device' => 'At least one device is unknown.',
+    'labels_failed' => 'The labels could not be generated. No QR codes were changed.',
+    'labels_reissue_reason' => 'Label reprinted',
+    'labels_no_file' => 'There is no file for this job.',
+    'labels_expired' => 'The download has expired. Please generate the labels again.',
 ];

@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin User */
+class UserResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'locale' => $this->locale->value,
+            'tenant' => $this->tenant_id ? ['id' => $this->tenant_id, 'name' => $this->tenant?->name] : null,
+            'organization_scope' => $this->organization_scope->value,
+            'organization_ids' => $this->organization_scope->value === 'all' ? null : $this->assignedOrganizationIds(),
+            'is_platform_admin' => $this->is_platform_admin,
+        ];
+    }
+}

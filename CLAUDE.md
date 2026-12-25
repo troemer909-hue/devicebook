@@ -6,7 +6,7 @@ Mandantenfähige SaaS-Plattform zur Geräteverwaltung (digitale Geräteakte, War
 ## Stack
 - Backend: Laravel (PHP 8.3+), MySQL/MariaDB in Produktion (Strato, Deutschland), SQLite für Tests/lokal.
 - Frontend: Vue 3 + TypeScript + Vite, Pinia, vue-router, vue-i18n, Tailwind CSS v4 mit Design-Tokens (`resources/css/tokens.css`), Hell/Dunkel über `.dark` am `<html>`.
-- API: REST unter `/api/v1`, Sanctum-Authentifizierung (ab Issue DB-006). Die Web-App ist eine reine SPA gegen diese API.
+- API: REST unter `/api/v1`, Sanctum-Authentifizierung (cookiebasierte SPA-Sitzung, ab Issue DB-013). Die Web-App ist eine reine SPA gegen diese API.
 
 ## Befehle
 ```bash

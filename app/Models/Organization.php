@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\Locale;
 use App\Enums\OrganizationType;
+use App\Tenancy\BelongsToTenant;
+use App\Tenancy\OrganizationScope;
 use Database\Factories\OrganizationFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,12 +18,15 @@ use LogicException;
 class Organization extends Model
 {
     /** @use HasFactory<OrganizationFactory> */
-    use HasFactory, HasUuids, SoftDeletes;
+    use BelongsToTenant, HasFactory, HasUuids, SoftDeletes;
 
     protected $fillable = ['tenant_id', 'name', 'type', 'default_locale'];
 
     protected static function booted(): void
     {
+        // Kundenbenutzer und zugewiesene Servicemitarbeiter sehen nur ihre Organisationen.
+        static::addGlobalScope(new OrganizationScope('id'));
+
         // Ein Selbstbetreiber-Mandant hat genau eine Organisation „Eigener Betrieb“.
         static::saving(function (Organization $organization) {
             if ($organization->type !== OrganizationType::OwnOperation) {

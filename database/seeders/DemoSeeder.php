@@ -5,12 +5,18 @@ namespace Database\Seeders;
 use App\Enums\Locale;
 use App\Models\Organization;
 use App\Models\Tenant;
+use App\Tenancy\TenantContext;
 use Illuminate\Database\Seeder;
 
 /** Erfundene Testdaten für Entwicklung und Vorführung: zwei Mandanten mit je zwei Kunden. */
 class DemoSeeder extends Seeder
 {
     public function run(): void
+    {
+        app(TenantContext::class)->runAsSystem('DemoSeeder', fn () => $this->seed());
+    }
+
+    private function seed(): void
     {
         $data = [
             ['Musterservice Nord', 'musterservice-nord', Locale::De, ['Beispielpraxis Alpha', 'Beispielklinik Beta']],

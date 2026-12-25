@@ -12,11 +12,18 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use LogicException;
+use Tests\Concerns\InteractsWithTenancy;
 use Tests\TestCase;
 
 class TenantOrganizationModelTest extends TestCase
 {
-    use RefreshDatabase;
+    use InteractsWithTenancy, RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->actingAsSystem();
+    }
 
     public function test_fabriken_erzeugen_konsistente_daten(): void
     {

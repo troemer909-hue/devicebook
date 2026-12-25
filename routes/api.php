@@ -11,6 +11,10 @@ use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
+use App\Http\Controllers\Api\V1\ModelController;
+use App\Http\Controllers\Api\V1\ModelDocumentController;
+use App\Http\Controllers\Api\V1\ModelRevisionController;
+use App\Http\Controllers\Api\V1\ModelVariantController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupportAccessController;
@@ -124,6 +128,25 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::delete('/catalog/field-definitions/{field}', [FieldDefinitionController::class, 'destroy'])->middleware('can:catalog.manage');
         Route::patch('/catalog/field-groups/{group}', [FieldGroupController::class, 'update'])->middleware('can:catalog.manage');
         Route::delete('/catalog/field-groups/{group}', [FieldGroupController::class, 'destroy'])->middleware('can:catalog.manage');
+        // Modelle, Varianten, Revisionen, Herstellerdokumente
+        Route::get('/catalog/models', [ModelController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/models', [ModelController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/models/{model}', [ModelController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/models/{model}', [ModelController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/models/{model}', [ModelController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/models/{model}/copy', [ModelController::class, 'copy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/models/{model}/revisions', [ModelController::class, 'deriveRevision'])->middleware('can:catalog.manage');
+        Route::post('/catalog/models/{model}/variants', [ModelController::class, 'storeVariant'])->middleware('can:catalog.manage');
+        Route::patch('/catalog/model-variants/{variant}', [ModelVariantController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/model-variants/{variant}', [ModelVariantController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::get('/catalog/model-revisions/{revision}', [ModelRevisionController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/model-revisions/{revision}', [ModelRevisionController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/model-revisions/{revision}', [ModelRevisionController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/model-revisions/{revision}/approve', [ModelRevisionController::class, 'approve'])->middleware('can:catalog.manage');
+        Route::post('/catalog/model-revisions/{revision}/withdraw', [ModelRevisionController::class, 'withdraw'])->middleware('can:catalog.manage');
+        Route::post('/catalog/model-revisions/{revision}/documents', [ModelRevisionController::class, 'storeDocument'])->middleware('can:catalog.manage');
+        Route::patch('/catalog/model-documents/{document}', [ModelDocumentController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/model-documents/{document}', [ModelDocumentController::class, 'destroy'])->middleware('can:catalog.manage');
         // Standorte, Räume, Abteilungen
         Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
         Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');

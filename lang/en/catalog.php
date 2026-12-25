@@ -16,4 +16,8 @@ return [
     'options_duplicate' => 'The values of the selection list must be unique.',
     'rules_range' => 'The minimum must not exceed the maximum.',
     'field_unknown' => 'The field “:key” does not exist in this type version.',
+    'revision_locked' => 'Only a draft can be changed. Derive a new revision.',
+    'version_mismatch' => 'The type version does not belong to this model\'s device type.',
+    'scope_range' => 'The end of the validity period must not be before its start.',
+    'type_version_required' => 'Assign an approved type version first.',
 ];

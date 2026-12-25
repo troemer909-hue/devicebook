@@ -7,11 +7,15 @@ use App\Enums\ReleaseStatus;
 use App\Models\Brand;
 use App\Models\Department;
 use App\Models\DeviceCategory;
+use App\Models\DeviceModel;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\Manufacturer;
+use App\Models\ModelDocument;
+use App\Models\ModelRevision;
+use App\Models\ModelVariant;
 use App\Models\Organization;
 use App\Models\Site;
 use App\Models\SiteRoom;
@@ -108,6 +112,11 @@ final class IsolationFixtures
 
                 return ['id' => $f->id, 'marker' => $f->label];
             },
+            // Modell mit Entwurfsrevision 1 (ohne Typversion); „variant“ und „document“ gehören dazu. Die Revision für Freigabe-Proben hat eine freigegebene Typversion.
+            'model' => fn ($tenant) => self::model($tenant, 'model'),
+            'variant' => fn ($tenant) => self::model($tenant, 'variant'),
+            'revision' => fn ($tenant) => self::model($tenant, 'revision'),
+            'document' => fn ($tenant) => self::model($tenant, 'document'),
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -139,9 +148,38 @@ final class IsolationFixtures
             'POST api/v1/catalog/device-type-versions/{version}/fields' => ['key' => 'k'.bin2hex(random_bytes(3)), 'type' => 'text', 'label' => 'Feld '.uniqid()],
             'POST api/v1/catalog/device-type-versions/{version}/validate' => ['values' => []],
             'PATCH api/v1/catalog/field-definitions/{field}' => ['label' => 'Neu '.uniqid()],
+            'PATCH api/v1/catalog/models/{model}' => ['name' => 'Umbenannt '.uniqid()],
+            'POST api/v1/catalog/models/{model}/variants' => ['name' => 'Variante '.uniqid()],
+            'PATCH api/v1/catalog/model-variants/{variant}' => ['name' => 'Neu '.uniqid()],
+            'PATCH api/v1/catalog/model-revisions/{revision}' => ['source' => 'Datenblatt '.uniqid()],
+            'POST api/v1/catalog/model-revisions/{revision}/documents' => ['kind' => 'manual', 'title' => 'Handbuch '.uniqid()],
+            'PATCH api/v1/catalog/model-documents/{document}' => ['title' => 'Neu '.uniqid()],
             'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],
+        };
+    }
+
+    /** @return array{id: string, marker: string} */
+    private static function model(Tenant $tenant, string $what): array
+    {
+        $m = Manufacturer::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Hersteller '.uniqid()]);
+        $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+        $tv = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1]);
+        $tv->forceFill(['status' => ReleaseStatus::Approved])->save();
+        $model = DeviceModel::query()->create(['tenant_id' => $tenant->id, 'manufacturer_id' => $m->id, 'device_type_id' => $t->id, 'name' => 'Fixture-Modell '.uniqid()]);
+        $rev = ModelRevision::query()->create(['tenant_id' => $tenant->id, 'device_model_id' => $model->id, 'revision' => 1, 'device_type_version_id' => $tv->id, 'source' => 'Fixture-Quelle '.uniqid()]);
+        if (in_array($what, ['model', 'variant'], true)) {
+            $rev->forceFill(['status' => ReleaseStatus::Approved])->save(); // damit „neue Revision ableiten“ möglich ist
+        }
+        $variant = ModelVariant::query()->create(['tenant_id' => $tenant->id, 'device_model_id' => $model->id, 'name' => 'Fixture-Variante '.uniqid()]);
+        $doc = ModelDocument::query()->create(['tenant_id' => $tenant->id, 'model_revision_id' => $rev->id, 'kind' => 'manual', 'title' => 'Fixture-Dokument '.uniqid()]);
+
+        return match ($what) {
+            'variant' => ['id' => $variant->id, 'marker' => $variant->name],
+            'revision' => ['id' => $rev->id, 'marker' => $model->name],
+            'document' => ['id' => $doc->id, 'marker' => $doc->title],
+            default => ['id' => $model->id, 'marker' => $model->name],
         };
     }
 }

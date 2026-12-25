@@ -16,4 +16,8 @@ return [
     'options_duplicate' => 'Die Werte der Auswahlliste müssen eindeutig sein.',
     'rules_range' => 'Der Mindestwert darf den Höchstwert nicht überschreiten.',
     'field_unknown' => 'Das Feld „:key“ gibt es in dieser Typversion nicht.',
+    'revision_locked' => 'Nur ein Entwurf kann geändert werden. Leiten Sie eine neue Revision ab.',
+    'version_mismatch' => 'Die Typversion gehört nicht zum Gerätetyp dieses Modells.',
+    'scope_range' => 'Das Ende des Geltungszeitraums darf nicht vor dem Beginn liegen.',
+    'type_version_required' => 'Ordnen Sie zuerst eine freigegebene Typversion zu.',
 ];

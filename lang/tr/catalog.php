@@ -16,4 +16,8 @@ return [
     'options_duplicate' => 'Seçim listesinin değerleri benzersiz olmalıdır.',
     'rules_range' => 'En küçük değer en büyük değeri aşamaz.',
     'field_unknown' => '“:key” alanı bu tür sürümünde yok.',
+    'revision_locked' => 'Yalnızca taslak değiştirilebilir. Yeni bir revizyon türetin.',
+    'version_mismatch' => 'Tür sürümü bu modelin cihaz türüne ait değil.',
+    'scope_range' => 'Geçerlilik süresinin sonu başlangıcından önce olamaz.',
+    'type_version_required' => 'Önce onaylı bir tür sürümü atayın.',
 ];

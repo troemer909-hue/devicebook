@@ -20,6 +20,7 @@ return [
         'support_entered' => 'Вход в доступ поддержки',
         'support_left' => 'Выход из доступа поддержки',
         'support_used' => 'Доступ поддержки использован',
+        'site_responsibles_changed' => 'Ответственные за объект изменены',
         'role_created' => 'Роль создана',
         'role_updated' => 'Роль изменена',
         'role_deleted' => 'Роль удалена',

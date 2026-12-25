@@ -20,6 +20,7 @@ return [
         'support_entered' => 'Support-Zugriff betreten',
         'support_left' => 'Support-Zugriff verlassen',
         'support_used' => 'Support-Zugriff genutzt',
+        'site_responsibles_changed' => 'Standortverantwortliche geändert',
         'role_created' => 'Rolle angelegt',
         'role_updated' => 'Rolle geändert',
         'role_deleted' => 'Rolle gelöscht',

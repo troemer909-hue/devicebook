@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
@@ -9,6 +10,8 @@ use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupp
 use App\Http\Controllers\Api\V1\Platform\TenantController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\ResponsibilityController;
+use App\Http\Controllers\Api\V1\SiteController;
+use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
 use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
@@ -75,6 +78,21 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::put('/users/{user}/role', [UserController::class, 'changeRole'])->middleware('can:users.manage');
         Route::post('/users/{user}/disable', [UserController::class, 'disable'])->middleware('can:users.manage');
         Route::post('/users/{user}/enable', [UserController::class, 'enable'])->middleware('can:users.manage');
+        // Standorte, Räume, Abteilungen
+        Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
+        Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');
+        Route::get('/sites/{site}', [SiteController::class, 'show'])->middleware('can:sites.view');
+        Route::patch('/sites/{site}', [SiteController::class, 'update'])->middleware('can:sites.manage');
+        Route::delete('/sites/{site}', [SiteController::class, 'destroy'])->middleware('can:sites.manage');
+        Route::put('/sites/{site}/responsibles', [SiteController::class, 'setResponsibles'])->middleware('can:sites.manage');
+        Route::get('/sites/{site}/rooms', [SiteRoomController::class, 'index'])->middleware('can:sites.view');
+        Route::post('/sites/{site}/rooms', [SiteRoomController::class, 'store'])->middleware('can:sites.manage');
+        Route::patch('/rooms/{room}', [SiteRoomController::class, 'update'])->middleware('can:sites.manage');
+        Route::delete('/rooms/{room}', [SiteRoomController::class, 'destroy'])->middleware('can:sites.manage');
+        Route::get('/sites/{site}/departments', [DepartmentController::class, 'index'])->middleware('can:sites.view');
+        Route::post('/sites/{site}/departments', [DepartmentController::class, 'store'])->middleware('can:sites.manage');
+        Route::patch('/departments/{department}', [DepartmentController::class, 'update'])->middleware('can:sites.manage');
+        Route::delete('/departments/{department}', [DepartmentController::class, 'destroy'])->middleware('can:sites.manage');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
         Route::post('/organizations', [OrganizationController::class, 'store'])->middleware('can:organizations.manage');
         Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->middleware('can:organizations.view');

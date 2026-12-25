@@ -20,6 +20,7 @@ return [
         'support_entered' => 'Support access entered',
         'support_left' => 'Support access left',
         'support_used' => 'Support access used',
+        'site_responsibles_changed' => 'Site responsibles changed',
         'role_created' => 'Role created',
         'role_updated' => 'Role changed',
         'role_deleted' => 'Role deleted',

@@ -3,7 +3,10 @@
 namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
+use App\Models\Department;
 use App\Models\Organization;
+use App\Models\Site;
+use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
 use App\Models\User;
@@ -36,6 +39,24 @@ final class IsolationFixtures
 
                 return ['id' => $grant->id, 'marker' => $grant->reason];
             },
+            // Standort, Raum und Abteilung gehören dem Kunden A1 (Mandant A); jede Probe erhält frische Datensätze.
+            'site' => function ($tenant, $org) {
+                $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'name' => 'Fixture-Standort '.uniqid()]);
+
+                return ['id' => $site->id, 'marker' => $site->name];
+            },
+            'room' => function ($tenant, $org) {
+                $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
+                $room = SiteRoom::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'site_id' => $site->id, 'name' => 'Fixture-Raum '.uniqid()]);
+
+                return ['id' => $room->id, 'marker' => $room->name];
+            },
+            'department' => function ($tenant, $org) {
+                $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
+                $department = Department::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'site_id' => $site->id, 'name' => 'Fixture-Abteilung '.uniqid()]);
+
+                return ['id' => $department->id, 'marker' => $department->name];
+            },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -58,6 +79,9 @@ final class IsolationFixtures
         return match ($routeKey) {
             'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/organizations/{organization}/admins' => ['name' => 'Probe Admin', 'email' => 'probe-'.uniqid().'@probe.example.test'],
+            'PATCH api/v1/sites/{site}' => ['name' => 'Umbenannt '.uniqid()],
+            'POST api/v1/sites/{site}/rooms', 'POST api/v1/sites/{site}/departments', 'PATCH api/v1/rooms/{room}', 'PATCH api/v1/departments/{department}' => ['name' => 'Neu '.uniqid()],
+            'PUT api/v1/sites/{site}/responsibles' => ['user_ids' => []],
             'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],

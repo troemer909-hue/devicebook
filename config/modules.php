@@ -28,6 +28,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Standorte, Räume, Abteilungen. view_all = alle Standorte des Kunden; ohne view_all nur Standorte, für die man verantwortlich ist
+        'sites' => [
+            'permissions' => ['view', 'manage', 'view_all'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage', 'view_all'],
+                'customer_admin' => ['view', 'manage', 'view_all'],
+                'site_manager' => ['view', 'manage'],
+                'service_lead' => ['view', 'view_all'],
+                'technician' => ['view', 'view_all'],
+                'employee' => ['view', 'view_all'],
+                'read_only' => ['view', 'view_all'],
+            ],
+        ],
         'roles' => [
             'permissions' => ['view', 'manage'],
             'roles' => [

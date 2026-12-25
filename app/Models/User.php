@@ -130,6 +130,12 @@ class User extends Authenticatable
         return $this->organization_scope === OrganizationScope::All ? null : $this->assignedOrganizationIds();
     }
 
+    /** Standorte, für die der Benutzer als verantwortliche Person eingetragen ist. */
+    public function responsibleSites(): BelongsToMany
+    {
+        return $this->belongsToMany(Site::class, 'site_responsibles', 'user_id', 'site_id');
+    }
+
     /** Mandant des Benutzers; für Plattformadministratoren im Support-Zugriff der freigegebene Mandant. */
     public function effectiveTenantId(): ?string
     {

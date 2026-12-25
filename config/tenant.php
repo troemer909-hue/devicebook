@@ -11,4 +11,10 @@ return [
         'deadlines.due_soon_days' => 30,   // „bald fällig“ (Konzept 7.4); Platzhalter bis zur fachlichen Festlegung
         'support.max_duration_minutes' => 480,
     ],
+
+    // Länder, in denen Standorte angelegt werden können (1.0: nur Deutschland; DACH folgt durch Ergänzen, Konzept 2)
+    'countries' => ['DE'],
+
+    // Feiertagskalender (Länderkürzel, Bundesländer nach ISO 3166-2)
+    'holiday_calendars' => ['DE', 'DE-BW', 'DE-BY', 'DE-BE', 'DE-BB', 'DE-HB', 'DE-HH', 'DE-HE', 'DE-MV', 'DE-NI', 'DE-NW', 'DE-RP', 'DE-SL', 'DE-SN', 'DE-ST', 'DE-SH', 'DE-TH'],
 ];

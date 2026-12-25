@@ -10,6 +10,7 @@ use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
+use Tests\Feature\Sites\SiteManagementTest;
 use Tests\Feature\Users\UserManagementTest;
 
 /**
@@ -82,6 +83,20 @@ final class IsolationCatalog
             'PUT api/v1/users/{user}/role' => ['type' => 'probe'],
             'POST api/v1/users/{user}/disable' => ['type' => 'probe'],
             'POST api/v1/users/{user}/enable' => ['type' => 'probe'],
+            'GET api/v1/sites' => ['type' => 'list', 'test' => SiteManagementTest::class.'::test_liste_nur_eigener_kunde_und_verantwortliche'],
+            'POST api/v1/sites' => ['type' => 'self', 'test' => SiteManagementTest::class.'::test_standort_anlegen_aendern_loeschen'],
+            'GET api/v1/sites/{site}' => ['type' => 'probe'],
+            'PATCH api/v1/sites/{site}' => ['type' => 'probe'],
+            'DELETE api/v1/sites/{site}' => ['type' => 'probe'],
+            'PUT api/v1/sites/{site}/responsibles' => ['type' => 'probe'],
+            'GET api/v1/sites/{site}/rooms' => ['type' => 'probe'],
+            'POST api/v1/sites/{site}/rooms' => ['type' => 'probe'],
+            'PATCH api/v1/rooms/{room}' => ['type' => 'probe'],
+            'DELETE api/v1/rooms/{room}' => ['type' => 'probe'],
+            'GET api/v1/sites/{site}/departments' => ['type' => 'probe'],
+            'POST api/v1/sites/{site}/departments' => ['type' => 'probe'],
+            'PATCH api/v1/departments/{department}' => ['type' => 'probe'],
+            'DELETE api/v1/departments/{department}' => ['type' => 'probe'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

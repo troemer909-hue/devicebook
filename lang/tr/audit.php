@@ -20,6 +20,7 @@ return [
         'support_entered' => 'Destek erişimine girildi',
         'support_left' => 'Destek erişiminden çıkıldı',
         'support_used' => 'Destek erişimi kullanıldı',
+        'site_responsibles_changed' => 'Konum sorumluları değiştirildi',
         'role_created' => 'Rol oluşturuldu',
         'role_updated' => 'Rol değiştirildi',
         'role_deleted' => 'Rol silindi',

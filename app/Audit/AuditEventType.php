@@ -23,6 +23,7 @@ enum AuditEventType: string
     case SupportEntered = 'support.entered';
     case SupportLeft = 'support.left';
     case SupportUsed = 'support.used';
+    case SiteResponsiblesChanged = 'site.responsibles_changed';
     case RoleCreated = 'role.created';
     case RoleUpdated = 'role.updated';
     case RoleDeleted = 'role.deleted';

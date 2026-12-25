@@ -10,3 +10,8 @@ Artisan::command('inspire', function () {
 
 // Aufbewahrungsfrist des Audit-Logs (DB-018)
 Schedule::command('audit:purge')->dailyAt('03:30');
+
+// Hintergrundjobs (DB-021): Überwachung und Aufräumen. Der Scheduler selbst läuft minütlich per Cron (docs/entwicklung/jobs.md).
+Schedule::command('jobs:health --log')->everyFiveMinutes();
+Schedule::command('queue:prune-failed --hours='.config('jobs.prune_failed_hours'))->dailyAt('04:00');
+Schedule::command('queue:prune-batches --hours=48')->dailyAt('04:10');

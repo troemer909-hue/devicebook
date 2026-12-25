@@ -3,6 +3,7 @@
 namespace Tests\Architecture;
 
 use App\Tenancy\BelongsToTenant;
+use App\Tenancy\BelongsToTenantOrGlobal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use RecursiveDirectoryIterator;
@@ -44,7 +45,9 @@ class TenancyRulesTest extends TestCase
             if (! Schema::hasColumn($model->getTable(), 'tenant_id')) {
                 continue;
             }
-            if (! in_array(BelongsToTenant::class, class_uses_recursive($class), true) && ! in_array($class, self::AUSNAHMEN, true)) {
+            $uses = class_uses_recursive($class);
+            $geschuetzt = in_array(BelongsToTenant::class, $uses, true) || in_array(BelongsToTenantOrGlobal::class, $uses, true);
+            if (! $geschuetzt && ! in_array($class, self::AUSNAHMEN, true)) {
                 $fehlend[] = $class;
             }
         }

@@ -1,0 +1,17 @@
+<?php
+
+/* Schlüssel: Berechtigung mit Punkt durch Unterstrich ersetzt (users.view → users_view). */
+return [
+    'users_view' => 'Kullanıcıları görüntüle',
+    'users_manage' => 'Kullanıcıları yönet',
+    'organizations_view' => 'Müşterileri görüntüle',
+    'organizations_manage' => 'Müşterileri yönet',
+    'roles_view' => 'Rolleri görüntüle',
+    'roles_manage' => 'Rolleri yönet',
+    'audit_view' => 'Kayıt defterini görüntüle',
+    'settings_view' => 'Ayarları görüntüle',
+    'settings_manage' => 'Ayarları yönet',
+    'support_grant' => 'Destek erişimine izin ver',
+    'platform_manage_tenants' => 'Kiracıları yönet (platform)',
+    'platform_request_support' => 'Destek erişimi iste (platform)',
+];

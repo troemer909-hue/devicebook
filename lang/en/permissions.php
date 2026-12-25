@@ -1,0 +1,17 @@
+<?php
+
+/* Schlüssel: Berechtigung mit Punkt durch Unterstrich ersetzt (users.view → users_view). */
+return [
+    'users_view' => 'View users',
+    'users_manage' => 'Manage users',
+    'organizations_view' => 'View customers',
+    'organizations_manage' => 'Manage customers',
+    'roles_view' => 'View roles',
+    'roles_manage' => 'Manage roles',
+    'audit_view' => 'View audit log',
+    'settings_view' => 'View settings',
+    'settings_manage' => 'Manage settings',
+    'support_grant' => 'Grant support access',
+    'platform_manage_tenants' => 'Manage tenants (platform)',
+    'platform_request_support' => 'Request support access (platform)',
+];

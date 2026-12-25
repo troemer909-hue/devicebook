@@ -2,11 +2,15 @@
 
 namespace App\Providers;
 
+use App\Authorization\ArrayManifest;
+use App\Authorization\PermissionRegistry;
+use App\Models\User;
 use App\Tenancy\TenantAwareUserProvider;
 use App\Tenancy\TenantContext;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -18,7 +22,18 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TenantContext::class);
-        //
+
+        $this->app->singleton(PermissionRegistry::class, function ($app) {
+            $manifests = [];
+            foreach (config('modules.core') as $module => $def) {
+                $manifests[] = new ArrayManifest($module, $def['permissions'], $def['roles'] ?? []);
+            }
+            foreach (config('modules.manifests') as $class) {
+                $manifests[] = $app->make($class);
+            }
+
+            return new PermissionRegistry($manifests);
+        });
     }
 
     /**
@@ -26,6 +41,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Jede Berechtigung ist als Gate verfügbar: $user->can('users.manage')
+        foreach ($this->app->make(PermissionRegistry::class)->keys() as $key) {
+            Gate::define($key, fn (User $user) => $user->hasPermission($key));
+        }
+
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by(mb_strtolower((string) $request->input('email')).'|'.$request->ip()));

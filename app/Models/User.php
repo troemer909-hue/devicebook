@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Authorization\PermissionRegistry;
 use App\Enums\Locale;
 use App\Enums\OrganizationScope;
 use App\Enums\UserStatus;
@@ -11,6 +12,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -41,6 +43,46 @@ class User extends Authenticatable
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);
+    }
+
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class, 'user_roles', 'user_id', 'role_id');
+    }
+
+    /** @var string[]|null Berechtigungen dieses Benutzers (pro Instanz zwischengespeichert) */
+    private ?array $permissionCache = null;
+
+    /** @return string[] */
+    public function permissionKeys(): array
+    {
+        if ($this->permissionCache !== null) {
+            return $this->permissionCache;
+        }
+        $keys = Role::query()
+            ->whereIn('roles.id', UserRole::query()->where('user_id', $this->getKey())->select('role_id'))
+            ->join('role_permissions', 'role_permissions.role_id', '=', 'roles.id')
+            ->pluck('role_permissions.permission_key')
+            ->unique()
+            ->values()
+            ->all();
+
+        // Plattformrechte nur für Plattformadministratoren, und diese erhalten keine Mandantenrechte.
+        return $this->permissionCache = array_values(array_filter(
+            $keys,
+            fn (string $key) => PermissionRegistry::isPlatformKey($key) === $this->is_platform_admin,
+        ));
+    }
+
+    public function hasPermission(string $key): bool
+    {
+        return in_array($key, $this->permissionKeys(), true);
+    }
+
+    /** Verwirft den Zwischenspeicher nach Rollenänderungen. */
+    public function forgetPermissionCache(): void
+    {
+        $this->permissionCache = null;
     }
 
     /** IDs der zugewiesenen Organisationen (direkt über die Zuordnungstabelle, ohne Mandantenkontext). */

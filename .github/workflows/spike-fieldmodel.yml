@@ -35,9 +35,11 @@ jobs:
           extensions: pdo_mysql
           coverage: none
       - name: 5.000 Geräte je Mandant
-        run: php spikes/fieldmodel/run.php --devices=5000 --noise=2 --runs=9 | tee /tmp/r5000.md
+        shell: bash
+        run: set -o pipefail; php -d memory_limit=1G spikes/fieldmodel/run.php --devices=5000 --noise=2 --runs=9 | tee /tmp/r5000.md
       - name: 25.000 Geräte je Mandant
-        run: php spikes/fieldmodel/run.php --devices=25000 --noise=2 --runs=9 | tee /tmp/r25000.md
+        shell: bash
+        run: set -o pipefail; php -d memory_limit=2G spikes/fieldmodel/run.php --devices=25000 --noise=2 --runs=9 | tee /tmp/r25000.md
       - name: Ergebnis als Annotation
         if: always()
         run: |

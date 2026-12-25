@@ -133,7 +133,7 @@ foreach ($ddl as $s) {
 }
 $idxSec = microtime(true) - $t1;
 foreach (['dev_a', 'idx_a', 'dev_b', 'eav_b', 'dev_c'] as $t) {
-    $pdo->exec($sqlite ? "ANALYZE $t" : "ANALYZE TABLE $t");
+    $pdo->query($sqlite ? "ANALYZE $t" : "ANALYZE TABLE $t")->fetchAll();
 }
 
 // JSON-Zugriff je Datenbank

@@ -6,6 +6,7 @@ use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
 use Tests\Feature\Catalog\CatalogTest;
+use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -117,6 +118,21 @@ final class IsolationCatalog
             'PATCH api/v1/catalog/categories/{category}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/categories/{category}' => ['type' => 'tenant'],
             'POST api/v1/catalog/categories/{category}/copy' => ['type' => 'tenant'],
+            'GET api/v1/catalog/device-types' => ['type' => 'list', 'test' => DeviceTypeTest::class.'::test_liste_zeigt_globale_und_eigene_typen'],
+            'POST api/v1/catalog/device-types' => ['type' => 'self', 'test' => DeviceTypeTest::class.'::test_typ_anlegen_beginnt_mit_entwurf'],
+            'GET api/v1/catalog/device-types/{deviceType}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/device-types/{deviceType}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/device-types/{deviceType}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-types/{deviceType}/copy' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-types/{deviceType}/versions' => ['type' => 'tenant'],
+            'GET api/v1/catalog/device-type-versions/{version}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/device-type-versions/{version}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/device-type-versions/{version}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/approve' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/withdraw' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/groups' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/field-groups/{group}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/field-groups/{group}' => ['type' => 'tenant'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

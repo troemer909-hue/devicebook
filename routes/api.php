@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
+use App\Http\Controllers\Api\V1\DeviceTypeController;
+use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
+use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
@@ -100,6 +103,22 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::patch('/catalog/categories/{category}', [DeviceCategoryController::class, 'update'])->middleware('can:catalog.manage');
         Route::delete('/catalog/categories/{category}', [DeviceCategoryController::class, 'destroy'])->middleware('can:catalog.manage');
         Route::post('/catalog/categories/{category}/copy', [DeviceCategoryController::class, 'copy'])->middleware('can:catalog.manage');
+        // Gerätetypen, Typversionen, Feldgruppen
+        Route::get('/catalog/device-types', [DeviceTypeController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/device-types', [DeviceTypeController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/device-types/{deviceType}', [DeviceTypeController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/device-types/{deviceType}', [DeviceTypeController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/device-types/{deviceType}', [DeviceTypeController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-types/{deviceType}/copy', [DeviceTypeController::class, 'copy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-types/{deviceType}/versions', [DeviceTypeController::class, 'deriveVersion'])->middleware('can:catalog.manage');
+        Route::get('/catalog/device-type-versions/{version}', [DeviceTypeVersionController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/device-type-versions/{version}', [DeviceTypeVersionController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/device-type-versions/{version}', [DeviceTypeVersionController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-type-versions/{version}/approve', [DeviceTypeVersionController::class, 'approve'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-type-versions/{version}/withdraw', [DeviceTypeVersionController::class, 'withdraw'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-type-versions/{version}/groups', [DeviceTypeVersionController::class, 'storeGroup'])->middleware('can:catalog.manage');
+        Route::patch('/catalog/field-groups/{group}', [FieldGroupController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/field-groups/{group}', [FieldGroupController::class, 'destroy'])->middleware('can:catalog.manage');
         // Standorte, Räume, Abteilungen
         Route::get('/sites', [SiteController::class, 'index'])->middleware('can:sites.view');
         Route::post('/sites', [SiteController::class, 'store'])->middleware('can:sites.manage');

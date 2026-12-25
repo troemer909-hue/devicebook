@@ -3,9 +3,13 @@
 namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
+use App\Enums\ReleaseStatus;
 use App\Models\Brand;
 use App\Models\Department;
 use App\Models\DeviceCategory;
+use App\Models\DeviceType;
+use App\Models\DeviceTypeVersion;
+use App\Models\FieldGroup;
 use App\Models\Manufacturer;
 use App\Models\Organization;
 use App\Models\Site;
@@ -76,6 +80,26 @@ final class IsolationFixtures
 
                 return ['id' => $c->id, 'marker' => $c->name];
             },
+            // Typ mit freigegebener Version 1; „version“ ist ein frischer Entwurf mit einer Gruppe, „group“ gehört zu einem Entwurf.
+            'deviceType' => function ($tenant) {
+                $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1])->forceFill(['status' => ReleaseStatus::Approved])->save();
+
+                return ['id' => $t->id, 'marker' => $t->name];
+            },
+            'version' => function ($tenant) {
+                $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                $v = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1, 'source' => 'Fixture-Quelle '.uniqid()]);
+
+                return ['id' => $v->id, 'marker' => $t->name];
+            },
+            'group' => function ($tenant) {
+                $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                $v = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1]);
+                $g = FieldGroup::query()->create(['tenant_id' => $tenant->id, 'device_type_version_id' => $v->id, 'name' => 'Fixture-Gruppe '.uniqid()]);
+
+                return ['id' => $g->id, 'marker' => $g->name];
+            },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -102,6 +126,8 @@ final class IsolationFixtures
             'POST api/v1/sites/{site}/rooms', 'POST api/v1/sites/{site}/departments', 'PATCH api/v1/rooms/{room}', 'PATCH api/v1/departments/{department}' => ['name' => 'Neu '.uniqid()],
             'PUT api/v1/sites/{site}/responsibles' => ['user_ids' => []],
             'PATCH api/v1/catalog/manufacturers/{manufacturer}', 'PATCH api/v1/catalog/brands/{brand}', 'PATCH api/v1/catalog/categories/{category}' => ['name' => 'Umbenannt '.uniqid()],
+            'PATCH api/v1/catalog/device-types/{deviceType}', 'POST api/v1/catalog/device-type-versions/{version}/groups', 'PATCH api/v1/catalog/field-groups/{group}' => ['name' => 'Neu '.uniqid()],
+            'PATCH api/v1/catalog/device-type-versions/{version}' => ['source' => 'Datenblatt '.uniqid()],
             'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],

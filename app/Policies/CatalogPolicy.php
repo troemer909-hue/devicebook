@@ -26,6 +26,17 @@ class CatalogPolicy extends BasePolicy
         return $this->allows($user, 'copy', $model);
     }
 
+    /** Freigeben, zurückziehen und Version ableiten sind Pflegeaktionen; globale Einträge sind ausgenommen (Systemkontext). */
+    public function approve(User $user, Model $model): bool
+    {
+        return $this->update($user, $model);
+    }
+
+    public function derive(User $user, Model $model): bool
+    {
+        return $this->update($user, $model);
+    }
+
     protected function sameTenant(User $user, Model $model): bool
     {
         return $model->getAttribute('tenant_id') === null || parent::sameTenant($user, $model);

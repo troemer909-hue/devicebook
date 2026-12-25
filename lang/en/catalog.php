@@ -8,4 +8,7 @@ return [
     'cycle' => 'A category cannot be placed below its own subcategory.',
     'name_taken' => 'This name is already in use.',
     'copy_suffix' => ':name (copy)',
+    'draft_exists' => 'There is already a draft of this type.',
+    'version_locked' => 'Only a draft can be changed. Derive a new version.',
+    'already_withdrawn' => 'This version has already been withdrawn.',
 ];

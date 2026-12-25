@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'file_empty' => 'Die Datei ist leer oder konnte nicht übertragen werden.',
+    'file_too_large' => 'Die Datei ist zu groß (höchstens :max MB).',
+    'file_not_csv' => 'Das ist keine CSV-Datei. Excel-Dateien bitte als „CSV (Trennzeichen-getrennt)“ speichern.',
+    'no_header' => 'Die Datei enthält keine Kopfzeile.',
+    'header_invalid' => 'Die Spaltennamen in der Kopfzeile müssen vorhanden und eindeutig sein.',
+    'too_many_rows' => 'Die Datei hat mehr als :max Zeilen. Bitte aufteilen.',
+    'no_rows' => 'Die Datei enthält keine Datenzeilen.',
+    'target_unknown' => 'Unbekanntes Zielfeld: :target',
+    'column_unknown' => 'Die Spalte „:column“ gibt es in der Datei nicht.',
+    'column_used_twice' => 'Jede Spalte darf nur einem Feld zugeordnet werden.',
+    'mapping_name_required' => 'Die Bezeichnung des Geräts muss einer Spalte zugeordnet werden.',
+    'already_done' => 'Dieser Import wurde bereits ausgeführt.',
+    'running' => 'Der Import läuft gerade.',
+    'cannot_cancel' => 'Dieser Import lässt sich nicht mehr abbrechen.',
+    'no_report' => 'Es gibt noch keinen Bericht.',
+    'creator_missing' => 'Die Person, die den Import gestartet hat, existiert nicht mehr.',
+    'run_failed' => 'Der Import wurde wegen eines Fehlers abgebrochen.',
+    'name_required' => 'Die Bezeichnung fehlt.',
+    'value_invalid' => 'Ungültiger Wert „:value“ in Spalte „:column“.',
+    'site_unknown' => 'Der Standort „:value“ ist bei diesem Kunden nicht bekannt.',
+    'duplicate_in_file' => '„:value“ kommt in der Datei mehrfach vor (zuerst bei „:name“).',
+    'report_line' => 'Zeile',
+    'report_message' => 'Fehler',
+];

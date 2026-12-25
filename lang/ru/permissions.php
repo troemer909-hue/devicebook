@@ -25,5 +25,6 @@ return [
     'devices_decommission' => 'Вывод устройств из эксплуатации',
     'documents_view' => 'Просмотр документов',
     'documents_manage' => 'Управление документами',
+    'devices_import' => 'Импорт устройств',
     'devices_release' => 'Снять блокировку устройства',
 ];

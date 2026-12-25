@@ -25,5 +25,6 @@ return [
     'devices_decommission' => 'Geräte außer Betrieb nehmen',
     'documents_view' => 'Dokumente ansehen',
     'documents_manage' => 'Dokumente verwalten',
+    'devices_import' => 'Geräte importieren',
     'devices_release' => 'Gerätesperre aufheben',
 ];

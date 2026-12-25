@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'file_empty' => 'Dosya boş veya aktarılamadı.',
+    'file_too_large' => 'Dosya çok büyük (en fazla :max MB).',
+    'file_not_csv' => 'Bu bir CSV dosyası değil. Excel dosyalarını “CSV (ayraçlı)” olarak kaydedin.',
+    'no_header' => 'Dosyada başlık satırı yok.',
+    'header_invalid' => 'Başlık satırındaki sütun adları dolu ve benzersiz olmalıdır.',
+    'too_many_rows' => 'Dosyada :max satırdan fazla var. Lütfen bölün.',
+    'no_rows' => 'Dosyada veri satırı yok.',
+    'target_unknown' => 'Bilinmeyen hedef alan: :target',
+    'column_unknown' => 'Dosyada “:column” sütunu yok.',
+    'column_used_twice' => 'Her sütun yalnızca bir alana atanabilir.',
+    'mapping_name_required' => 'Cihaz adı bir sütuna atanmalıdır.',
+    'already_done' => 'Bu içe aktarma zaten yapıldı.',
+    'running' => 'İçe aktarma çalışıyor.',
+    'cannot_cancel' => 'Bu içe aktarma artık iptal edilemez.',
+    'no_report' => 'Henüz rapor yok.',
+    'creator_missing' => 'İçe aktarmayı başlatan kişi artık yok.',
+    'run_failed' => 'İçe aktarma bir hata nedeniyle durduruldu.',
+    'name_required' => 'Ad eksik.',
+    'value_invalid' => '“:column” sütununda geçersiz değer “:value”.',
+    'site_unknown' => '“:value” konumu bu müşteri için bilinmiyor.',
+    'duplicate_in_file' => '“:value” dosyada birden fazla kez geçiyor (ilk olarak “:name”).',
+    'report_line' => 'Satır',
+    'report_message' => 'Hata',
+];

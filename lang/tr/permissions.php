@@ -25,5 +25,6 @@ return [
     'devices_decommission' => 'Cihazları hizmet dışı bırak',
     'documents_view' => 'Belgeleri görüntüle',
     'documents_manage' => 'Belgeleri yönet',
+    'devices_import' => 'Cihazları içe aktar',
     'devices_release' => 'Cihaz engelini kaldır',
 ];

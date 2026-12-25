@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\DocumentController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
+use App\Http\Controllers\Api\V1\ImportController;
 use App\Http\Controllers\Api\V1\LabelController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
@@ -116,6 +117,16 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // CSV-Import von Geräten (Berechtigung devices.import); Upload-Route ohne Pfadparameter
+        Route::get('/imports', [ImportController::class, 'index'])->middleware('can:devices.import');
+        Route::post('/imports', [ImportController::class, 'store'])->middleware('can:devices.import');
+        Route::get('/import-templates', [ImportController::class, 'templates'])->middleware('can:devices.import');
+        Route::get('/imports/{importRun}', [ImportController::class, 'show'])->middleware('can:devices.import');
+        Route::get('/imports/{importRun}/targets', [ImportController::class, 'targets'])->middleware('can:devices.import');
+        Route::put('/imports/{importRun}/mapping', [ImportController::class, 'mapping'])->middleware('can:devices.import');
+        Route::post('/imports/{importRun}/run', [ImportController::class, 'run'])->middleware('can:devices.import');
+        Route::post('/imports/{importRun}/cancel', [ImportController::class, 'cancel'])->middleware('can:devices.import');
+        Route::get('/imports/{importRun}/report', [ImportController::class, 'report'])->middleware('can:devices.import');
         // Dokumentenzentrum (Dateien nur über den berechtigten Abruf; Upload-Routen ohne Pfadparameter: Gerät/Dokument im Formular)
         Route::get('/documents', [DocumentController::class, 'index'])->middleware('can:documents.view');
         Route::post('/documents', [DocumentController::class, 'store'])->middleware('can:documents.manage');

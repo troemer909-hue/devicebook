@@ -14,6 +14,7 @@ use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
 use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
+use Tests\Feature\Imports\ImportTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -180,6 +181,15 @@ final class IsolationCatalog
             'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['type' => 'probe'],
             'POST api/v1/qr/resolve' => ['type' => 'self', 'test' => DeviceQrTest::class.'::test_fremde_deaktivierte_und_unbekannte_token_liefern_dieselbe_neutrale_antwort'],
             'POST api/v1/devices/{device}/labels' => ['type' => 'probe'],
+            'GET api/v1/imports/{importRun}' => ['type' => 'probe'],
+            'GET api/v1/imports/{importRun}/targets' => ['type' => 'probe'],
+            'PUT api/v1/imports/{importRun}/mapping' => ['type' => 'probe'],
+            'POST api/v1/imports/{importRun}/run' => ['type' => 'probe'],
+            'POST api/v1/imports/{importRun}/cancel' => ['type' => 'probe'],
+            'GET api/v1/imports/{importRun}/report' => ['type' => 'probe'],
+            'GET api/v1/imports' => ['type' => 'list', 'test' => ImportTest::class.'::test_liste_und_vorlagen_sind_mandanten_und_kundengetrennt'],
+            'GET api/v1/import-templates' => ['type' => 'list', 'test' => ImportTest::class.'::test_liste_und_vorlagen_sind_mandanten_und_kundengetrennt'],
+            'POST api/v1/imports' => ['type' => 'self', 'test' => ImportTest::class.'::test_upload_erkennt_kodierung_trennzeichen_und_schlaegt_zuordnung_vor'],
             'GET api/v1/documents/{deviceDocument}' => ['type' => 'probe'],
             'PATCH api/v1/documents/{deviceDocument}' => ['type' => 'probe'],
             'GET api/v1/document-versions/{docVersion}/download' => ['type' => 'probe'],

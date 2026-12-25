@@ -20,6 +20,7 @@ use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
+use App\Models\ImportRun;
 use App\Models\LabelBatch;
 use App\Models\Manufacturer;
 use App\Models\ModelDocument;
@@ -151,6 +152,20 @@ final class IsolationFixtures
 
                 return ['id' => $version->id, 'marker' => $version->original_name];
             },
+            // Importlauf mit Datei, Zuordnung und Bericht für Kunde A1; marker = Dateiname
+            'importRun' => function ($tenant, $org) {
+                $id = (string) Str::uuid();
+                $dir = 'imports/'.$tenant->id;
+                Storage::disk('local')->put("$dir/$id.csv", "Bezeichnung\nFixture-Import\n");
+                Storage::disk('local')->put("$dir/$id-report.csv", "Zeile;Fehler\n");
+                $run = ImportRun::query()->create([
+                    'id' => $id, 'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_type_id' => self::device($tenant, $org)->device_type_id, 'original_name' => 'fixture-'.uniqid().'.csv',
+                    'file_path' => "$dir/$id.csv", 'report_path' => "$dir/$id-report.csv", 'source_encoding' => 'UTF-8', 'delimiter' => ';', 'columns' => ['Bezeichnung'], 'sample' => [['Fixture-Import']],
+                    'mapping' => ['name' => 'Bezeichnung'], 'status' => 'uploaded', 'total_rows' => 1,
+                ]);
+
+                return ['id' => $run->id, 'marker' => $run->original_name];
+            },
             // Fertiger Etikettenauftrag mit PDF; marker = Name der erstellenden Person
             'batch' => function ($tenant) {
                 $id = (string) Str::uuid();
@@ -255,6 +270,8 @@ final class IsolationFixtures
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
             'POST api/v1/devices/{device}/labels' => ['layout' => 'small'],
+            'PUT api/v1/imports/{importRun}/mapping' => ['mapping' => ['name' => 'Bezeichnung']],
+            'POST api/v1/imports/{importRun}/run' => ['dry_run' => true],
             'PATCH api/v1/documents/{deviceDocument}' => ['title' => 'Umbenannt '.uniqid()],
             'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],

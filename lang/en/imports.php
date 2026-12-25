@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'file_empty' => 'The file is empty or could not be transferred.',
+    'file_too_large' => 'The file is too large (maximum :max MB).',
+    'file_not_csv' => 'This is not a CSV file. Please save Excel files as “CSV (delimited)”.',
+    'no_header' => 'The file has no header row.',
+    'header_invalid' => 'The column names in the header row must be present and unique.',
+    'too_many_rows' => 'The file has more than :max rows. Please split it.',
+    'no_rows' => 'The file contains no data rows.',
+    'target_unknown' => 'Unknown target field: :target',
+    'column_unknown' => 'The file has no column “:column”.',
+    'column_used_twice' => 'Each column can only be assigned to one field.',
+    'mapping_name_required' => 'The device name must be assigned to a column.',
+    'already_done' => 'This import has already been run.',
+    'running' => 'The import is running.',
+    'cannot_cancel' => 'This import can no longer be cancelled.',
+    'no_report' => 'There is no report yet.',
+    'creator_missing' => 'The person who started the import no longer exists.',
+    'run_failed' => 'The import was aborted because of an error.',
+    'name_required' => 'The name is missing.',
+    'value_invalid' => 'Invalid value “:value” in column “:column”.',
+    'site_unknown' => 'The site “:value” is not known for this customer.',
+    'duplicate_in_file' => '“:value” appears more than once in the file (first at “:name”).',
+    'report_line' => 'Line',
+    'report_message' => 'Error',
+];

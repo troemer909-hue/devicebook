@@ -19,7 +19,7 @@ npm run build               # Typprüfung + Produktionsbuild
 ```
 
 ## Verbindliche Regeln
-1. **Mandantentrennung zuerst.** Zwei Ebenen: Mandant (`tenant_id`, harte Grenze) und Kundenorganisation (`organization_id`) innerhalb eines Mandanten. Jede neue mandanten-/kundenbezogene Tabelle trägt die passenden Spalten, jede Abfrage läuft über die gemeinsame Basisschicht/Policy (siehe Konzept 22.4). Zu jedem Endpunkt gehört ein Isolationstest.
+1. **Mandantentrennung zuerst.** Zwei Ebenen: Mandant (`tenant_id`, harte Grenze) und Kundenorganisation (`organization_id`) innerhalb eines Mandanten. Jede neue mandanten-/kundenbezogene Tabelle trägt die passenden Spalten, jede Abfrage läuft über die gemeinsame Basisschicht/Policy (siehe Konzept 22.4). Zu jedem Endpunkt gehört ein Isolationsnachweis (`tests/Isolation/IsolationCatalog.php`, `docs/entwicklung/isolationstests.md`).
 2. **Keine Fachlogik im Controller.** Jede API-Route trägt `can:…` oder `access:public|authenticated`; Policies erben von `BasePolicy` (`docs/entwicklung/policy-schicht.md`). Controller dünn, Logik in Services/Actions, Validierung in Form Requests, Zugriff über Policies.
 3. **Änderungen nur mit Tests.** Neue Funktion = neue Tests. Ein Pull Request ist erst fertig, wenn `php artisan test`, `vendor/bin/pint --test`, `npm run typecheck`, `npm run test` und `npm run build` grün sind.
 4. **Sprachen:** Alle Systemtexte in Deutsch (Quelle), Englisch, Russisch und Türkisch im selben Arbeitsschritt (`resources/js/locales/*.json`, Laravel `lang/`). Keine festen Texte im Code. Der Test `locales.test.ts` erzwingt identische Schlüssel. Es gilt das Fachglossar `docs/glossar.md` (de/en/ru/tr).

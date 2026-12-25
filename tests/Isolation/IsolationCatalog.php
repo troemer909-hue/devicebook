@@ -1,0 +1,34 @@
+<?php
+
+namespace Tests\Isolation;
+
+use Tests\Feature\Auth\AuthFlowTest;
+
+/**
+ * Isolationsnachweis je API-Route (Konzept 19, 22.4). Jede Route unter /api/ MUSS hier stehen,
+ * sonst schlägt IsolationSuiteTest fehl. Arten:
+ *  - public:  keine mandantenbezogenen Daten (Begründung Pflicht)
+ *  - self:    wirkt nur auf den angemeldeten Benutzer, keine Objekt-IDs in der Anfrage; Nachweis = Testmethode
+ *  - probe:   Pfadparameter; IsolationSuiteTest probt automatisch mit fremdem Mandanten und fremdem Kunden
+ *  - list:    Liste ohne ID; Nachweis = Testmethode, die fremde Mandanten/Kunden aus der Liste ausschließt
+ *
+ * Neue Route → Eintrag ergänzen (und den Nachweis schreiben). Format des Schlüssels: "METHODE uri".
+ */
+final class IsolationCatalog
+{
+    /** @return array<string, array{type: string, reason?: string, test?: string}> */
+    public static function entries(): array
+    {
+        $auth = AuthFlowTest::class;
+
+        return [
+            'GET api/v1/health' => ['type' => 'public', 'reason' => 'Betriebsstatus ohne Daten'],
+            'POST api/v1/auth/login' => ['type' => 'public', 'reason' => 'Anmeldung; gleichartige Fehlermeldung, siehe Test'],
+            'POST api/v1/auth/password/forgot' => ['type' => 'public', 'reason' => 'Antwort unabhängig von der Adresse'],
+            'POST api/v1/auth/password/reset' => ['type' => 'public', 'reason' => 'Token-geschützt, gleichartige Fehlermeldung'],
+            'POST api/v1/auth/logout' => ['type' => 'self', 'test' => $auth.'::test_logout_beendet_die_sitzung'],
+            'POST api/v1/auth/password/change' => ['type' => 'self', 'test' => $auth.'::test_passwort_aendern_prueft_aktuelles_passwort_und_beendet_andere_sitzungen'],
+            'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
+        ];
+    }
+}

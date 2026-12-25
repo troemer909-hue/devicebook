@@ -20,6 +20,7 @@ export const routes: RouteRecordRaw[] = [
     { path: '/scan', name: 'scan', component: () => import('../pages/devices/ScanPage.vue'), meta: { permission: 'devices.view' } },
     // QR-Ziel: ohne Anmeldung leitet der Wächter zum Login um (mit Rückkehr hierher); die Seite zeigt nie Gerätedaten
     { path: '/q/:token', name: 'qr', component: () => import('../pages/devices/QrResolvePage.vue') },
+    { path: '/geraete/import', name: 'device-import', component: () => import('../pages/devices/ImportPage.vue'), meta: { permission: 'devices.import' } },
     { path: '/geraete/:id', name: 'device', component: () => import('../pages/devices/DevicePage.vue'), meta: { permission: 'devices.view' } },
     { path: '/katalog', name: 'catalog', component: () => import('../pages/catalog/ModelsPage.vue'), meta: { permission: 'catalog.view' } },
     { path: '/katalog/modelle/:id', name: 'catalog-model', component: () => import('../pages/catalog/ModelDetailPage.vue'), meta: { permission: 'catalog.view' } },

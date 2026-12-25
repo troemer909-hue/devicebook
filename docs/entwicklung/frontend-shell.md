@@ -58,3 +58,12 @@
 - **Abruf und Vorschau** laufen über `fetchBlob` auf die berechtigte Route (Cookie-Sitzung, kein öffentlicher Link): Download als Blob, Bilder in einem Dialog, PDFs in einem neuen Tab. 423-Antworten (noch in Prüfung) werden als Hinweis gezeigt.
 - Kunden sehen serverseitig nur kundensichtbare Dokumente; die Oberfläche blendet Sichtbarkeitsfelder ohne `content.view_internal` aus und bietet ohne Schreibrecht keinen Upload.
 - Offen: PDF-Vorschau im eigenen Fenster statt eingebettet (die Sicherheitsrichtlinie verbietet das Einbetten per Rahmen); Prüfung im echten Browser steht aus.
+
+## Import-Assistent (DB-059)
+
+- `/geraete/import` (`ImportPage`, Recht `devices.import`, Schaltfläche „Importieren“ in der Geräteliste): vier Schritte mit Fortschrittsanzeige der Schritte.
+  1. **Datei:** Kunde, Gerätetyp, CSV-Datei; Fehler der serverseitigen Prüfung (leer, keine CSV, doppelte Spaltennamen, zu viele Zeilen) erscheinen am Dateifeld.
+  2. **Zuordnung:** erkannte Kodierung/Trennzeichen/Zeilenzahl, je Zielfeld eine Auswahl der Dateispalten (Vorschlag vorbelegt), Vorschau der ersten Zeilen, gespeicherte Vorlagen übernehmen oder die Zuordnung als Vorlage speichern. „Bezeichnung“ ist Pflicht, eine Spalte nur einmal.
+  3. **Probelauf:** legt nichts an; Fortschrittsbalken (Abfrage alle 1,5 s), Ergebnis, Fehlerliste (erste 50) und Fehlerbericht als CSV.
+  4. **Import:** erst nach Bestätigung des Probelaufs; Ergebnis, Abbruch jederzeit möglich (bereits angelegte Geräte bleiben), danach nur noch „Zur Geräteliste“.
+- Die Zuordnung bleibt serverseitig am Lauf; nach einem Neuladen der Seite beginnt der Assistent neu (Fortsetzen offener Läufe folgt mit der Importübersicht).

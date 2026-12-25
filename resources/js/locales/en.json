@@ -669,7 +669,8 @@
     "manualTitle": "Enter code",
     "manualLabel": "Code or link from the label",
     "manualHint": "The link starts with …/q/ followed by 43 characters.",
-    "open": "Open"
+    "open": "Open",
+    "import": "Import"
   },
   "documents": {
     "upload": "Upload document",
@@ -715,6 +716,63 @@
     "visibility": {
       "internal": "Internal",
       "customer_visible": "Visible to customers"
+    }
+  },
+  "imports": {
+    "title": "Import devices",
+    "subtitle": "Read an inventory list from a CSV file",
+    "back": "Back",
+    "next": "Next",
+    "steps": "Steps",
+    "step": {
+      "file": "File",
+      "mapping": "Mapping",
+      "dry": "Dry run",
+      "run": "Import"
+    },
+    "loadFailed": "Data could not be loaded.",
+    "organization": "Customer",
+    "deviceType": "Device type",
+    "choose": "Please choose",
+    "file": "CSV file",
+    "fileHint": "From Excel: Save as “CSV (delimited)”. At most 10 MB and 20,000 rows.",
+    "upload": "Check file",
+    "uploadFailed": "The upload failed. Please try again.",
+    "detected": "{name}: {rows} rows detected (encoding {encoding}, delimiter {delimiter}).",
+    "tab": "tab",
+    "template": "Saved template",
+    "applyTemplate": "Apply template",
+    "mappingCaption": "Mapping of columns to device fields",
+    "targetField": "Device field",
+    "sourceColumn": "File column",
+    "notMapped": "– do not import –",
+    "duplicateColumn": "Each column can only be assigned to one field.",
+    "preview": "Preview of the first rows",
+    "saveAs": "Save mapping as template (optional)",
+    "saveAsHint": "Template name, e.g. “Excel export plant”",
+    "dryHint": "The dry run checks all rows but creates nothing.",
+    "runHint": "Up to {rows} devices will now be created.",
+    "startDry": "Start dry run",
+    "startRun": "Start import",
+    "confirm": "I have reviewed the result of the dry run.",
+    "progress": "{done} of {total} rows",
+    "cancel": "Cancel",
+    "cancelled": "Cancelled after {done} rows. Devices already created remain.",
+    "runFailed": "The run failed.",
+    "dryResult": "Dry run: {ok} rows fine, {failed} with errors",
+    "runResult": "Import: {ok} devices created, {failed} rows with errors",
+    "line": "Line {n}",
+    "moreErrors": "Further errors are in the report.",
+    "report": "Download error report (CSV)",
+    "reportFailed": "The report could not be loaded.",
+    "toDevices": "To device list",
+    "targets": {
+      "name": "Name",
+      "serial_number": "Serial number",
+      "inventory_number": "Inventory number",
+      "purchased_on": "Purchase date",
+      "commissioned_on": "Commissioning",
+      "site": "Site (name)"
     }
   }
 }

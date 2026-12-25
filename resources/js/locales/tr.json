@@ -669,7 +669,8 @@
     "manualTitle": "Kodu gir",
     "manualLabel": "Etiketteki kod veya bağlantı",
     "manualHint": "Bağlantı …/q/ ile başlar ve 43 karakter içerir.",
-    "open": "Aç"
+    "open": "Aç",
+    "import": "İçe aktar"
   },
   "documents": {
     "upload": "Belge yükle",
@@ -715,6 +716,63 @@
     "visibility": {
       "internal": "Dahili",
       "customer_visible": "Müşterilere görünür"
+    }
+  },
+  "imports": {
+    "title": "Cihazları içe aktar",
+    "subtitle": "Envanter listesini CSV dosyasından oku",
+    "back": "Geri",
+    "next": "İleri",
+    "steps": "Adımlar",
+    "step": {
+      "file": "Dosya",
+      "mapping": "Eşleştirme",
+      "dry": "Deneme",
+      "run": "İçe aktarma"
+    },
+    "loadFailed": "Veriler yüklenemedi.",
+    "organization": "Müşteri",
+    "deviceType": "Cihaz türü",
+    "choose": "Lütfen seçin",
+    "file": "CSV dosyası",
+    "fileHint": "Excel’den: “Farklı kaydet” – “CSV (ayraçlı)”. En fazla 10 MB ve 20.000 satır.",
+    "upload": "Dosyayı denetle",
+    "uploadFailed": "Yükleme başarısız oldu. Lütfen tekrar deneyin.",
+    "detected": "{name}: {rows} satır algılandı (kodlama {encoding}, ayraç {delimiter}).",
+    "tab": "sekme",
+    "template": "Kayıtlı şablon",
+    "applyTemplate": "Şablonu uygula",
+    "mappingCaption": "Sütunların cihaz alanlarıyla eşleştirilmesi",
+    "targetField": "Cihaz alanı",
+    "sourceColumn": "Dosya sütunu",
+    "notMapped": "– içe aktarma –",
+    "duplicateColumn": "Her sütun yalnızca bir alana atanabilir.",
+    "preview": "İlk satırların önizlemesi",
+    "saveAs": "Eşleştirmeyi şablon olarak kaydet (isteğe bağlı)",
+    "saveAsHint": "Şablon adı, örn. “Excel dışa aktarım tesis”",
+    "dryHint": "Deneme tüm satırları denetler ancak hiçbir şey oluşturmaz.",
+    "runHint": "Şimdi en fazla {rows} cihaz oluşturulacak.",
+    "startDry": "Denemeyi başlat",
+    "startRun": "İçe aktarmayı başlat",
+    "confirm": "Deneme sonucunu inceledim.",
+    "progress": "{total} satırın {done} tanesi",
+    "cancel": "İptal",
+    "cancelled": "{done} satırdan sonra iptal edildi. Oluşturulan cihazlar kalır.",
+    "runFailed": "Çalıştırma başarısız oldu.",
+    "dryResult": "Deneme: {ok} satır sorunsuz, {failed} hatalı",
+    "runResult": "İçe aktarma: {ok} cihaz oluşturuldu, {failed} satır hatalı",
+    "line": "Satır {n}",
+    "moreErrors": "Diğer hatalar raporda.",
+    "report": "Hata raporunu indir (CSV)",
+    "reportFailed": "Rapor yüklenemedi.",
+    "toDevices": "Cihaz listesine",
+    "targets": {
+      "name": "Ad",
+      "serial_number": "Seri numarası",
+      "inventory_number": "Envanter numarası",
+      "purchased_on": "Satın alma tarihi",
+      "commissioned_on": "Devreye alma",
+      "site": "Konum (ad)"
     }
   }
 }

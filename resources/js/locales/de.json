@@ -669,7 +669,8 @@
     "manualTitle": "Code eingeben",
     "manualLabel": "Code oder Link vom Etikett",
     "manualHint": "Der Link beginnt mit …/q/ gefolgt von 43 Zeichen.",
-    "open": "Öffnen"
+    "open": "Öffnen",
+    "import": "Importieren"
   },
   "documents": {
     "upload": "Dokument hochladen",
@@ -715,6 +716,63 @@
     "visibility": {
       "internal": "Intern",
       "customer_visible": "Für Kunden sichtbar"
+    }
+  },
+  "imports": {
+    "title": "Geräte importieren",
+    "subtitle": "Bestandsliste als CSV-Datei einlesen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "steps": "Schritte",
+    "step": {
+      "file": "Datei",
+      "mapping": "Zuordnung",
+      "dry": "Probelauf",
+      "run": "Import"
+    },
+    "loadFailed": "Daten konnten nicht geladen werden.",
+    "organization": "Kunde",
+    "deviceType": "Gerätetyp",
+    "choose": "Bitte wählen",
+    "file": "CSV-Datei",
+    "fileHint": "Aus Excel: Speichern unter „CSV (Trennzeichen-getrennt)“. Höchstens 10 MB und 20.000 Zeilen.",
+    "upload": "Datei prüfen",
+    "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte erneut versuchen.",
+    "detected": "{name}: {rows} Zeilen erkannt (Kodierung {encoding}, Trennzeichen {delimiter}).",
+    "tab": "Tabulator",
+    "template": "Gespeicherte Vorlage",
+    "applyTemplate": "Vorlage übernehmen",
+    "mappingCaption": "Zuordnung der Spalten zu den Gerätefeldern",
+    "targetField": "Gerätefeld",
+    "sourceColumn": "Spalte der Datei",
+    "notMapped": "– nicht importieren –",
+    "duplicateColumn": "Jede Spalte darf nur einem Feld zugeordnet werden.",
+    "preview": "Vorschau der ersten Zeilen",
+    "saveAs": "Zuordnung als Vorlage speichern (optional)",
+    "saveAsHint": "Name der Vorlage, z. B. „Excel-Export Werk“",
+    "dryHint": "Der Probelauf prüft alle Zeilen, legt aber nichts an.",
+    "runHint": "Jetzt werden bis zu {rows} Geräte angelegt.",
+    "startDry": "Probelauf starten",
+    "startRun": "Import starten",
+    "confirm": "Ich habe das Ergebnis des Probelaufs geprüft.",
+    "progress": "{done} von {total} Zeilen",
+    "cancel": "Abbrechen",
+    "cancelled": "Abgebrochen nach {done} Zeilen. Bereits angelegte Geräte bleiben bestehen.",
+    "runFailed": "Der Lauf ist fehlgeschlagen.",
+    "dryResult": "Probelauf: {ok} Zeilen in Ordnung, {failed} mit Fehlern",
+    "runResult": "Import: {ok} Geräte angelegt, {failed} Zeilen mit Fehlern",
+    "line": "Zeile {n}",
+    "moreErrors": "Weitere Fehler stehen im Bericht.",
+    "report": "Fehlerbericht (CSV) herunterladen",
+    "reportFailed": "Der Bericht konnte nicht geladen werden.",
+    "toDevices": "Zur Geräteliste",
+    "targets": {
+      "name": "Bezeichnung",
+      "serial_number": "Seriennummer",
+      "inventory_number": "Inventarnummer",
+      "purchased_on": "Kaufdatum",
+      "commissioned_on": "Inbetriebnahme",
+      "site": "Standort (Name)"
     }
   }
 }

@@ -156,6 +156,7 @@ async function create() {
     <section>
         <UiPageHeader :title="t('nav.devices')" :subtitle="t('devices.subtitle')">
             <template #actions>
+                <UiButton v-if="auth.can('devices.import')" data-test="import" @click="router.push({ name: 'device-import' })">{{ t('devices.import') }}</UiButton>
                 <UiButton v-if="canManage" variant="primary" data-test="create" @click="openCreate">{{ t('devices.create') }}</UiButton>
             </template>
         </UiPageHeader>

@@ -18,7 +18,7 @@ const orgs = useOrganizationStore();
 const route = useRoute();
 const router = useRouter();
 
-const items = computed(() => visibleNavigation((p) => auth.can(p)));
+const items = computed(() => visibleNavigation((p) => auth.can(p), undefined, auth.user?.tenant?.operating_mode === 'own_operation'));
 
 function isActive(path: string): boolean {
     return path === '/' ? route.path === '/' : route.path.startsWith(path);
@@ -66,6 +66,12 @@ async function signOut() {
                         style="background: var(--surface); border-color: var(--line3); color: var(--ink)"
                         @click="theme.toggle()"
                     >◐ {{ theme.dark ? t('theme.light') : t('theme.dark') }}</button>
+                    <RouterLink
+                        to="/profil"
+                        class="inline-flex min-h-11 items-center rounded-lg border px-3.5 text-sm font-medium"
+                        style="background: var(--surface); border-color: var(--line3); color: var(--ink)"
+                        data-test="profile-link"
+                    >{{ t('shell.profile') }}</RouterLink>
                     <button
                         class="min-h-11 rounded-lg border px-3.5 text-sm font-medium"
                         style="background: var(--surface); border-color: var(--line3); color: var(--ink)"

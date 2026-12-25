@@ -3,6 +3,8 @@ export interface NavItem {
     key: string; // Übersetzungsschlüssel nav.<key>
     path: string;
     permission?: string; // ohne Angabe: für jeden angemeldeten Benutzer
+    /** Im Eigenbetrieb gibt es genau einen Kunden: Kundenverwaltung entfällt. */
+    hideInOwnOperation?: boolean;
 }
 
 /** Neue Module tragen hier ihren Eintrag ein. Fehlt die Berechtigung (z. B. Modul nicht aktiv), bleibt der Eintrag unsichtbar. */
@@ -16,12 +18,12 @@ export const NAVIGATION: NavItem[] = [
     { key: 'service', path: '/service', permission: 'service.view' },
     { key: 'documents', path: '/dokumente', permission: 'documents.view' },
     { key: 'warranties', path: '/garantien', permission: 'warranties.view' },
-    { key: 'customers', path: '/kunden', permission: 'organizations.view' },
+    { key: 'customers', path: '/kunden', permission: 'organizations.view', hideInOwnOperation: true },
     { key: 'users', path: '/benutzer', permission: 'users.view' },
     { key: 'audit', path: '/protokoll', permission: 'audit.view' },
     { key: 'settings', path: '/einstellungen', permission: 'settings.view' },
 ];
 
-export function visibleNavigation(can: (permission: string) => boolean, items: NavItem[] = NAVIGATION): NavItem[] {
-    return items.filter((i) => i.permission === undefined || can(i.permission));
+export function visibleNavigation(can: (permission: string) => boolean, items: NavItem[] = NAVIGATION, ownOperation = false): NavItem[] {
+    return items.filter((i) => (i.permission === undefined || can(i.permission)) && !(ownOperation && i.hideInOwnOperation));
 }

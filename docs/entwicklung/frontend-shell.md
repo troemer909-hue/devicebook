@@ -13,3 +13,9 @@
 ## Offen
 - **Support-Zugriff:** `support_access` ist noch immer `null` (Konzept 5.3).
 - Eine Seite zum freiwilligen Ein- und Ausschalten sowie Erneuern der Wiederherstellungscodes (API vorhanden) folgt mit dem Benutzerprofil.
+
+## Profil, Benutzer, Kunden (DB-027, DB-028, DB-029)
+- **Profil** (`/profil`, jeder angemeldete Benutzer): Sprache wird am Benutzer gespeichert (`PATCH /api/v1/profile`) und sofort angewendet, Darstellung hell/dunkel/wie das Gerät (lokal, `db-theme`), zweiter Faktor einrichten, Wiederherstellungscodes erneuern und ausschalten (mit Passwort; entfällt, wenn die Rolle ihn verlangt).
+- **Benutzer** (`/benutzer`, `users.view`): Liste mit Rolle, Status und Kunden; mit `users.manage` einladen, Rolle ändern, Zuständigkeit ändern, sperren/entsperren. Angeboten werden nur vergebbare Rollen; „Alle Kunden“ nur mit eigenem Zugriff auf alle. Serverablehnungen erscheinen als Hinweis, Prüffehler am Feld.
+- **Kunden** (`/kunden`, `organizations.view`): Liste, Anlegen/Bearbeiten (`organizations.manage`), Details mit zuständigen Benutzern, Kundenadministrator einladen, Löschen nach Bestätigung. Im Eigenbetrieb entfallen Anlegen und Löschen, und der Menüpunkt wird ausgeblendet (`NavItem.hideInOwnOperation`).
+- Jede Seite kennt Lade-, Leer- und Fehlerzustand. Die Oberfläche blendet nur aus, die Durchsetzung liegt im Backend.

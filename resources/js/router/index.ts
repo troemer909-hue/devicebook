@@ -15,8 +15,9 @@ export const routes: RouteRecordRaw[] = [
     { path: '/reset-password', name: 'reset-password', component: () => import('../pages/auth/ResetPasswordPage.vue'), meta: { ...auth } },
 
     { path: '/', name: 'dashboard', component: DashboardPage },
-    { path: '/kunden', name: 'customers', component: placeholder, meta: { permission: 'organizations.view' } },
-    { path: '/benutzer', name: 'users', component: placeholder, meta: { permission: 'users.view' } },
+    { path: '/kunden', name: 'customers', component: () => import('../pages/customers/CustomersPage.vue'), meta: { permission: 'organizations.view' } },
+    { path: '/benutzer', name: 'users', component: () => import('../pages/users/UsersPage.vue'), meta: { permission: 'users.view' } },
+    { path: '/profil', name: 'profile', component: () => import('../pages/profile/ProfilePage.vue') },
     { path: '/protokoll', name: 'audit', component: () => import('../pages/audit/AuditPage.vue'), meta: { permission: 'audit.view' } },
     { path: '/einstellungen', name: 'settings', component: placeholder, meta: { permission: 'settings.view' } },
 

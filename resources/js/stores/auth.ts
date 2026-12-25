@@ -7,7 +7,7 @@ export interface SessionUser {
     name: string;
     email: string;
     locale: AppLocale;
-    tenant: { id: string; name: string } | null;
+    tenant: { id: string; name: string; operating_mode?: 'service' | 'own_operation' } | null;
     organization_scope: 'all' | 'assigned';
     organization_ids: string[] | null;
     is_platform_admin: boolean;
@@ -83,6 +83,20 @@ export const useAuthStore = defineStore('auth', {
                 this.applyUser(res.user);
             }
             return res.recovery_codes;
+        },
+        /** Eigene Stammdaten ändern (Sprache wirkt sofort). */
+        async updateProfile(changes: { locale?: AppLocale; name?: string }): Promise<void> {
+            const res = await api<UserEnvelope>('PATCH', '/api/v1/profile', changes);
+            this.applyUser(res.data);
+        },
+        /** Neue Wiederherstellungscodes (Passwort zur Bestätigung). Die alten werden ungültig. */
+        async regenerateRecoveryCodes(password: string): Promise<string[]> {
+            const res = await api<{ recovery_codes: string[] }>('POST', '/api/v1/auth/mfa/recovery-codes', { password });
+            return res.recovery_codes;
+        },
+        async disableMfa(password: string): Promise<void> {
+            await api('DELETE', '/api/v1/auth/mfa', { password });
+            await this.fetchMe();
         },
         async logout(): Promise<void> {
             try {

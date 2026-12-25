@@ -1,0 +1,53 @@
+name: Spike Feldmodell (DB-005)
+
+# Messung auf MariaDB; läuft nur, wenn der Spike-Code geändert wird. Wegwerf-Workflow.
+on:
+  push:
+    paths:
+      - 'spikes/fieldmodel/**'
+      - '.github/workflows/spike-fieldmodel.yml'
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: spike
+          MARIADB_USER: spike
+          MARIADB_PASSWORD: ci-only-password
+          MARIADB_ROOT_PASSWORD: ci-only-root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      SPIKE_DSN: mysql:host=127.0.0.1;port=3306;dbname=spike
+      SPIKE_USER: spike
+      SPIKE_PASS: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+          coverage: none
+      - name: 5.000 Geräte je Mandant
+        run: php spikes/fieldmodel/run.php --devices=5000 --noise=2 --runs=9 | tee /tmp/r5000.md
+      - name: 25.000 Geräte je Mandant
+        run: php spikes/fieldmodel/run.php --devices=25000 --noise=2 --runs=9 | tee /tmp/r25000.md
+      - name: Ergebnis als Annotation
+        if: always()
+        run: |
+          for f in /tmp/r5000.md /tmp/r25000.md; do
+            [ -f "$f" ] || continue
+            body=$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' "$f")
+            echo "::notice title=Ergebnis $(basename $f)::$body"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feldmodell-ergebnis
+          path: spikes/fieldmodel/result-*.md

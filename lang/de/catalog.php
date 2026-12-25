@@ -11,4 +11,9 @@ return [
     'draft_exists' => 'Es gibt bereits einen Entwurf dieses Typs.',
     'version_locked' => 'Nur ein Entwurf kann geändert werden. Leiten Sie eine neue Version ab.',
     'already_withdrawn' => 'Diese Version ist bereits zurückgezogen.',
+    'key_taken' => 'Dieser Schlüssel ist in der Version bereits vergeben.',
+    'options_required' => 'Eine Auswahlliste braucht mindestens einen Wert.',
+    'options_duplicate' => 'Die Werte der Auswahlliste müssen eindeutig sein.',
+    'rules_range' => 'Der Mindestwert darf den Höchstwert nicht überschreiten.',
+    'field_unknown' => 'Das Feld „:key“ gibt es in dieser Typversion nicht.',
 ];

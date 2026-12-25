@@ -9,6 +9,7 @@ use App\Models\Department;
 use App\Models\DeviceCategory;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
+use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\Manufacturer;
 use App\Models\Organization;
@@ -100,6 +101,13 @@ final class IsolationFixtures
 
                 return ['id' => $g->id, 'marker' => $g->name];
             },
+            'field' => function ($tenant) {
+                $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                $v = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'version' => 1]);
+                $f = FieldDefinition::query()->create(['tenant_id' => $tenant->id, 'device_type_version_id' => $v->id, 'key' => 'feld', 'type' => 'text', 'label' => 'Fixture-Feld '.uniqid()]);
+
+                return ['id' => $f->id, 'marker' => $f->label];
+            },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -128,6 +136,9 @@ final class IsolationFixtures
             'PATCH api/v1/catalog/manufacturers/{manufacturer}', 'PATCH api/v1/catalog/brands/{brand}', 'PATCH api/v1/catalog/categories/{category}' => ['name' => 'Umbenannt '.uniqid()],
             'PATCH api/v1/catalog/device-types/{deviceType}', 'POST api/v1/catalog/device-type-versions/{version}/groups', 'PATCH api/v1/catalog/field-groups/{group}' => ['name' => 'Neu '.uniqid()],
             'PATCH api/v1/catalog/device-type-versions/{version}' => ['source' => 'Datenblatt '.uniqid()],
+            'POST api/v1/catalog/device-type-versions/{version}/fields' => ['key' => 'k'.bin2hex(random_bytes(3)), 'type' => 'text', 'label' => 'Feld '.uniqid()],
+            'POST api/v1/catalog/device-type-versions/{version}/validate' => ['values' => []],
+            'PATCH api/v1/catalog/field-definitions/{field}' => ['label' => 'Neu '.uniqid()],
             'PUT api/v1/users/{user}/role' => ['role' => 'employee'],
             'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
             default => [],

@@ -67,6 +67,6 @@ class DeviceTypeController extends Controller
     {
         $this->authorize('derive', $deviceType);
 
-        return (new DeviceTypeVersionResource($types->deriveVersion($deviceType)->load('groups')))->response()->setStatusCode(201);
+        return (new DeviceTypeVersionResource($types->deriveVersion($deviceType)->load(['groups', 'fields'])))->response()->setStatusCode(201);
     }
 }

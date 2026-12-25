@@ -11,4 +11,9 @@ return [
     'draft_exists' => 'Bu türün zaten bir taslağı var.',
     'version_locked' => 'Yalnızca taslak değiştirilebilir. Yeni bir sürüm türetin.',
     'already_withdrawn' => 'Bu sürüm zaten geri çekildi.',
+    'key_taken' => 'Bu anahtar sürümde zaten kullanılıyor.',
+    'options_required' => 'Seçim listesi için en az bir değer gerekir.',
+    'options_duplicate' => 'Seçim listesinin değerleri benzersiz olmalıdır.',
+    'rules_range' => 'En küçük değer en büyük değeri aşamaz.',
+    'field_unknown' => '“:key” alanı bu tür sürümünde yok.',
 ];

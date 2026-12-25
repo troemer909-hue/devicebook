@@ -2,10 +2,12 @@
 
 namespace App\Actions\Catalog;
 
+use App\Enums\FieldType;
 use App\Enums\ReleaseStatus;
 use App\Models\DeviceCategory;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
+use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\User;
 use App\Tenancy\TenantContext;
@@ -52,6 +54,7 @@ class DeviceTypeManager
     {
         DB::transaction(function () use ($type) {
             $versionIds = DeviceTypeVersion::query()->where('device_type_id', $type->id)->pluck('id');
+            FieldDefinition::query()->whereIn('device_type_version_id', $versionIds)->delete();
             FieldGroup::query()->whereIn('device_type_version_id', $versionIds)->delete();
             DeviceTypeVersion::query()->whereIn('id', $versionIds)->delete(); // Massenlöschung: der Schutz einzelner Versionen gilt nicht für den ganzen Typ
             $type->delete();
@@ -137,6 +140,7 @@ class DeviceTypeManager
     {
         $this->assertDraft($version);
         DB::transaction(function () use ($version) {
+            FieldDefinition::query()->where('device_type_version_id', $version->id)->delete();
             FieldGroup::query()->where('device_type_version_id', $version->id)->delete();
             $version->delete();
         });
@@ -190,15 +194,115 @@ class DeviceTypeManager
         return $version->refresh();
     }
 
-    /** Inhalte einer Version in eine neue Entwurfsversion übernehmen (Gruppen; Felder und Fristenregeln ergänzen DB-037 und DB-042). */
+    /** Inhalte einer Version in eine neue Entwurfsversion übernehmen: Gruppen und Felder (Fristenregeln ergänzt DB-042). */
     private function copyVersionContent(DeviceTypeVersion $from, DeviceTypeVersion $to): void
     {
+        $map = [];
         foreach (FieldGroup::query()->where('device_type_version_id', $from->id)->orderBy('sort_order')->get() as $group) {
-            FieldGroup::query()->create([
+            $map[$group->id] = FieldGroup::query()->create([
                 'tenant_id' => $to->tenant_id, 'device_type_version_id' => $to->id, 'name' => $group->name, 'sort_order' => $group->sort_order,
                 'content_language' => $group->content_language,
-            ]);
+            ])->id;
         }
+        foreach (FieldDefinition::query()->where('device_type_version_id', $from->id)->get() as $field) {
+            $copy = $field->replicate(['id', 'created_at', 'updated_at']);
+            $copy->tenant_id = $to->tenant_id;
+            $copy->device_type_version_id = $to->id;
+            $copy->field_group_id = $field->field_group_id ? ($map[$field->field_group_id] ?? null) : null;
+            $copy->save();
+        }
+    }
+
+    /** @param  array<string, mixed>  $data */
+    public function addField(DeviceTypeVersion $version, array $data): FieldDefinition
+    {
+        $this->assertDraft($version);
+        if (FieldDefinition::query()->where('device_type_version_id', $version->id)->where('key', $data['key'])->exists()) {
+            throw ValidationException::withMessages(['key' => __('catalog.key_taken')]);
+        }
+        $data = $this->checkField($version, $data);
+        $data['sort_order'] ??= (int) FieldDefinition::query()->where('device_type_version_id', $version->id)->max('sort_order') + 1;
+
+        return FieldDefinition::query()->create([...$data, 'tenant_id' => $version->tenant_id, 'device_type_version_id' => $version->id])->refresh();
+    }
+
+    /** @param  array<string, mixed>  $data */
+    public function updateField(FieldDefinition $field, array $data): FieldDefinition
+    {
+        $version = $field->version;
+        $this->assertDraft($version);
+        $field->update($this->checkField($version, $data, $field));
+
+        return $field->refresh();
+    }
+
+    public function deleteField(FieldDefinition $field): void
+    {
+        $this->assertDraft($field->version);
+        $field->delete();
+    }
+
+    /**
+     * Prüft die Zusammenstellung eines Feldes (Typ, Auswahlwerte, Regeln, Gruppe) und bereinigt nicht passende Angaben.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function checkField(DeviceTypeVersion $version, array $data, ?FieldDefinition $existing = null): array
+    {
+        $type = $data['type'] ?? $existing?->type->value;
+        $type = $type instanceof FieldType ? $type : FieldType::from($type);
+        $options = array_key_exists('options', $data) ? $data['options'] : $existing?->options;
+        $rules = array_key_exists('rules', $data) ? $data['rules'] : $existing?->rules;
+
+        if ($type->hasOptions()) {
+            $values = array_map(fn ($o) => (string) $o['value'], $options ?? []);
+            if ($values === []) {
+                throw ValidationException::withMessages(['options' => __('catalog.options_required')]);
+            }
+            if (count($values) !== count(array_unique($values))) {
+                throw ValidationException::withMessages(['options' => __('catalog.options_duplicate')]);
+            }
+            $data['options'] = array_values($options);
+        } else {
+            $data['options'] = null;
+        }
+
+        $rules = array_intersect_key($rules ?? [], array_flip($type->ruleKeys()));
+        foreach ([['min', 'max'], ['min_length', 'max_length'], ['min_items', 'max_items']] as [$lo, $hi]) {
+            if (isset($rules[$lo], $rules[$hi]) && $rules[$lo] > $rules[$hi]) {
+                throw ValidationException::withMessages(['rules' => __('catalog.rules_range')]);
+            }
+        }
+        foreach (['min', 'max'] as $bound) {
+            if (isset($rules[$bound])) {
+                $isDate = (bool) preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $rules[$bound]);
+                if ($isDate !== ($type === FieldType::Date)) {
+                    throw ValidationException::withMessages(["rules.$bound" => __('catalog.rules_range')]);
+                }
+                $rules[$bound] = $isDate ? $rules[$bound] : $rules[$bound] + 0;
+            }
+        }
+        if (isset($rules['min'], $rules['max']) && $rules['min'] > $rules['max']) {
+            throw ValidationException::withMessages(['rules' => __('catalog.rules_range')]);
+        }
+        $data['rules'] = $rules === [] ? null : $rules;
+
+        if (! empty($data['field_group_id']) && ! FieldGroup::query()->whereKey($data['field_group_id'])->where('device_type_version_id', $version->id)->exists()) {
+            throw ValidationException::withMessages(['field_group_id' => __('catalog.reference_unknown')]);
+        }
+        if ($type === FieldType::Link) {
+            if (! empty($data['link_device_type_id']) && ! DeviceType::query()->whereKey($data['link_device_type_id'])->exists()) {
+                throw ValidationException::withMessages(['link_device_type_id' => __('catalog.reference_unknown')]);
+            }
+        } else {
+            $data['link_device_type_id'] = null;
+        }
+        if (isset($data['type'])) {
+            $data['type'] = $type->value;
+        }
+
+        return $data;
     }
 
     private function assertDraft(DeviceTypeVersion $version): void

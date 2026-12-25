@@ -54,6 +54,11 @@ class DeviceTypeVersion extends Model
         return $this->hasMany(FieldGroup::class)->orderBy('sort_order');
     }
 
+    public function fields(): HasMany
+    {
+        return $this->hasMany(FieldDefinition::class)->orderBy('sort_order');
+    }
+
     public function isDraft(): bool
     {
         return $this->status === ReleaseStatus::Draft;

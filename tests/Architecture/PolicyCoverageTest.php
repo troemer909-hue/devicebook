@@ -2,6 +2,7 @@
 
 namespace Tests\Architecture;
 
+use App\Models\DeviceFieldIndex;
 use App\Models\Role;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
@@ -26,6 +27,7 @@ class PolicyCoverageTest extends TestCase
     private const OHNE_POLICY = [
         UserOrganization::class,
         UserSession::class,
+        DeviceFieldIndex::class, // interner Index (ADR 0001), keine eigene API; Zugriff nur über das Gerätemodul
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

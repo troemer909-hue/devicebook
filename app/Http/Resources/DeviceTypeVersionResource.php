@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\Visibility;
 use App\Models\DeviceTypeVersion;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,6 +23,7 @@ class DeviceTypeVersionResource extends JsonResource
             'approved_at' => $this->approved_at?->toIso8601String(),
             'withdrawn_at' => $this->withdrawn_at?->toIso8601String(),
             'is_global' => $this->isGlobal(),
+            'fields' => $this->whenLoaded('fields', fn () => FieldDefinitionResource::collection($this->fields->filter(fn ($f) => $f->visibility === Visibility::CustomerVisible || $request->user()?->hasPermission('content.view_internal')))->resolve()),
             'groups' => $this->whenLoaded('groups', fn () => $this->groups->map(fn ($g) => ['id' => $g->id, 'name' => $g->name, 'sort_order' => $g->sort_order, 'content_language' => $g->contentLanguage()->value])->values()),
         ];
     }

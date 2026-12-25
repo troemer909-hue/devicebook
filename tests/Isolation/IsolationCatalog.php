@@ -133,6 +133,10 @@ final class IsolationCatalog
             'POST api/v1/catalog/device-type-versions/{version}/groups' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/field-groups/{group}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/field-groups/{group}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/fields' => ['type' => 'tenant'],
+            'POST api/v1/catalog/device-type-versions/{version}/validate' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/field-definitions/{field}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/field-definitions/{field}' => ['type' => 'tenant'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
+use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
@@ -117,6 +118,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/catalog/device-type-versions/{version}/approve', [DeviceTypeVersionController::class, 'approve'])->middleware('can:catalog.manage');
         Route::post('/catalog/device-type-versions/{version}/withdraw', [DeviceTypeVersionController::class, 'withdraw'])->middleware('can:catalog.manage');
         Route::post('/catalog/device-type-versions/{version}/groups', [DeviceTypeVersionController::class, 'storeGroup'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-type-versions/{version}/fields', [DeviceTypeVersionController::class, 'storeField'])->middleware('can:catalog.manage');
+        Route::post('/catalog/device-type-versions/{version}/validate', [DeviceTypeVersionController::class, 'validateValues'])->middleware('can:catalog.view');
+        Route::patch('/catalog/field-definitions/{field}', [FieldDefinitionController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/field-definitions/{field}', [FieldDefinitionController::class, 'destroy'])->middleware('can:catalog.manage');
         Route::patch('/catalog/field-groups/{group}', [FieldGroupController::class, 'update'])->middleware('can:catalog.manage');
         Route::delete('/catalog/field-groups/{group}', [FieldGroupController::class, 'destroy'])->middleware('can:catalog.manage');
         // Standorte, Räume, Abteilungen

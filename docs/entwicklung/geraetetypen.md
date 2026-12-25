@@ -6,3 +6,12 @@
 - **Kopie:** `POST /catalog/device-types/{id}/copy` leitet einen mandanteneigenen Typ ab (Version 1 als Entwurf aus der letzten freigegebenen Version, mit Quelle). Globale Typen und ihre Versionen sind für Mandanten nur lesbar.
 - API unter `/api/v1/catalog/device-types`, `/catalog/device-type-versions/{id}` (Anzeigen, Ändern, Löschen eines Entwurfs, `approve`, `withdraw`, `groups`) und `/catalog/field-groups/{id}`. Die Sperre „Typ in Gebrauch“ ergänzt das Gerätemodul (DB-047).
 - Isolation: Typ `tenant`; Fixtures `deviceType`, `version`, `group`.
+
+# Felddefinitionen und Validierung (DB-037)
+
+- **Felddefinitionen** (`field_definitions`) hängen an einer Typversion und sind wie Gruppen nur im Entwurf änderbar. Sie tragen Schlüssel (`^[a-z][a-z0-9_]{0,59}$`, je Version eindeutig, danach unveränderlich), Typ, Bezeichnung, Beschreibung, Einheit, Pflicht, Gruppe, Reihenfolge, Sichtbarkeit (`internal` sieht nur, wer `content.view_internal` besitzt), Durchsuchbarkeit, Filterbarkeit, Auswahlwerte und Regeln.
+- **Typen** (`FieldType`): Text, Ganzzahl, Dezimalzahl, Datum, Auswahl, Mehrfachauswahl, Ja/Nein, Datei, Bild, Verknüpfung. Regeln je Typ: Text `min_length/max_length`, Zahlen `min/max` (Dezimal zusätzlich `decimals`), Datum `min/max` (ISO-Datum), Mehrfachauswahl `min_items/max_items`. Nicht passende Regeln werden beim Speichern entfernt; Auswahlfelder brauchen eindeutige Werte.
+- **Neue Version** übernimmt Gruppen und Felder (mit Gruppenzuordnung) als Entwurf. Fristenregeln ergänzt DB-042 an derselben Stelle (`DeviceTypeManager::copyVersionContent`).
+- **Validierungsdienst** `App\Catalog\FieldValidator` erzeugt aus den Feldern Laravel-Regeln und prüft Werte; Fehlermeldungen tragen die Feldbezeichnung, unbekannte Felder werden abgelehnt, leere Werte gelten als „nicht gesetzt“, „Nein“ erfüllt ein Pflichtfeld. Mit `enforce_required=false` (Migration, DB-044) fehlen Pflichtwerte nicht als Fehler, sondern erscheinen in `missing_required` („unvollständig“). Probelauf per API: `POST /catalog/device-type-versions/{id}/validate` mit `{"values": {…}}`.
+- **Speicherung nach ADR 0001 (Hybridmodell):** Werte liegen als JSON am Gerät (DB-047). Filter- und durchsuchbare Felder schreibt `FieldValueIndexer::sync()` zusätzlich in `device_field_index` (`v_str`, `v_num`, `v_date`, Indizes je Mandant und Feld; Mehrfachauswahl = eine Zeile je Wert, Ja/Nein als 0/1). Nicht indizierte Felder erzeugen keine Zeilen.
+- API: `POST …/device-type-versions/{id}/fields`, `PATCH/DELETE /catalog/field-definitions/{id}`; die Felder stehen in der Versionsansicht.

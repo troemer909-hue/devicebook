@@ -11,4 +11,9 @@ return [
     'draft_exists' => 'There is already a draft of this type.',
     'version_locked' => 'Only a draft can be changed. Derive a new version.',
     'already_withdrawn' => 'This version has already been withdrawn.',
+    'key_taken' => 'This key is already used in the version.',
+    'options_required' => 'A selection list needs at least one value.',
+    'options_duplicate' => 'The values of the selection list must be unique.',
+    'rules_range' => 'The minimum must not exceed the maximum.',
+    'field_unknown' => 'The field “:key” does not exist in this type version.',
 ];

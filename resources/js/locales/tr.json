@@ -670,5 +670,51 @@
     "manualLabel": "Etiketteki kod veya bağlantı",
     "manualHint": "Bağlantı …/q/ ile başlar ve 43 karakter içerir.",
     "open": "Aç"
+  },
+  "documents": {
+    "upload": "Belge yükle",
+    "refresh": "Yenile",
+    "none": "Henüz belge yok",
+    "noneHint": "Bu cihaz için kılavuz, sertifika veya fotoğraf yükleyin.",
+    "loadFailed": "Belgeler yüklenemedi.",
+    "preview": "Önizleme",
+    "download": "İndir",
+    "newVersion": "Yeni sürüm",
+    "edit": "Düzenle",
+    "version": "Sürüm {n}",
+    "versions": "Tüm sürümler ({n})",
+    "file": "Dosya",
+    "fileHint": "PDF, görseller, metin/CSV, Word, Excel – en fazla 25 MB. Dosya yayınlanmadan önce zararlı yazılım için denetlenir.",
+    "title": "Başlık",
+    "type": "Belge türü",
+    "visibilityLabel": "Görünürlük",
+    "note": "Not (isteğe bağlı)",
+    "uploadStart": "Yükle",
+    "saved": "Kaydedildi. Yeni dosyalar önce denetlenir.",
+    "uploadFailed": "Yükleme başarısız oldu. Lütfen tekrar deneyin.",
+    "tooLarge": "Dosya çok büyük.",
+    "downloadFailed": "Dosya alınamadı.",
+    "notReady": "Dosya hâlâ denetleniyor.",
+    "infected": "Dosya güvenlik denetiminde engellendi.",
+    "scanError": "Denetim tamamlanamadı, yeniden denenecek.",
+    "scan": {
+      "pending": "Denetleniyor",
+      "clean": "Denetlendi",
+      "infected": "Engellendi",
+      "error": "Denetim bekliyor"
+    },
+    "types": {
+      "manual": "Kılavuz",
+      "certificate": "Sertifika",
+      "report": "Rapor",
+      "invoice": "Fatura",
+      "delivery_note": "İrsaliye",
+      "photo": "Fotoğraf",
+      "other": "Diğer"
+    },
+    "visibility": {
+      "internal": "Dahili",
+      "customer_visible": "Müşterilere görünür"
+    }
   }
 }

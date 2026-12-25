@@ -49,3 +49,12 @@
 - Fehlerfälle mit eigenem Text: Kamera verweigert, keine Kamera, Umgebung ohne Kamera-Zugriff (kein HTTPS), sonstiger Fehler (mit „Kamera erneut starten“), ungültiger/unbekannter Code (neutral), zu viele Versuche (429). **Ausweg ohne Kamera:** Eingabefeld für Code oder Link.
 - `/q/:token` (`QrResolvePage`): das Ziel der gedruckten Links. Nicht angemeldet leitet der Routenwächter zur Anmeldung um und kehrt danach hierher zurück; die Seite lädt keine Gerätedaten, sondern löst das Token über die API auf. Jede Ablehnung (unbekannt, deaktiviert, fremd, nicht berechtigt) zeigt dieselbe neutrale Seite. Die Seite „Störung melden“ folgt mit dem Service-Modul; bis dahin öffnet der Scan die Geräteakte.
 - Prüfung: Tests für Token-Erkennung, jeden Kamerazustand, manuelle Eingabe und beide Ergebnisse. Dass jsQR das vom PDF-Renderer erzeugte Etikett liest, wurde mit einem gerenderten Etikett (200 dpi) geprüft; eine Prüfung mit echten Smartphones steht noch aus.
+
+## Dokumente in der Geräteakte (DB-057)
+
+- Register „Dokumente“ (`DeviceDocuments.vue`): Liste mit Titel, Art, Sichtbarkeit (nur mit `content.view_internal`), aktueller Fassung (Name, Größe, Datum) und Prüfstatus; Aktionen Vorschau, Herunterladen, Neue Fassung, Bearbeiten (Schreibrechte `documents.manage`); alle Fassungen aufklappbar mit Anmerkung und Hochlader.
+- **Upload** im Dialog (Datei, Titel, Art, Sichtbarkeit, Anmerkung) über `apiUpload` (XMLHttpRequest mit Fortschrittsbalken, CSRF und Sprache wie `api()`); Fehler der serverseitigen Inhaltsprüfung erscheinen am Dateifeld, der Dialog bleibt offen. Der Titel wird aus dem Dateinamen vorbelegt.
+- **Prüfstatus:** „Wird geprüft“ lädt die Liste alle 4 s nach (höchstens 30-mal), „Gesperrt“ zeigt den Befund, „Prüfung offen“ den Scanfehler. Gesperrte oder ungeprüfte Fassungen haben keine Abruf-Schaltfläche.
+- **Abruf und Vorschau** laufen über `fetchBlob` auf die berechtigte Route (Cookie-Sitzung, kein öffentlicher Link): Download als Blob, Bilder in einem Dialog, PDFs in einem neuen Tab. 423-Antworten (noch in Prüfung) werden als Hinweis gezeigt.
+- Kunden sehen serverseitig nur kundensichtbare Dokumente; die Oberfläche blendet Sichtbarkeitsfelder ohne `content.view_internal` aus und bietet ohne Schreibrecht keinen Upload.
+- Offen: PDF-Vorschau im eigenen Fenster statt eingebettet (die Sicherheitsrichtlinie verbietet das Einbetten per Rahmen); Prüfung im echten Browser steht aus.

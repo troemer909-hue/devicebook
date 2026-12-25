@@ -14,6 +14,7 @@ import UiPageHeader from '../../components/ui/UiPageHeader.vue';
 import UiPill from '../../components/ui/UiPill.vue';
 import UiSelect from '../../components/ui/UiSelect.vue';
 import UiTabs from '../../components/ui/UiTabs.vue';
+import DeviceDocuments from './DeviceDocuments.vue';
 import { operatingTone } from './status';
 
 interface Device {
@@ -295,6 +296,10 @@ const shown = (f: FieldDef) => {
                         <li v-for="l in endedLinks" :key="l.id">{{ l.child_name }} · {{ fmt(l.attached_at) }} – {{ fmt(l.detached_at!) }} — {{ l.detach_reason }}</li>
                     </ul>
                 </template>
+            </div>
+
+            <div v-else-if="tab === 'documents'" class="mt-4" role="tabpanel" data-test="panel-documents">
+                <DeviceDocuments :device-id="device.id" :editable="editable" />
             </div>
 
             <UiEmptyState v-else :title="t(`devices.tabs.${tab}`)" :text="t('devices.tabSoon')" data-test="panel-empty" />

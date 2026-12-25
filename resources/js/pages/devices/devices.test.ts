@@ -24,7 +24,7 @@ const version = { id: 'v1', groups: [], fields: [{ id: 'f1', field_group_id: nul
 const base: Record<string, unknown> = {
     'GET /api/v1/sites': [{ id: 's1', name: 'Standort Eins', organization_id: 'o1' }, { id: 's2', name: 'Standort Zwei', organization_id: 'o1' }],
     'GET /api/v1/catalog/manufacturers': [{ id: 'h1', name: 'Eigenwerk' }], 'GET /api/v1/catalog/device-types': [{ id: 't1', name: 'Laser' }], 'GET /api/v1/organizations': [{ id: 'o1', name: 'Kunde Eins' }],
-    'GET /api/v1/catalog/device-type-versions/v1': version, 'GET /api/v1/sites/s1/rooms': [], 'GET /api/v1/sites/s1/departments': [],
+    'GET /api/v1/documents?device_id=d1': [], 'GET /api/v1/catalog/device-type-versions/v1': version, 'GET /api/v1/sites/s1/rooms': [], 'GET /api/v1/sites/s1/departments': [],
 };
 
 function stub(handlers: Record<string, unknown>, meta: Record<string, unknown> = { current_page: 1, last_page: 1, total: 2 }) {
@@ -147,8 +147,10 @@ describe('Geräteakte', () => {
         expect(w.find('[data-test=deadline]').text()).toBe('Nicht bewertbar');
         expect(w.findAll('[role=tab]').map((t) => t.text())).toEqual(['Übersicht', 'Stammdaten', 'Technische Daten', 'Komponenten', 'Dokumente', 'Verlauf', 'Installation und Einweisung']);
         expect(w.find('[data-test=deadlines-empty]').exists()).toBe(true);
+        await click(w.findAll('[role=tab]')[6].element);
+        expect(w.find('[data-test=panel-empty]').text()).toContain('Installation');
         await click(w.findAll('[role=tab]')[4].element);
-        expect(w.find('[data-test=panel-empty]').text()).toContain('Dokumente');
+        expect(w.find('[data-test=panel-documents]').exists()).toBe(true);
     });
 
     it('Leserechte: Stammdaten und Werte nur lesbar', async () => {

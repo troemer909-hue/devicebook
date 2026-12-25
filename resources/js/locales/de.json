@@ -670,5 +670,51 @@
     "manualLabel": "Code oder Link vom Etikett",
     "manualHint": "Der Link beginnt mit …/q/ gefolgt von 43 Zeichen.",
     "open": "Öffnen"
+  },
+  "documents": {
+    "upload": "Dokument hochladen",
+    "refresh": "Aktualisieren",
+    "none": "Noch keine Dokumente",
+    "noneHint": "Laden Sie Anleitungen, Zertifikate oder Fotos zu diesem Gerät hoch.",
+    "loadFailed": "Die Dokumente konnten nicht geladen werden.",
+    "preview": "Vorschau",
+    "download": "Herunterladen",
+    "newVersion": "Neue Fassung",
+    "edit": "Bearbeiten",
+    "version": "Fassung {n}",
+    "versions": "Alle Fassungen ({n})",
+    "file": "Datei",
+    "fileHint": "PDF, Bilder, Text/CSV, Word, Excel – höchstens 25 MB. Die Datei wird vor der Freigabe auf Schadsoftware geprüft.",
+    "title": "Titel",
+    "type": "Art des Dokuments",
+    "visibilityLabel": "Sichtbarkeit",
+    "note": "Anmerkung (optional)",
+    "uploadStart": "Hochladen",
+    "saved": "Gespeichert. Neue Dateien werden zuerst geprüft.",
+    "uploadFailed": "Das Hochladen ist fehlgeschlagen. Bitte erneut versuchen.",
+    "tooLarge": "Die Datei ist zu groß.",
+    "downloadFailed": "Die Datei konnte nicht abgerufen werden.",
+    "notReady": "Die Datei wird noch geprüft.",
+    "infected": "Die Datei wurde bei der Sicherheitsprüfung gesperrt.",
+    "scanError": "Die Prüfung konnte nicht abgeschlossen werden und wird wiederholt.",
+    "scan": {
+      "pending": "Wird geprüft",
+      "clean": "Geprüft",
+      "infected": "Gesperrt",
+      "error": "Prüfung offen"
+    },
+    "types": {
+      "manual": "Anleitung",
+      "certificate": "Zertifikat",
+      "report": "Bericht",
+      "invoice": "Rechnung",
+      "delivery_note": "Lieferschein",
+      "photo": "Foto",
+      "other": "Sonstiges"
+    },
+    "visibility": {
+      "internal": "Intern",
+      "customer_visible": "Für Kunden sichtbar"
+    }
   }
 }

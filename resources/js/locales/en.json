@@ -670,5 +670,51 @@
     "manualLabel": "Code or link from the label",
     "manualHint": "The link starts with …/q/ followed by 43 characters.",
     "open": "Open"
+  },
+  "documents": {
+    "upload": "Upload document",
+    "refresh": "Refresh",
+    "none": "No documents yet",
+    "noneHint": "Upload manuals, certificates or photos for this device.",
+    "loadFailed": "The documents could not be loaded.",
+    "preview": "Preview",
+    "download": "Download",
+    "newVersion": "New version",
+    "edit": "Edit",
+    "version": "Version {n}",
+    "versions": "All versions ({n})",
+    "file": "File",
+    "fileHint": "PDF, images, text/CSV, Word, Excel – 25 MB at most. The file is checked for malware before release.",
+    "title": "Title",
+    "type": "Document type",
+    "visibilityLabel": "Visibility",
+    "note": "Note (optional)",
+    "uploadStart": "Upload",
+    "saved": "Saved. New files are checked first.",
+    "uploadFailed": "The upload failed. Please try again.",
+    "tooLarge": "The file is too large.",
+    "downloadFailed": "The file could not be retrieved.",
+    "notReady": "The file is still being checked.",
+    "infected": "The file was blocked by the security check.",
+    "scanError": "The check could not be completed and will be retried.",
+    "scan": {
+      "pending": "Being checked",
+      "clean": "Checked",
+      "infected": "Blocked",
+      "error": "Check pending"
+    },
+    "types": {
+      "manual": "Manual",
+      "certificate": "Certificate",
+      "report": "Report",
+      "invoice": "Invoice",
+      "delivery_note": "Delivery note",
+      "photo": "Photo",
+      "other": "Other"
+    },
+    "visibility": {
+      "internal": "Internal",
+      "customer_visible": "Visible to customers"
+    }
   }
 }

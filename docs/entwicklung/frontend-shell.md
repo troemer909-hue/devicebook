@@ -24,3 +24,9 @@
 - **Support-Zugriff** (`/support-zugriff`, `support.grant`, Mandantenadministrator): Anfragen der Plattformverwaltung mit Grund, Ticket und Dauer; Freigeben (Dauer kürzbar), Ablehnen, Widerrufen. Die E-Mail „Anfrage: Support-Zugriff“ verlinkt hierher.
 - **Mandanten** (`/mandanten`, `platform.manage_tenants`, nur Plattformverwaltung): Liste mit Status, Betriebsart und Lizenz; Anlegen mit erstem Administrator, Lizenz zuweisen, sperren/entsperren, Support anfragen und eine freigegebene Anfrage betreten. Es werden nur Verwaltungsdaten angezeigt.
 - **Hinweisleiste**: zeigt Mandant und Ende des Zugriffs; die Plattformverwaltung kann den Zugriff mit „Beenden“ sofort verlassen.
+
+## Gerätetyp-Designer (DB-038)
+- **Liste** `/katalog` (`catalog.view`): Gerätetypen mit Kategorie und Stand der letzten Version, globale Typen gekennzeichnet; Anlegen und „Kopie ableiten“ nur mit `catalog.manage`.
+- **Editor** `/katalog/typen/:id`: Versionswahl, Freigeben, Zurückziehen, neue Version ableiten (nur ohne Entwurf), Entwurf löschen. Im Entwurf lassen sich Quelle, Hinweise, Feldgruppen und Felder pflegen; freigegebene und globale Versionen sind nur lesbar (Hinweistext). Feldeditor mit Schlüssel, Typ, Bezeichnung, Einheit, Gruppe, Pflicht, Filter-/Durchsuchbarkeit, Sichtbarkeit, Auswahlwerten (eine Zeile je Wert, `wert | Bezeichnung`) und typabhängigen Regeln. Reihenfolge der Felder per Ziehen oder mit den Pfeiltasten, Gruppen per Pfeiltasten.
+- **Vorschau:** `components/catalog/DynamicFieldForm.vue` baut aus Gruppen und Feldern das Formular (Eingabeelement je Feldtyp); „Eingaben prüfen“ nutzt den Probelauf der API (`…/validate`). Dieselbe Komponente dient später dem Geräteformular (DB-039).
+- Die Eingabesprache der Bezeichnungen ist die Sprache des angemeldeten Benutzers (`content_language`).

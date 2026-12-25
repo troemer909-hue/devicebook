@@ -1,11 +1,37 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
+import { useAuthStore } from '../stores/auth';
+import { resolveAccess } from './guard';
 import DashboardPage from '../pages/DashboardPage.vue';
 
-const routes: RouteRecordRaw[] = [{ path: '/', name: 'dashboard', component: DashboardPage }];
+const auth = { layout: 'auth' as const, public: true };
+const placeholder = () => import('../pages/ComingSoonPage.vue');
+
+export const routes: RouteRecordRaw[] = [
+    { path: '/login', name: 'login', component: () => import('../pages/auth/LoginPage.vue'), meta: { ...auth, guestOnly: true } },
+    { path: '/login/mfa', name: 'login-mfa', component: () => import('../pages/auth/MfaPage.vue'), meta: { ...auth, requiresMfaPending: true } },
+    { path: '/passwort-vergessen', name: 'forgot-password', component: () => import('../pages/auth/ForgotPasswordPage.vue'), meta: { ...auth, guestOnly: true } },
+    // Ziel der Links in den E-Mails (Zurücksetzen und Einladung, ?invitation=1)
+    { path: '/reset-password', name: 'reset-password', component: () => import('../pages/auth/ResetPasswordPage.vue'), meta: { ...auth } },
+
+    { path: '/', name: 'dashboard', component: DashboardPage },
+    { path: '/kunden', name: 'customers', component: placeholder, meta: { permission: 'organizations.view' } },
+    { path: '/benutzer', name: 'users', component: placeholder, meta: { permission: 'users.view' } },
+    { path: '/protokoll', name: 'audit', component: placeholder, meta: { permission: 'audit.view' } },
+    { path: '/einstellungen', name: 'settings', component: placeholder, meta: { permission: 'settings.view' } },
+
+    { path: '/403', name: 'forbidden', component: () => import('../pages/errors/ForbiddenPage.vue') },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../pages/errors/NotFoundPage.vue') },
+];
 
 // Showcase nur im Entwicklungsmodus
 if (import.meta.env.DEV) {
-    routes.push({ path: '/_design', name: 'design', component: () => import('../pages/DesignPage.vue') });
+    routes.push({ path: '/_design', name: 'design', component: () => import('../pages/DesignPage.vue'), meta: { public: true } });
 }
 
-export const router = createRouter({ history: createWebHistory(), routes });
+export function createAppRouter(history = createWebHistory()) {
+    const router = createRouter({ history, routes });
+    router.beforeEach((to) => resolveAccess(to, useAuthStore()));
+    return router;
+}
+
+export const router = createAppRouter();

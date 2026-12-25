@@ -14,7 +14,9 @@
     "documents": "Dokumente",
     "warranties": "Garantien",
     "users": "Benutzer",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "customers": "Kunden",
+    "audit": "Protokoll"
   },
   "theme": {
     "dark": "Dunkel",
@@ -72,5 +74,54 @@
     "tabA": "Übersicht",
     "tabB": "Dokumente",
     "tabC": "Verlauf"
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "signInAction": "Anmelden",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "forgot": "Passwort vergessen?",
+    "forgotTitle": "Passwort vergessen",
+    "forgotText": "Geben Sie Ihre E-Mail-Adresse ein. Wenn ein Konto existiert, senden wir Ihnen einen Link zum Zurücksetzen.",
+    "forgotSubmit": "Link senden",
+    "forgotSent": "Wenn ein Konto zu dieser Adresse existiert, wurde ein Link versendet.",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "resetTitle": "Neues Passwort festlegen",
+    "resetSubmit": "Passwort speichern",
+    "invitationTitle": "Einladung annehmen",
+    "invitationText": "Legen Sie ein Passwort fest, um Ihr Konto zu aktivieren.",
+    "invitationSubmit": "Konto aktivieren",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort wiederholen",
+    "passwordHint": "Mindestens 12 Zeichen, Groß- und Kleinbuchstaben und eine Ziffer.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "invalidLink": "Dieser Link ist unvollständig oder abgelaufen. Bitte fordern Sie einen neuen an.",
+    "mfaTitle": "Zweiter Faktor",
+    "mfaText": "Geben Sie den Code aus Ihrer Authentifizierungs-App ein.",
+    "mfaCode": "Code",
+    "mfaSubmit": "Bestätigen",
+    "mfaFail": "Der Code ist ungültig.",
+    "tooMany": "Zu viele Versuche. Bitte warten Sie einen Moment.",
+    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es später erneut."
+  },
+  "errors": {
+    "forbiddenTitle": "Kein Zugriff",
+    "forbiddenText": "Für diese Seite fehlt Ihnen die Berechtigung.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundText": "Die gesuchte Seite gibt es nicht.",
+    "toDashboard": "Zum Dashboard"
+  },
+  "shell": {
+    "skip": "Zum Inhalt springen",
+    "navigation": "Hauptnavigation",
+    "language": "Sprache",
+    "customer": "Kunde",
+    "allCustomers": "Alle Kunden",
+    "signOut": "Abmelden",
+    "supportActive": "Support-Zugriff aktiv bis {until}"
+  },
+  "comingSoon": {
+    "title": "In Vorbereitung",
+    "text": "Diese Funktion wird mit einem der nächsten Schritte bereitgestellt."
   }
 }

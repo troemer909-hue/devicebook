@@ -14,7 +14,9 @@
     "documents": "Documents",
     "warranties": "Warranties",
     "users": "Users",
-    "settings": "Settings"
+    "settings": "Settings",
+    "customers": "Customers",
+    "audit": "Audit log"
   },
   "theme": {
     "dark": "Dark",
@@ -72,5 +74,54 @@
     "tabA": "Overview",
     "tabB": "Documents",
     "tabC": "History"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signInAction": "Sign in",
+    "email": "Email address",
+    "password": "Password",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Forgot password",
+    "forgotText": "Enter your email address. If an account exists, we will send you a link to reset it.",
+    "forgotSubmit": "Send link",
+    "forgotSent": "If an account exists for this address, a link has been sent.",
+    "backToSignIn": "Back to sign-in",
+    "resetTitle": "Set a new password",
+    "resetSubmit": "Save password",
+    "invitationTitle": "Accept invitation",
+    "invitationText": "Set a password to activate your account.",
+    "invitationSubmit": "Activate account",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat password",
+    "passwordHint": "At least 12 characters, upper and lower case letters and a digit.",
+    "passwordMismatch": "The passwords do not match.",
+    "invalidLink": "This link is incomplete or has expired. Please request a new one.",
+    "mfaTitle": "Second factor",
+    "mfaText": "Enter the code from your authenticator app.",
+    "mfaCode": "Code",
+    "mfaSubmit": "Confirm",
+    "mfaFail": "The code is invalid.",
+    "tooMany": "Too many attempts. Please wait a moment.",
+    "genericError": "That did not work. Please try again later."
+  },
+  "errors": {
+    "forbiddenTitle": "No access",
+    "forbiddenText": "You do not have permission for this page.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you are looking for does not exist.",
+    "toDashboard": "Go to dashboard"
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "navigation": "Main navigation",
+    "language": "Language",
+    "customer": "Customer",
+    "allCustomers": "All customers",
+    "signOut": "Sign out",
+    "supportActive": "Support access active until {until}"
+  },
+  "comingSoon": {
+    "title": "In preparation",
+    "text": "This feature will be provided in one of the next steps."
   }
 }

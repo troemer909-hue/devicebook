@@ -14,7 +14,9 @@
     "documents": "Belgeler",
     "warranties": "Garantiler",
     "users": "Kullanıcılar",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "customers": "Müşteriler",
+    "audit": "Kayıt defteri"
   },
   "theme": {
     "dark": "Koyu",
@@ -72,5 +74,54 @@
     "tabA": "Genel bakış",
     "tabB": "Belgeler",
     "tabC": "Geçmiş"
+  },
+  "auth": {
+    "signIn": "Oturum aç",
+    "signInAction": "Oturum aç",
+    "email": "E-posta adresi",
+    "password": "Parola",
+    "forgot": "Parolanızı mı unuttunuz?",
+    "forgotTitle": "Parolamı unuttum",
+    "forgotText": "E-posta adresinizi girin. Hesap varsa, sıfırlama bağlantısı göndeririz.",
+    "forgotSubmit": "Bağlantı gönder",
+    "forgotSent": "Bu adres için bir hesap varsa bağlantı gönderildi.",
+    "backToSignIn": "Oturum açmaya dön",
+    "resetTitle": "Yeni parola belirle",
+    "resetSubmit": "Parolayı kaydet",
+    "invitationTitle": "Daveti kabul et",
+    "invitationText": "Hesabınızı etkinleştirmek için bir parola belirleyin.",
+    "invitationSubmit": "Hesabı etkinleştir",
+    "newPassword": "Yeni parola",
+    "confirmPassword": "Parolayı tekrarlayın",
+    "passwordHint": "En az 12 karakter, büyük ve küçük harf ve bir rakam.",
+    "passwordMismatch": "Parolalar eşleşmiyor.",
+    "invalidLink": "Bu bağlantı eksik veya süresi dolmuş. Lütfen yenisini isteyin.",
+    "mfaTitle": "İkinci faktör",
+    "mfaText": "Kimlik doğrulama uygulamanızdaki kodu girin.",
+    "mfaCode": "Kod",
+    "mfaSubmit": "Onayla",
+    "mfaFail": "Kod geçersiz.",
+    "tooMany": "Çok fazla deneme. Lütfen biraz bekleyin.",
+    "genericError": "Bu işlem başarısız oldu. Lütfen daha sonra tekrar deneyin."
+  },
+  "errors": {
+    "forbiddenTitle": "Erişim yok",
+    "forbiddenText": "Bu sayfa için yetkiniz yok.",
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundText": "Aradığınız sayfa mevcut değil.",
+    "toDashboard": "Panoya git"
+  },
+  "shell": {
+    "skip": "İçeriğe geç",
+    "navigation": "Ana gezinme",
+    "language": "Dil",
+    "customer": "Müşteri",
+    "allCustomers": "Tüm müşteriler",
+    "signOut": "Oturumu kapat",
+    "supportActive": "Destek erişimi şu tarihe kadar etkin: {until}"
+  },
+  "comingSoon": {
+    "title": "Hazırlanıyor",
+    "text": "Bu özellik sonraki adımlardan birinde sunulacak."
   }
 }

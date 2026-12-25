@@ -20,6 +20,8 @@ class UserResource extends JsonResource
             'organization_scope' => $this->organization_scope->value,
             'organization_ids' => $this->organization_scope->value === 'all' ? null : $this->assignedOrganizationIds(),
             'is_platform_admin' => $this->is_platform_admin,
+            'permissions' => $this->permissionKeys(),
+            'support_access' => null, // folgt mit dem Support-Zugriff (Konzept 5.3)
         ];
     }
 }

@@ -5,10 +5,17 @@ namespace App\Providers;
 use App\Audit\AuditEvent;
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
+use App\Models\License;
 use App\Models\Organization;
+use App\Models\TenantModule;
 use App\Models\User;
+use App\Modules\LicenseService;
+use App\Modules\ModuleManager;
+use App\Modules\ModuleRegistry;
 use App\Policies\AuditEventPolicy;
+use App\Policies\LicensePolicy;
 use App\Policies\OrganizationPolicy;
+use App\Policies\TenantModulePolicy;
 use App\Policies\UserPolicy;
 use App\Tenancy\TenantAwareUserProvider;
 use App\Tenancy\TenantContext;
@@ -28,6 +35,18 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(TenantContext::class);
 
+        // Alle Manifeste: Kernmodule aus config/modules.php (core) und optionale Module (manifests)
+        $this->app->singleton(ModuleRegistry::class, function ($app) {
+            $entries = [];
+            foreach (config('modules.core') as $module => $def) {
+                $entries[] = [new ArrayManifest($module, $def['permissions'], $def['roles'] ?? []), true];
+            }
+            foreach (config('modules.manifests') as $class) {
+                $entries[] = [$app->make($class), false];
+            }
+
+            return new ModuleRegistry($entries);
+        });
         $this->app->singleton(PermissionRegistry::class, function ($app) {
             $manifests = [];
             foreach (config('modules.core') as $module => $def) {
@@ -39,6 +58,8 @@ class AppServiceProvider extends ServiceProvider
 
             return new PermissionRegistry($manifests);
         });
+        $this->app->scoped(LicenseService::class);
+        $this->app->scoped(ModuleManager::class);
     }
 
     /**
@@ -54,6 +75,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Organization::class, OrganizationPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(AuditEvent::class, AuditEventPolicy::class);
+        Gate::policy(License::class, LicensePolicy::class);
+        Gate::policy(TenantModule::class, TenantModulePolicy::class);
 
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 

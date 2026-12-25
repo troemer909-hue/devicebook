@@ -52,6 +52,27 @@ class TenantContext
         return $this->system;
     }
 
+    /**
+     * Führt einen Block im Kontext eines bestimmten Mandanten aus (z. B. Plattformverwaltung, Einrichtung eines
+     * Mandanten) und stellt danach den vorherigen Kontext wieder her. Nur für ausdrücklich dafür gebaute
+     * Dienste; der Aufrufer ist für die Berechtigungsprüfung verantwortlich.
+     *
+     * @param  string[]|null  $organizationIds
+     */
+    public function runForTenant(string $tenantId, Closure $callback, ?array $organizationIds = null): mixed
+    {
+        $before = $this->snapshot();
+        $wasSystem = $this->system;
+        $this->system = false; // innerhalb gilt die Mandantenfilterung, auch wenn außen der Systemkontext aktiv ist
+        $this->set($tenantId, $organizationIds);
+        try {
+            return $callback();
+        } finally {
+            $this->restore($before);
+            $this->system = $wasSystem;
+        }
+    }
+
     /** Systemkontext für einen Block; wird immer protokolliert. */
     public function runAsSystem(string $reason, Closure $callback): mixed
     {

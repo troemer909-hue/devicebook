@@ -6,6 +6,7 @@ use App\Authorization\PermissionRegistry;
 use App\Enums\Locale;
 use App\Enums\OrganizationScope;
 use App\Enums\UserStatus;
+use App\Modules\ModuleManager;
 use App\Notifications\PasswordResetNotification;
 use App\Tenancy\BelongsToTenant;
 use Database\Factories\UserFactory;
@@ -68,10 +69,18 @@ class User extends Authenticatable
             ->all();
 
         // Plattformrechte nur für Plattformadministratoren, und diese erhalten keine Mandantenrechte.
-        return $this->permissionCache = array_values(array_filter(
+        $keys = array_values(array_filter(
             $keys,
             fn (string $key) => PermissionRegistry::isPlatformKey($key) === $this->is_platform_admin,
         ));
+
+        // Rechte deaktivierter oder nicht lizenzierter Module entfallen (Konzept 22.3)
+        if ($this->tenant_id !== null) {
+            $modules = app(ModuleManager::class);
+            $keys = array_values(array_filter($keys, fn (string $key) => $modules->permissionActive($this->tenant_id, $key)));
+        }
+
+        return $this->permissionCache = $keys;
     }
 
     /** Verlangt mindestens eine Rolle des Benutzers den zweiten Faktor? */

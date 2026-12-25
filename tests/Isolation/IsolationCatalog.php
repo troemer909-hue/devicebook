@@ -5,6 +5,7 @@ namespace Tests\Isolation;
 use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
+use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 
 /**
@@ -40,6 +41,9 @@ final class IsolationCatalog
             'GET api/v1/organizations' => ['type' => 'list', 'test' => OrganizationListTest::class.'::test_liste_enthaelt_nur_eigene_kunden_des_eigenen_mandanten'],
             'GET api/v1/audit-events' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_mandanten_und_kundentrennung'],
             'GET api/v1/audit-events/export' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_export_ist_begrenzt_wie_die_liste_und_wird_protokolliert'],
+            'GET api/v1/modules' => ['type' => 'list', 'test' => ModuleManagementTest::class.'::test_modulliste_zeigt_nur_den_eigenen_mandanten'],
+            'POST api/v1/modules/enable' => ['type' => 'self', 'test' => ModuleManagementTest::class.'::test_aktivierung_wirkt_nur_im_eigenen_mandanten'],
+            'POST api/v1/modules/disable' => ['type' => 'self', 'test' => ModuleManagementTest::class.'::test_aktivierung_wirkt_nur_im_eigenen_mandanten'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

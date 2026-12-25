@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\DeclareAccess;
+use App\Http\Middleware\EnsureModuleEnabled;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetRequestLocale;
 use App\Http\Middleware\SetTenantContext;
@@ -25,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: SetTenantContext::class);
         $middleware->api(append: [SetRequestLocale::class]);
         $middleware->alias(['access' => DeclareAccess::class,
+            'module' => EnsureModuleEnabled::class,
             'tenant.context' => SetTenantContext::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

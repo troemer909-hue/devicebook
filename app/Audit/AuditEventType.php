@@ -23,6 +23,10 @@ enum AuditEventType: string
     case MfaFailed = 'mfa.failed';
     case MfaRecoveryUsed = 'mfa.recovery_used';
     case MfaRecoveryRegenerated = 'mfa.recovery_regenerated';
+    case ModuleEnabled = 'module.enabled';
+    case ModuleDisabled = 'module.disabled';
+    case LicenseAssigned = 'license.assigned';
+    case LicenseRenewed = 'license.renewed';
     case SupportAccessStarted = 'support.access_started';
     case SupportAccessEnded = 'support.access_ended';
     case DocumentDownloaded = 'document.downloaded';

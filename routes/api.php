@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\MfaController;
+use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +36,9 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('/audit-events', [AuditEventController::class, 'index'])->middleware('can:audit.view');
         Route::get('/audit-events/export', [AuditEventController::class, 'export'])->middleware('can:audit.view');
         Route::delete('/users/{user}/mfa', [MfaController::class, 'reset'])->middleware('can:users.manage');
+        Route::get('/modules', [ModuleController::class, 'index'])->middleware('can:settings.view');
+        Route::post('/modules/enable', [ModuleController::class, 'enable'])->middleware('can:settings.manage');
+        Route::post('/modules/disable', [ModuleController::class, 'disable'])->middleware('can:settings.manage');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
     });
 });

@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Audit;
+
+/** Protokollierte Ereignisarten (Konzept 17.5). Der Wert ist der gespeicherte Schlüssel; Texte in lang/<Sprache>/audit.php. */
+enum AuditEventType: string
+{
+    case Login = 'auth.login';
+    case LoginFailed = 'auth.login_failed';
+    case Logout = 'auth.logout';
+    case PasswordReset = 'auth.password_reset';
+    case PasswordChanged = 'auth.password_changed';
+    case UserLocked = 'user.locked';
+    case UserInvited = 'user.invited';
+    case RoleCreated = 'role.created';
+    case RoleUpdated = 'role.updated';
+    case RoleDeleted = 'role.deleted';
+    case RoleAssigned = 'role.assigned';
+    case RoleRevoked = 'role.revoked';
+    case SupportAccessStarted = 'support.access_started';
+    case SupportAccessEnded = 'support.access_ended';
+    case DocumentDownloaded = 'document.downloaded';
+    case ExportCreated = 'export.created';
+    case StatusChanged = 'status.changed';
+    case Locked = 'record.locked';
+    case Released = 'record.released';
+    case ModelCreated = 'model.created';
+    case ModelUpdated = 'model.updated';
+    case ModelDeleted = 'model.deleted';
+    case Purged = 'audit.purged';
+
+    public function label(): string
+    {
+        return __('audit.events.'.str_replace('.', '_', $this->value));
+    }
+}

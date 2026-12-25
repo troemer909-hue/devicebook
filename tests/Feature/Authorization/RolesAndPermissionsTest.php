@@ -172,7 +172,7 @@ class RolesAndPermissionsTest extends TestCase
         $role = $this->manager()->create($admin, 'Temp', ['users.view']);
         $this->manager()->assign($admin, $this->userWith($this->a, SystemRole::ReadOnly), $role);
         try {
-            $this->manager()->delete($role);
+            $this->manager()->delete($admin, $role);
             $this->fail('Löschen trotz Zuweisung');
         } catch (ValidationException) {
             $this->assertTrue(true);

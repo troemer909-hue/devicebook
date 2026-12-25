@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api\V1;
 use App\Actions\Auth\AttemptLogin;
 use App\Actions\Auth\ChangePassword;
 use App\Actions\Auth\ResetUserPassword;
+use App\Audit\AuditEventType;
+use App\Audit\AuditLogger;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
@@ -30,8 +32,9 @@ class AuthController extends Controller
         return (new UserResource($user))->response();
     }
 
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, AuditLogger $audit): JsonResponse
     {
+        $audit->record(AuditEventType::Logout, $request->user());
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

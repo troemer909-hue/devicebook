@@ -2,6 +2,8 @@
 
 namespace App\Actions\Auth;
 
+use App\Audit\AuditEventType;
+use App\Audit\AuditLogger;
 use App\Enums\Locale;
 use App\Enums\OrganizationScope;
 use App\Enums\UserStatus;
@@ -18,6 +20,8 @@ use Illuminate\Support\Str;
  */
 class InviteUser
 {
+    public function __construct(private readonly AuditLogger $audit) {}
+
     /** @param  string[]  $organizationIds */
     public function handle(
         string $name,
@@ -37,6 +41,8 @@ class InviteUser
         foreach ($organizationIds as $organizationId) {
             UserOrganization::create(['user_id' => $user->id, 'organization_id' => $organizationId]);
         }
+
+        $this->audit->record(AuditEventType::UserInvited, $user, ['organization_scope' => $scope->value, 'organizations' => $organizationIds]);
 
         $token = Password::broker()->createToken($user);
         $user->notify((new InvitationNotification($token))->locale($locale->value));

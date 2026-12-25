@@ -2,6 +2,8 @@
 
 namespace App\Actions\Auth;
 
+use App\Audit\AuditEventType;
+use App\Audit\AuditLogger;
 use App\Enums\UserStatus;
 use App\Models\User;
 use App\Models\UserSession;
@@ -12,6 +14,8 @@ use Illuminate\Support\Str;
 /** Passwort per Token setzen (Zurücksetzen und Annahme einer Einladung). Gibt true bei Erfolg zurück. */
 class ResetUserPassword
 {
+    public function __construct(private readonly AuditLogger $audit) {}
+
     public function handle(string $email, string $token, string $password): bool
     {
         $status = Password::reset(
@@ -27,7 +31,9 @@ class ResetUserPassword
                     $user->status = UserStatus::Active;
                     $user->email_verified_at = now();
                 }
+                $wasInvited = $user->isDirty('status');
                 $user->save();
+                $this->audit->record(AuditEventType::PasswordReset, $user, ['invitation_accepted' => $wasInvited], $user);
                 UserSession::query()->where('user_id', $user->getKey())->delete();
                 event(new PasswordReset($user));
             },

@@ -2,6 +2,8 @@
 
 namespace App\Actions\Roles;
 
+use App\Audit\AuditEventType;
+use App\Audit\AuditLogger;
 use App\Authorization\PermissionRegistry;
 use App\Enums\SystemRole;
 use App\Models\Role;
@@ -20,7 +22,7 @@ use Illuminate\Validation\ValidationException;
  */
 class RoleManager
 {
-    public function __construct(private readonly PermissionRegistry $registry, private readonly TenantContext $context) {}
+    public function __construct(private readonly PermissionRegistry $registry, private readonly TenantContext $context, private readonly AuditLogger $audit) {}
 
     /** @param  string[]  $permissionKeys */
     public function create(User $actor, string $name, array $permissionKeys): Role
@@ -29,9 +31,10 @@ class RoleManager
         $this->assertNameFree($name);
         $keys = $this->validatedKeys($actor, $permissionKeys);
 
-        return DB::transaction(function () use ($name, $keys) {
+        return DB::transaction(function () use ($name, $keys, $actor) {
             $role = Role::create(['name' => $name, 'is_system' => false]);
             $role->permissions()->sync($keys);
+            $this->audit->record(AuditEventType::RoleCreated, $role, ['name' => $name, 'permissions' => $keys], $actor);
 
             return $role;
         });
@@ -49,15 +52,18 @@ class RoleManager
             $role->permissions()->sync($this->validatedKeys($actor, $permissionKeys));
         }
 
+        $this->audit->record(AuditEventType::RoleUpdated, $role, ['name' => $role->name, 'permissions' => $permissionKeys], $actor);
+
         return $role->refresh();
     }
 
-    public function delete(Role $role): void
+    public function delete(User $actor, Role $role): void
     {
         $this->assertCustom($role);
         if (UserRole::query()->where('role_id', $role->id)->exists()) {
             throw ValidationException::withMessages(['role' => __('roles.in_use')]);
         }
+        $this->audit->record(AuditEventType::RoleDeleted, $role, ['name' => $role->name], $actor);
         $role->delete();
     }
 
@@ -70,6 +76,7 @@ class RoleManager
             throw new AuthorizationException(__('roles.escalation'));
         }
         UserRole::query()->firstOrCreate(['user_id' => $target->id, 'role_id' => $role->id]);
+        $this->audit->record(AuditEventType::RoleAssigned, $target, ['role' => $role->key ?? $role->name, 'role_id' => $role->id], $actor);
         $target->forgetPermissionCache();
     }
 
@@ -84,6 +91,7 @@ class RoleManager
             throw ValidationException::withMessages(['role' => __('roles.last_admin')]);
         }
         UserRole::query()->where(['user_id' => $target->id, 'role_id' => $role->id])->delete();
+        $this->audit->record(AuditEventType::RoleRevoked, $target, ['role' => $role->key ?? $role->name, 'role_id' => $role->id], $actor);
         $target->forgetPermissionCache();
     }
 

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use App\Tenancy\BelongsToTenant;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class SpikeOrganization extends Model
+{
+    use BelongsToTenant;
+
+    protected $table = 'spike_organizations';
+
+    protected $guarded = [];
+
+    public $timestamps = false;
+
+    public function devices(): HasMany
+    {
+        return $this->hasMany(SpikeDevice::class, 'organization_id');
+    }
+}

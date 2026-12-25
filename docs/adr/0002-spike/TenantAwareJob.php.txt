@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Tenancy;
+
+use Closure;
+
+/** Für Queue-Jobs: erfasst den Kontext beim Absenden und stellt ihn beim Ausführen wieder her. */
+trait TenantAwareJob
+{
+    public array $tenantSnapshot = [];
+
+    public function captureTenant(): static
+    {
+        $this->tenantSnapshot = app(TenantContext::class)->snapshot();
+
+        return $this;
+    }
+
+    public function middleware(): array
+    {
+        return [function ($job, Closure $next) {
+            $ctx = app(TenantContext::class);
+            $before = $ctx->snapshot();
+            $ctx->restore($this->tenantSnapshot ?: ['tenant' => null, 'orgs' => null]);
+            try {
+                return $next($job);
+            } finally {
+                $ctx->restore($before);
+            }
+        }];
+    }
+}

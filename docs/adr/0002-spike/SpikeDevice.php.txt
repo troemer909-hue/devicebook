@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use App\Tenancy\BelongsToOrganization;
+use App\Tenancy\BelongsToTenant;
+use Illuminate\Database\Eloquent\Model;
+
+class SpikeDevice extends Model
+{
+    use BelongsToOrganization, BelongsToTenant;
+
+    protected $table = 'spike_devices';
+
+    protected $guarded = [];
+
+    public $timestamps = false;
+}

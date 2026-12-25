@@ -1,0 +1,201 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\SpikeDevice;
+use App\Models\SpikeOrganization;
+use App\Tenancy\MissingTenantContext;
+use App\Tenancy\TenantAwareJob;
+use App\Tenancy\TenantContext;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use RuntimeException;
+use Tests\TestCase;
+
+class TenantIsolationSpikeTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private array $org = [];
+
+    private array $dev = [];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $ctx = app(TenantContext::class);
+        // Mandant 1: Kunden a1, a2; Mandant 2: Kunde b1
+        foreach ([['a1', 1], ['a2', 1], ['b1', 2]] as [$name, $tenant]) {
+            $ctx->set($tenant);
+            $this->org[$name] = SpikeOrganization::create(['name' => $name]);
+            $this->dev[$name] = SpikeDevice::create(['name' => "dev-$name", 'organization_id' => $this->org[$name]->id, 'price' => 100]);
+        }
+        $ctx->clear();
+    }
+
+    private function as(int $tenant, ?array $orgs = null): void
+    {
+        app(TenantContext::class)->set($tenant, $orgs);
+    }
+
+    public function test_ohne_kontext_wird_der_zugriff_verweigert(): void
+    {
+        $this->expectException(MissingTenantContext::class);
+        SpikeDevice::query()->get();
+    }
+
+    public function test_mandant_sieht_nur_eigene_daten_auch_bei_id_zugriff(): void
+    {
+        $this->as(1);
+        $this->assertEqualsCanonicalizing(['dev-a1', 'dev-a2'], SpikeDevice::pluck('name')->all());
+        $this->assertNull(SpikeDevice::find($this->dev['b1']->id));
+        $this->expectException(ModelNotFoundException::class);
+        SpikeDevice::findOrFail($this->dev['b1']->id);
+    }
+
+    public function test_route_model_binding_liefert_404_fuer_fremde_ids(): void
+    {
+        Route::bind('device', fn ($id) => SpikeDevice::findOrFail($id));
+        Route::middleware('api')->get('/api/_spike/devices/{device}', fn (SpikeDevice $device) => $device->name);
+        $this->as(1);
+        $this->getJson('/api/_spike/devices/'.$this->dev['a1']->id)->assertOk();
+        $this->getJson('/api/_spike/devices/'.$this->dev['b1']->id)->assertNotFound();
+    }
+
+    public function test_aggregationen_beziehungen_und_eager_loading_sind_begrenzt(): void
+    {
+        $this->as(1);
+        $this->assertSame(2, SpikeDevice::count());
+        $this->assertEquals(200, SpikeDevice::sum('price'));
+        $this->assertCount(2, SpikeOrganization::with('devices')->get());
+        $this->assertSame(1, SpikeOrganization::where('name', 'a1')->first()->devices()->count());
+        // Beziehung auf fremde Organisation: leer, nicht fremde Daten
+        $this->assertNull(SpikeOrganization::find($this->org['b1']->id));
+    }
+
+    public function test_servicemitarbeiter_mit_zugewiesenen_kunden_und_kundenbenutzer(): void
+    {
+        $this->as(1, [$this->org['a1']->id]);
+        $this->assertSame(['dev-a1'], SpikeDevice::pluck('name')->all());
+        $this->expectException(RuntimeException::class);
+        SpikeDevice::create(['name' => 'x', 'organization_id' => $this->org['a2']->id]);
+    }
+
+    public function test_anlegen_setzt_mandant_und_lehnt_fremde_ab(): void
+    {
+        $this->as(1);
+        $d = SpikeDevice::create(['name' => 'neu', 'organization_id' => $this->org['a1']->id]);
+        $this->assertSame(1, $d->tenant_id);
+        $this->expectException(RuntimeException::class);
+        SpikeDevice::create(['name' => 'böse', 'tenant_id' => 2, 'organization_id' => $this->org['b1']->id]);
+    }
+
+    public function test_tenant_id_kann_nicht_umgehaengt_werden(): void
+    {
+        $this->as(1);
+        $d = SpikeDevice::first();
+        $d->tenant_id = 2;
+        try {
+            $d->save();
+            $this->fail('Umhängen hätte scheitern müssen');
+        } catch (RuntimeException) {
+            $this->assertTrue(true);
+        }
+        $this->expectException(RuntimeException::class);
+        SpikeDevice::query()->update(['tenant_id' => 2]);
+    }
+
+    public function test_massen_insert_und_upsert_sind_gesichert(): void
+    {
+        $this->as(1);
+        try {
+            SpikeDevice::insert([['name' => 'm', 'tenant_id' => 2, 'organization_id' => $this->org['b1']->id]]);
+            $this->fail('Massen-Insert in fremden Mandanten möglich');
+        } catch (RuntimeException) {
+            $this->assertTrue(true);
+        }
+        // ohne tenant_id wird der eigene Mandant gesetzt
+        SpikeDevice::insert([['name' => 'ok', 'organization_id' => $this->org['a1']->id]]);
+        $this->assertSame(1, SpikeDevice::where('name', 'ok')->value('tenant_id'));
+        $this->expectException(RuntimeException::class);
+        SpikeDevice::upsert([['id' => 1, 'name' => 'u']], ['id'], ['name']);
+    }
+
+    /** Bekannte Grenze: Rohabfragen und withoutGlobalScopes umgehen den Filter – das fängt der Architekturtest. */
+    public function test_bekannte_umgehungen_existieren_und_werden_per_scan_erkannt(): void
+    {
+        $this->as(1);
+        $this->assertSame(3, DB::table('spike_devices')->count(), 'Rohabfrage umgeht den Scope (erwartet)');
+        $this->assertSame(3, SpikeDevice::withoutGlobalScopes()->count(), 'withoutGlobalScopes umgeht den Scope (erwartet)');
+
+        $verboten = ['withoutGlobalScopes', 'withoutGlobalScope(', 'DB::table(', 'DB::select(', 'DB::statement(', 'DB::raw('];
+        $treffer = [];
+        $erlaubt = [base_path('app/Tenancy/')];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(app_path())) as $file) {
+            if ($file->getExtension() !== 'php' || str_starts_with($file->getPathname(), $erlaubt[0])) {
+                continue;
+            }
+            foreach ($verboten as $muster) {
+                if (str_contains(file_get_contents($file->getPathname()), $muster)) {
+                    $treffer[] = $file->getFilename().': '.$muster;
+                }
+            }
+        }
+        $this->assertSame([], $treffer, 'Verbotene Zugriffe außerhalb der Basisschicht: '.implode(', ', $treffer));
+    }
+
+    public function test_systemkontext_ist_explizit_und_protokolliert(): void
+    {
+        $count = app(TenantContext::class)->runAsSystem('Test', fn () => SpikeDevice::count());
+        $this->assertSame(3, $count);
+        $this->expectException(MissingTenantContext::class);
+        SpikeDevice::count();
+    }
+
+    public function test_queue_job_stellt_kontext_wieder_her_und_raeumt_auf(): void
+    {
+        $this->as(2);
+        $job = new class
+        {
+            use TenantAwareJob;
+
+            public static array $seen = [];
+
+            public function handle(): void
+            {
+                self::$seen = SpikeDevice::pluck('name')->all();
+            }
+        };
+        $job->captureTenant();
+        app(TenantContext::class)->clear();
+        $this->as(1); // Worker hat zufällig anderen Kontext
+
+        $middleware = $job->middleware()[0];
+        $middleware($job, fn () => $job->handle());
+
+        $this->assertSame(['dev-b1'], $job::$seen);
+        $this->assertSame(1, app(TenantContext::class)->tenantId(), 'Kontext des Workers wiederhergestellt');
+    }
+
+    public function test_job_ohne_kontext_scheitert_statt_alles_zu_lesen(): void
+    {
+        $job = new class
+        {
+            use TenantAwareJob;
+        };
+        app(TenantContext::class)->clear();
+        $this->expectException(MissingTenantContext::class);
+        $job->middleware()[0]($job, fn () => SpikeDevice::count());
+    }
+
+    public function test_kontext_wird_zwischen_anfragen_zurueckgesetzt(): void
+    {
+        $this->as(1);
+        $before = app(TenantContext::class);
+        $this->app->forgetScopedInstances();
+        $this->assertNotSame($before, app(TenantContext::class));
+        $this->assertFalse(app(TenantContext::class)->hasTenant());
+    }
+}

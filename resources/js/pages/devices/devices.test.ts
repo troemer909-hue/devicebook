@@ -203,3 +203,61 @@ describe('Geräteakte', () => {
         expect(w.find('[role=alert]').text()).toContain('konnten nicht geladen');
     });
 });
+
+describe('Geräteakte: Betriebsstatus und Komponenten', () => {
+    it('sperrt mit Begründung; aufheben nur mit Recht', async () => {
+        const calls = stub({ ...base, 'GET /api/v1/devices/d1': device(), 'POST /api/v1/devices/d1/block': device({ operating_status: 'blocked' }) });
+        const { w } = await mountPage(DevicePage, MANAGE, '/geraete/d1');
+        expect(w.find('[data-test=release]').exists()).toBe(false);
+        await click(w.find('[data-test=block]').element);
+        expect((document.querySelector('[data-test=status-confirm]') as HTMLButtonElement).disabled).toBe(true);
+        set(document.querySelector('[data-test=status-reason] input'), 'Sicherheitsrisiko');
+        await flushPromises();
+        await click(document.querySelector('[data-test=status-confirm]'));
+        expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ reason: 'Sicherheitsrisiko' });
+        expect(w.find('[data-test=operating]').text()).toBe('Gesperrt');
+        expect(w.find('[data-test=block]').exists()).toBe(false);
+        expect(w.find('[data-test=status-set]').exists()).toBe(false);
+        expect(w.find('[data-test=release]').exists()).toBe(false); // ohne devices.release
+    });
+
+    it('zeigt Freigabe nur mit Recht und sendet die Begründung', async () => {
+        const calls = stub({ ...base, 'GET /api/v1/devices/d1': device({ operating_status: 'blocked' }), 'POST /api/v1/devices/d1/release': device() });
+        const { w } = await mountPage(DevicePage, [...MANAGE, 'devices.release'], '/geraete/d1');
+        await click(w.find('[data-test=release]').element);
+        set(document.querySelector('[data-test=status-reason] input'), 'Geprüft');
+        await flushPromises();
+        await click(document.querySelector('[data-test=status-confirm]'));
+        expect(calls.find((c) => c.url.endsWith('/release'))!.body).toEqual({ reason: 'Geprüft' });
+        expect(w.find('[data-test=operating]').text()).toBe('Aktiv');
+    });
+
+    const link = (over: Record<string, unknown> = {}) => ({ id: 'l1', child_device_id: 'd2', child_name: 'Akku', child_serial_number: 'A1', label: 'Akku', attached_at: '2026-01-01T00:00:00Z', detached_at: null, detach_reason: null, active: true, ...over });
+
+    it('listet Komponenten samt Historie und tauscht eine Komponente', async () => {
+        const calls = stub({
+            ...base, 'GET /api/v1/devices/d1': device(), 'GET /api/v1/devices/d1/components': [link(), link({ id: 'l0', child_name: 'Alter Akku', active: false, detached_at: '2025-12-01T00:00:00Z', detach_reason: 'Defekt' })],
+            'GET /api/v1/devices/?organization_id=o1&per_page=100': [{ id: 'd1', name: 'Laser 1' }, { id: 'd2', name: 'Akku' }, { id: 'd3', name: 'Neuer Akku' }], 'POST /api/v1/device-components/l1/swap': link({ id: 'l2', child_device_id: 'd3' }),
+        });
+        const { w } = await mountPage(DevicePage, MANAGE, '/geraete/d1');
+        await click(w.findAll('[role=tab]')[3].element);
+        expect(w.find('[data-test=active-links]').text()).toContain('Akku');
+        expect(w.find('[data-test=ended-links]').text()).toContain('Alter Akku');
+        await click(w.find('[data-test=swap]').element);
+        const options = [...document.querySelectorAll('[data-test=link-child] option')].map((o) => o.textContent);
+        expect(options).toEqual(['Neuer Akku']); // weder das Gerät selbst noch die verbaute Komponente
+        set(document.querySelector('[data-test=link-reason] input'), 'Verschlissen');
+        await flushPromises();
+        await click(document.querySelector('[data-test=link-confirm]'));
+        expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ child_device_id: 'd3', reason: 'Verschlissen' });
+    });
+
+    it('Leserechte: keine Schaltflächen für Komponenten', async () => {
+        stub({ ...base, 'GET /api/v1/devices/d1': device(), 'GET /api/v1/devices/d1/components': [link()] });
+        const { w } = await mountPage(DevicePage, VIEW, '/geraete/d1');
+        await click(w.findAll('[role=tab]')[3].element);
+        expect(w.find('[data-test=attach]').exists()).toBe(false);
+        expect(w.find('[data-test=swap]').exists()).toBe(false);
+        expect(w.find('[data-test=block]').exists()).toBe(false);
+    });
+});

@@ -82,6 +82,11 @@ class Device extends Model
         return $this->hasMany(DeviceAssignment::class)->orderBy('valid_from')->orderByRaw('valid_until IS NULL');
     }
 
+    public function components(): HasMany
+    {
+        return $this->hasMany(DeviceComponentLink::class, 'parent_device_id')->orderBy('attached_at')->orderByRaw('detached_at IS NULL');
+    }
+
     public function statusEvents(): HasMany
     {
         return $this->hasMany(DeviceStatusEvent::class)->orderBy('occurred_at');

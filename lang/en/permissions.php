@@ -23,4 +23,5 @@ return [
     'devices_view' => 'View devices',
     'devices_manage' => 'Manage devices',
     'devices_decommission' => 'Decommission devices',
+    'devices_release' => 'Release device lock',
 ];

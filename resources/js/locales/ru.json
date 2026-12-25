@@ -636,6 +636,20 @@
     "decommissioned": "Устройство выведено из эксплуатации.",
     "decommissionedOn": "Выведено из эксплуатации с {date}",
     "yes": "Да",
-    "no": "Нет"
+    "no": "Нет",
+    "changeStatus": "Изменить состояние",
+    "block": "Заблокировать",
+    "release": "Снять блокировку",
+    "statusReason": "Причина",
+    "statusChanged": "Состояние сохранено.",
+    "attach": "Установить компонент",
+    "detach": "Снять",
+    "swap": "Заменить",
+    "componentsNone": "Нет компонентов",
+    "componentSaved": "Компоненты обновлены.",
+    "componentDevice": "Устройство",
+    "componentLabel": "Обозначение (например, рукоятка)",
+    "componentHistory": "Прежние компоненты",
+    "since": "с {date}"
   }
 }

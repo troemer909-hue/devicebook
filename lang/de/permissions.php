@@ -23,4 +23,5 @@ return [
     'devices_view' => 'Geräte ansehen',
     'devices_manage' => 'Geräte verwalten',
     'devices_decommission' => 'Geräte außer Betrieb nehmen',
+    'devices_release' => 'Gerätesperre aufheben',
 ];

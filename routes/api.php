@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DeadlineRequirementController;
 use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
+use App\Http\Controllers\Api\V1\DeviceComponentController;
 use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
@@ -99,6 +100,13 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('/devices/{device}', [DeviceController::class, 'show'])->middleware('can:devices.view');
         Route::patch('/devices/{device}', [DeviceController::class, 'update'])->middleware('can:devices.manage');
         Route::post('/devices/{device}/decommission', [DeviceController::class, 'decommission'])->middleware('can:devices.decommission');
+        Route::post('/devices/{device}/status', [DeviceController::class, 'setStatus'])->middleware('can:devices.manage');
+        Route::post('/devices/{device}/block', [DeviceController::class, 'block'])->middleware('can:devices.manage');
+        Route::post('/devices/{device}/release', [DeviceController::class, 'release'])->middleware('can:devices.release');
+        Route::get('/devices/{device}/components', [DeviceComponentController::class, 'index'])->middleware('can:devices.view');
+        Route::post('/devices/{device}/components', [DeviceComponentController::class, 'store'])->middleware('can:devices.manage');
+        Route::post('/device-components/{link}/detach', [DeviceComponentController::class, 'detach'])->middleware('can:devices.manage');
+        Route::post('/device-components/{link}/swap', [DeviceComponentController::class, 'swap'])->middleware('can:devices.manage');
         // Katalog: Hersteller, Marken, Kategorien (global oder mandanteneigen)
         Route::get('/catalog/manufacturers', [ManufacturerController::class, 'index'])->middleware('can:catalog.view');
         Route::post('/catalog/manufacturers', [ManufacturerController::class, 'store'])->middleware('can:catalog.manage');

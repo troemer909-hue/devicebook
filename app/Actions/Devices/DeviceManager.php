@@ -2,8 +2,6 @@
 
 namespace App\Actions\Devices;
 
-use App\Audit\AuditEventType;
-use App\Audit\AuditLogger;
 use App\Catalog\FieldValidator;
 use App\Catalog\FieldValueIndexer;
 use App\Enums\OperatingStatus;
@@ -31,7 +29,7 @@ use Illuminate\Validation\ValidationException;
  */
 class DeviceManager
 {
-    public function __construct(private readonly FieldValidator $validator, private readonly FieldValueIndexer $indexer, private readonly AuditLogger $audit) {}
+    public function __construct(private readonly FieldValidator $validator, private readonly FieldValueIndexer $indexer, private readonly DeviceStatusManager $statuses) {}
 
     /** @param  array<string, mixed>  $data */
     public function create(User $user, array $data): Device
@@ -111,13 +109,8 @@ class DeviceManager
         $this->assertEditable($device);
 
         return DB::transaction(function () use ($user, $device, $date, $reason) {
-            $previous = $device->operating_status;
-            $device->update(['operating_status' => OperatingStatus::OutOfService, 'decommissioned_on' => $date, 'decommission_reason' => $reason]);
-            DeviceStatusEvent::query()->create([
-                'tenant_id' => $device->tenant_id, 'organization_id' => $device->organization_id, 'device_id' => $device->id, 'status' => OperatingStatus::OutOfService,
-                'previous_status' => $previous, 'reason' => $reason, 'user_id' => $user->id, 'user_name' => $user->name, 'occurred_at' => now(),
-            ]);
-            $this->audit->record(AuditEventType::StatusChanged, $device, ['from' => $previous->value, 'to' => OperatingStatus::OutOfService->value, 'reason' => $reason]);
+            $this->statuses->applyDecommission($user, $device, $reason);
+            $device->update(['decommissioned_on' => $date, 'decommission_reason' => $reason]);
 
             return $device->refresh();
         });

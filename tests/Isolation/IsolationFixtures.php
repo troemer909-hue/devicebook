@@ -10,6 +10,7 @@ use App\Models\DeadlineRuleVersion;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\DeviceCategory;
+use App\Models\DeviceComponentLink;
 use App\Models\DeviceModel;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
@@ -27,6 +28,7 @@ use App\Models\Tenant;
 use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
+use App\Tenancy\TenantContext;
 
 /**
  * Wie die Probe an echte Objekte von Mandant A / Kunde A kommt: Pfadparametername → Erzeuger.
@@ -126,16 +128,19 @@ final class IsolationFixtures
             },
             // Gerät des Kunden A1 (Mandant A) mit freigegebener Typversion; marker = Name
             'device' => function ($tenant, $org) {
-                $type = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
-                $version = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $type->id, 'version' => 1]);
-                $version->forceFill(['status' => ReleaseStatus::Approved])->save();
-                $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
-                $device = Device::query()->create([
-                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'site_id' => $site->id, 'device_type_id' => $type->id, 'device_type_version_id' => $version->id,
-                    'name' => 'Fixture-Gerät '.uniqid(),
-                ]);
+                $device = self::device($tenant, $org);
 
                 return ['id' => $device->id, 'marker' => $device->name];
+            },
+            // Aktive Komponentenverknüpfung zweier Geräte des Kunden A1; marker = Name der Komponente
+            'link' => function ($tenant, $org) {
+                $parent = self::device($tenant, $org);
+                $child = self::device($tenant, $org);
+                $link = DeviceComponentLink::query()->create([
+                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'parent_device_id' => $parent->id, 'child_device_id' => $child->id, 'attached_at' => now(),
+                ]);
+
+                return ['id' => $link->id, 'marker' => $child->name];
             },
             'requirement' => fn ($tenant) => self::requirement($tenant, true),
             'rule' => fn ($tenant) => self::requirement($tenant, false),
@@ -160,9 +165,40 @@ final class IsolationFixtures
      * @param  array<string, string>  $ids  Parametername → ID
      * @return array<string, mixed>
      */
+    public static function device(Tenant $tenant, Organization $org): Device
+    {
+        $type = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+        $version = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $type->id, 'version' => 1]);
+        $version->forceFill(['status' => ReleaseStatus::Approved])->save();
+        $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
+
+        return Device::query()->create([
+            'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'site_id' => $site->id, 'device_type_id' => $type->id, 'device_type_version_id' => $version->id,
+            'name' => 'Fixture-Gerät '.uniqid(),
+        ]);
+    }
+
+    /** Für die Freigabe-Probe muss das Gerät gesperrt sein; Anbauen und Tauschen brauchen eine weitere Komponente des Kunden. */
+    private static function blocked(string $deviceId): array
+    {
+        app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => Device::query()->whereKey($deviceId)->update(['operating_status' => 'blocked']));
+
+        return ['reason' => 'Fixture-Freigabe'];
+    }
+
+    private static function spare(Organization $org): string
+    {
+        return app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => self::device(Tenant::query()->findOrFail($org->tenant_id), $org)->id);
+    }
+
     public static function payload(string $routeKey, array $ids, Organization $org): array
     {
         return match ($routeKey) {
+            'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
+            'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
+            'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach' => ['reason' => 'Fixture-Grund'],
+            'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
+            'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],
             'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/organizations/{organization}/admins' => ['name' => 'Probe Admin', 'email' => 'probe-'.uniqid().'@probe.example.test'],
             'PATCH api/v1/sites/{site}' => ['name' => 'Umbenannt '.uniqid()],

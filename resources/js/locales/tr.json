@@ -636,6 +636,20 @@
     "decommissioned": "Cihaz hizmet dışı bırakıldı.",
     "decommissionedOn": "{date} tarihinden beri hizmet dışı",
     "yes": "Evet",
-    "no": "Hayır"
+    "no": "Hayır",
+    "changeStatus": "Durumu değiştir",
+    "block": "Engelle",
+    "release": "Engeli kaldır",
+    "statusReason": "Neden",
+    "statusChanged": "Durum kaydedildi.",
+    "attach": "Bileşen tak",
+    "detach": "Çıkar",
+    "swap": "Değiştir",
+    "componentsNone": "Bileşen yok",
+    "componentSaved": "Bileşenler güncellendi.",
+    "componentDevice": "Cihaz",
+    "componentLabel": "Ad (ör. el aleti)",
+    "componentHistory": "Eski bileşenler",
+    "since": "{date} tarihinden beri"
   }
 }

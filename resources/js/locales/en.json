@@ -636,6 +636,20 @@
     "decommissioned": "Device decommissioned.",
     "decommissionedOn": "Out of service since {date}",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "changeStatus": "Change status",
+    "block": "Block",
+    "release": "Release block",
+    "statusReason": "Reason",
+    "statusChanged": "Status saved.",
+    "attach": "Attach component",
+    "detach": "Detach",
+    "swap": "Swap",
+    "componentsNone": "No components",
+    "componentSaved": "Components updated.",
+    "componentDevice": "Device",
+    "componentLabel": "Label (e.g. handpiece)",
+    "componentHistory": "Former components",
+    "since": "since {date}"
   }
 }

@@ -636,6 +636,20 @@
     "decommissioned": "Gerät außer Betrieb genommen.",
     "decommissionedOn": "Außer Betrieb seit {date}",
     "yes": "Ja",
-    "no": "Nein"
+    "no": "Nein",
+    "changeStatus": "Status ändern",
+    "block": "Sperren",
+    "release": "Sperre aufheben",
+    "statusReason": "Begründung",
+    "statusChanged": "Status gespeichert.",
+    "attach": "Komponente anbauen",
+    "detach": "Abbauen",
+    "swap": "Tauschen",
+    "componentsNone": "Keine Komponenten",
+    "componentSaved": "Komponenten aktualisiert.",
+    "componentDevice": "Gerät",
+    "componentLabel": "Bezeichnung (z. B. Handstück)",
+    "componentHistory": "Frühere Komponenten",
+    "since": "seit {date}"
   }
 }

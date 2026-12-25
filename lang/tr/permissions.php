@@ -23,4 +23,5 @@ return [
     'devices_view' => 'Cihazları görüntüle',
     'devices_manage' => 'Cihazları yönet',
     'devices_decommission' => 'Cihazları hizmet dışı bırak',
+    'devices_release' => 'Cihaz engelini kaldır',
 ];

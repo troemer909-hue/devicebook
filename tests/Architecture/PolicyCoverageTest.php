@@ -4,6 +4,7 @@ namespace Tests\Architecture;
 
 use App\Models\ArchivedFieldValue;
 use App\Models\DeviceAssignment;
+use App\Models\DeviceComponentLink;
 use App\Models\DeviceFieldIndex;
 use App\Models\DeviceStatusEvent;
 use App\Models\Role;
@@ -34,6 +35,7 @@ class PolicyCoverageTest extends TestCase
         ArchivedFieldValue::class, // nur anfügbares Archiv der Typmigration, kein eigener Endpunkt
         DeviceAssignment::class, // Zuordnungshistorie, Zugriff nur über das Gerät (DevicePolicy)
         DeviceStatusEvent::class, // Statusereignisse, Zugriff nur über das Gerät (DevicePolicy)
+        DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

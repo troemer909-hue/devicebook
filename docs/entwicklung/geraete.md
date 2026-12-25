@@ -8,3 +8,15 @@
 - **Zugriff:** Modul `devices` (`view`, `manage`, `decommission`). Mandant und Kunde über die Basisschicht; zusätzlich Standortbezug wie bei Standorten (`sites.view_all` sieht alle, andere nur Geräte ihrer Standorte; Geräte ohne Standort nur mit `view_all`). Anlegen und Verschieben nur auf sichtbare Standorte des Kunden.
 - **Liste** `GET /devices`: `q` (Name, Seriennummer, Inventarnummer, durchsuchbare Felder; Platzhalter wörtlich), `organization_id`, `site_id`, `room_id`, `department_id`, `device_type_id`, `manufacturer_id`, `device_model_id`, `operating_status`, `incomplete`, `decommissioned`, dynamisch `fields[key]=wert` bzw. `fields[key][min|max]` (nur mit `device_type_id` und nur filterbare Felder), `sort`, `direction`, `page`, `per_page` (≤ 100).
 - **Betriebsstatus und Fristenstatus** sind getrennt (Konzept 7.4): `operating_status` steht am Gerät; der Fristenstatus wird später berechnet und nie in dieses Feld geschrieben.
+
+## Komponenten und Zubehör (DB-050)
+
+- Tabelle `device_component_links`: Träger → Komponente mit Zeitraum (`attached_at`/`detached_at`), Bezeichnung und Abbaugrund. Verknüpfungen werden **beendet, nie gelöscht** (Modellschutz); der Tausch beendet die alte Verknüpfung (`replaced_by_link_id`) und legt in einer Transaktion die neue an – scheitert das Anbauen, bleibt die alte bestehen.
+- Regeln: gleicher Kunde, Komponente ist höchstens an einem Gerät aktuell verbaut, **keine Zyklen** (auch mittelbar über mehrere Stufen), außer Betrieb genommene Geräte lassen sich nicht ändern. Audit: `device.component_attached|detached|swapped`.
+- API: `GET/POST /devices/{id}/components`, `POST /device-components/{link}/detach|swap` (Recht `devices.manage`; Lesen mit `devices.view`). Register „Komponenten“ in der Geräteakte mit Anbauen, Tauschen, Abbauen und früheren Komponenten.
+
+## Betriebsstatus und Gerätesperre (DB-051)
+
+- `DeviceStatusManager` ist die einzige Stelle, die den Betriebsstatus schreibt (Architekturprüfung im Test). Jede Änderung erzeugt ein Statusereignis (Status, vorheriger Status, Begründung, Person) und genau einen Audit-Eintrag `status.changed`.
+- `POST /devices/{id}/status` (Aktiv, Störung, Unklar; Begründung Pflicht), `POST /devices/{id}/block` (Sperren, Recht `devices.manage`), `POST /devices/{id}/release` (Sperre aufheben nur mit Recht `devices.release`: Mandantenadministration und Serviceleitung; Begründung Pflicht). „Außer Betrieb“ nur über die Außerbetriebnahme.
+- Ein gesperrtes Gerät lässt sich nur durch die Freigabe wieder aktivieren: weder `PATCH` (das Feld ist nicht änderbar), noch ein Statuswechsel, noch – später – erledigte Wartungen, Prüfungen oder geplante Termine verändern den Betriebsstatus. Fristenstatus und Betriebsstatus bleiben getrennte Felder (Konzept 7.4).

@@ -23,4 +23,5 @@ return [
     'devices_view' => 'Просмотр устройств',
     'devices_manage' => 'Управление устройствами',
     'devices_decommission' => 'Вывод устройств из эксплуатации',
+    'devices_release' => 'Снять блокировку устройства',
 ];

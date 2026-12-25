@@ -25,6 +25,7 @@ interface Device {
     status_events: { status: string; previous_status: string | null; reason: string | null; user_name: string | null; occurred_at: string }[];
 }
 interface Named { id: string; name: string; organization_id?: string }
+interface Link { id: string; child_device_id: string; child_name: string; child_serial_number: string | null; label: string | null; attached_at: string; detached_at: string | null; detach_reason: string | null; active: boolean }
 
 const { t } = useI18n();
 const auth = useAuthStore();
@@ -44,6 +45,8 @@ const tab = ref('overview');
 const errors = ref<Record<string, string[]>>({});
 const err = (f: string) => errors.value[f]?.[0];
 const editable = computed(() => auth.can('devices.manage') && !device.value?.decommissioned_on);
+const canRelease = computed(() => auth.can('devices.release') && !device.value?.decommissioned_on);
+const blocked = computed(() => device.value?.operating_status === 'blocked');
 const canDecommission = computed(() => auth.can('devices.decommission') && !device.value?.decommissioned_on);
 
 const TABS = ['overview', 'master', 'technical', 'components', 'documents', 'history', 'installation'];
@@ -119,6 +122,73 @@ async function decommission() {
         else toast.push(t('auth.genericError'), 'error');
     }
 }
+// Betriebsstatus: setzen, sperren, Sperre aufheben (immer mit Begründung)
+type StatusMode = 'set' | 'block' | 'release';
+const statusMode = ref<StatusMode | null>(null);
+const statusForm = reactive({ status: 'fault', reason: '' });
+function openStatus(mode: StatusMode) {
+    statusMode.value = mode;
+    Object.assign(statusForm, { status: 'fault', reason: '' });
+    errors.value = {};
+}
+async function submitStatus() {
+    errors.value = {};
+    const mode = statusMode.value!;
+    const url = `/api/v1/devices/${device.value!.id}/${mode === 'set' ? 'status' : mode}`;
+    try {
+        device.value = (await api<{ data: Device }>('POST', url, mode === 'set' ? { ...statusForm } : { reason: statusForm.reason })).data;
+        statusMode.value = null;
+        toast.push(t('devices.statusChanged'), 'ok');
+    } catch (e) {
+        if (e instanceof ApiError && e.status === 422) errors.value = e.errors;
+        else toast.push(t('auth.genericError'), 'error');
+    }
+}
+
+// Komponenten
+const links = ref<Link[]>([]);
+const candidates = ref<{ id: string; name: string }[]>([]);
+const activeLinks = computed(() => links.value.filter((l) => l.active));
+const endedLinks = computed(() => links.value.filter((l) => !l.active));
+async function loadLinks() {
+    links.value = (await api<{ data: Link[] }>('GET', `/api/v1/devices/${device.value!.id}/components`)).data;
+}
+watch(tab, async (id) => {
+    if (id === 'components' && device.value) {
+        try { await loadLinks(); } catch { toast.push(t('devices.loadFailed'), 'error'); }
+    }
+});
+type LinkMode = 'attach' | 'detach' | 'swap';
+const linkMode = ref<LinkMode | null>(null);
+const linkTarget = ref<Link | null>(null);
+const linkForm = reactive({ child_device_id: '', label: '', reason: '' });
+async function openLink(mode: LinkMode, target: Link | null = null) {
+    linkMode.value = mode;
+    linkTarget.value = target;
+    Object.assign(linkForm, { child_device_id: '', label: target?.label ?? '', reason: '' });
+    errors.value = {};
+    if (mode !== 'detach') {
+        const res = await api<{ data: { id: string; name: string }[] }>('GET', `/api/v1/devices/?organization_id=${device.value!.organization_id}&per_page=100`);
+        const taken = new Set(activeLinks.value.map((l) => l.child_device_id));
+        candidates.value = res.data.filter((d) => d.id !== device.value!.id && !taken.has(d.id));
+        linkForm.child_device_id = candidates.value[0]?.id ?? '';
+    }
+}
+async function submitLink() {
+    errors.value = {};
+    const mode = linkMode.value!;
+    try {
+        if (mode === 'attach') await api('POST', `/api/v1/devices/${device.value!.id}/components`, { child_device_id: linkForm.child_device_id, label: linkForm.label || null });
+        else if (mode === 'swap') await api('POST', `/api/v1/device-components/${linkTarget.value!.id}/swap`, { child_device_id: linkForm.child_device_id, reason: linkForm.reason });
+        else await api('POST', `/api/v1/device-components/${linkTarget.value!.id}/detach`, { reason: linkForm.reason });
+        linkMode.value = null;
+        await loadLinks();
+        toast.push(t('devices.componentSaved'), 'ok');
+    } catch (e) {
+        if (e instanceof ApiError && e.status === 422) errors.value = e.errors;
+        else toast.push(t('auth.genericError'), 'error');
+    }
+}
 const fmt = (iso: string) => new Date(iso).toLocaleString(auth.user?.locale ?? 'de');
 const shown = (f: FieldDef) => {
     const v = values.value[f.key];
@@ -141,6 +211,9 @@ const shown = (f: FieldDef) => {
                 <template #actions>
                     <UiPill :tone="operatingTone(device.operating_status)" data-test="operating">{{ t(`devices.status.${device.operating_status}`) }}</UiPill>
                     <UiPill tone="na" data-test="deadline">{{ t('devices.deadline.not_assessable') }}</UiPill>
+                    <UiButton v-if="editable && !blocked" data-test="status-set" @click="openStatus('set')">{{ t('devices.changeStatus') }}</UiButton>
+                    <UiButton v-if="editable && !blocked" data-test="block" @click="openStatus('block')">{{ t('devices.block') }}</UiButton>
+                    <UiButton v-if="canRelease && blocked" data-test="release" @click="openStatus('release')">{{ t('devices.release') }}</UiButton>
                     <UiButton v-if="canDecommission" data-test="decommission" @click="decommissioning = true">{{ t('devices.decommission') }}</UiButton>
                 </template>
             </UiPageHeader>
@@ -203,7 +276,53 @@ const shown = (f: FieldDef) => {
                 </ul>
             </div>
 
+            <div v-else-if="tab === 'components'" class="mt-4" role="tabpanel" data-test="panel-components">
+                <div v-if="editable" class="mb-3"><UiButton variant="primary" data-test="attach" @click="openLink('attach')">{{ t('devices.attach') }}</UiButton></div>
+                <UiEmptyState v-if="links.length === 0" :title="t('devices.componentsNone')" :text="t('devices.componentsEmpty')" />
+                <ul v-else class="m-0 flex list-none flex-col gap-2 p-0" data-test="active-links">
+                    <li v-for="l in activeLinks" :key="l.id" class="flex flex-wrap items-center gap-3 rounded border border-[var(--border)] p-3">
+                        <a :href="`/geraete/${l.child_device_id}`" class="font-semibold" @click.prevent="router.push({ name: 'device', params: { id: l.child_device_id } })">{{ l.child_name }}</a>
+                        <span class="text-[var(--muted)]">{{ l.label ?? '' }} {{ l.child_serial_number ?? '' }} · {{ t('devices.since', { date: fmt(l.attached_at) }) }}</span>
+                        <span v-if="editable" class="ml-auto flex gap-2">
+                            <UiButton data-test="swap" @click="openLink('swap', l)">{{ t('devices.swap') }}</UiButton>
+                            <UiButton data-test="detach" @click="openLink('detach', l)">{{ t('devices.detach') }}</UiButton>
+                        </span>
+                    </li>
+                </ul>
+                <template v-if="endedLinks.length">
+                    <h2 class="text-base">{{ t('devices.componentHistory') }}</h2>
+                    <ul class="m-0 list-none p-0" data-test="ended-links">
+                        <li v-for="l in endedLinks" :key="l.id">{{ l.child_name }} · {{ fmt(l.attached_at) }} – {{ fmt(l.detached_at!) }} — {{ l.detach_reason }}</li>
+                    </ul>
+                </template>
+            </div>
+
             <UiEmptyState v-else :title="t(`devices.tabs.${tab}`)" :text="t('devices.tabSoon')" data-test="panel-empty" />
+
+            <UiDialog :open="statusMode !== null" :title="statusMode === 'block' ? t('devices.block') : statusMode === 'release' ? t('devices.release') : t('devices.changeStatus')" @close="statusMode = null">
+                <div class="flex flex-col gap-4">
+                    <UiSelect v-if="statusMode === 'set'" v-model="statusForm.status" :label="t('devices.operatingStatus')" :options="['active', 'fault', 'unclear'].map((x) => ({ value: x, label: t(`devices.status.${x}`) }))" data-test="status-value" />
+                    <p v-if="err('status')" role="alert" class="m-0 text-sm text-[var(--danger)]">{{ err('status') }}</p>
+                    <UiInput v-model="statusForm.reason" :label="t('devices.statusReason')" :error="err('reason')" data-test="status-reason" />
+                </div>
+                <template #footer>
+                    <UiButton @click="statusMode = null">{{ t('common.cancel') }}</UiButton>
+                    <UiButton variant="primary" :disabled="!statusForm.reason.trim()" data-test="status-confirm" @click="submitStatus">{{ t('common.save') }}</UiButton>
+                </template>
+            </UiDialog>
+
+            <UiDialog :open="linkMode !== null" :title="linkMode === 'attach' ? t('devices.attach') : linkMode === 'swap' ? t('devices.swap') : t('devices.detach')" @close="linkMode = null">
+                <div class="flex flex-col gap-4">
+                    <UiSelect v-if="linkMode !== 'detach'" v-model="linkForm.child_device_id" :label="t('devices.componentDevice')" :options="candidates.map((c) => ({ value: c.id, label: c.name }))" data-test="link-child" />
+                    <p v-if="err('child_device_id')" role="alert" class="m-0 text-sm text-[var(--danger)]">{{ err('child_device_id') }}</p>
+                    <UiInput v-if="linkMode === 'attach'" v-model="linkForm.label" :label="t('devices.componentLabel')" data-test="link-label" />
+                    <UiInput v-if="linkMode !== 'attach'" v-model="linkForm.reason" :label="t('devices.statusReason')" :error="err('reason')" data-test="link-reason" />
+                </div>
+                <template #footer>
+                    <UiButton @click="linkMode = null">{{ t('common.cancel') }}</UiButton>
+                    <UiButton variant="primary" :disabled="(linkMode !== 'detach' && !linkForm.child_device_id) || (linkMode !== 'attach' && !linkForm.reason.trim())" data-test="link-confirm" @click="submitLink">{{ t('common.save') }}</UiButton>
+                </template>
+            </UiDialog>
 
             <UiDialog :open="decommissioning" :title="t('devices.decommission')" @close="decommissioning = false">
                 <div class="flex flex-col gap-4">

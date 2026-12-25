@@ -51,6 +51,9 @@ enum AuditEventType: string
     case StatusChanged = 'status.changed';
     case Locked = 'record.locked';
     case Released = 'record.released';
+    case ComponentAttached = 'device.component_attached';
+    case ComponentDetached = 'device.component_detached';
+    case ComponentSwapped = 'device.component_swapped';
     case ModelCreated = 'model.created';
     case ModelUpdated = 'model.updated';
     case ModelDeleted = 'model.deleted';

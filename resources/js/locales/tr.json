@@ -1,10 +1,76 @@
 {
-  "app": { "name": "DeviceBook", "tagline": "Dijital cihaz dosyası" },
-  "nav": {
-    "dashboard": "Panel", "devices": "Cihazlar", "catalog": "Cihaz kataloğu", "sites": "Konumlar",
-    "maintenance": "Bakımlar", "inspections": "Muayeneler", "service": "Servis talepleri",
-    "documents": "Belgeler", "warranties": "Garantiler", "users": "Kullanıcılar", "settings": "Ayarlar"
+  "app": {
+    "name": "DeviceBook",
+    "tagline": "Dijital cihaz dosyası"
   },
-  "theme": { "dark": "Koyu", "light": "Açık" },
-  "dashboard": { "title": "Panel", "placeholder": "Panel burada oluşturulacak (görev DB-0xx)." }
+  "nav": {
+    "dashboard": "Panel",
+    "devices": "Cihazlar",
+    "catalog": "Cihaz kataloğu",
+    "sites": "Konumlar",
+    "maintenance": "Bakımlar",
+    "inspections": "Muayeneler",
+    "service": "Servis talepleri",
+    "documents": "Belgeler",
+    "warranties": "Garantiler",
+    "users": "Kullanıcılar",
+    "settings": "Ayarlar"
+  },
+  "theme": {
+    "dark": "Koyu",
+    "light": "Açık"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "placeholder": "Panel burada oluşturulacak (görev DB-0xx)."
+  },
+  "common": {
+    "close": "Kapat",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "loading": "Yükleniyor …"
+  },
+  "design": {
+    "title": "Tasarım sistemi",
+    "subtitle": "Tüm temel bileşenler açık ve koyu temada",
+    "buttons": "Düğmeler",
+    "forms": "Form öğeleri",
+    "name": "Ad",
+    "nameHint": "Zorunlu alan",
+    "nameError": "Lütfen bir ad girin.",
+    "site": "Konum",
+    "siteA": "Ana konum",
+    "siteB": "Şube",
+    "notes": "Not",
+    "agree": "Bilgileri onaylıyorum",
+    "notify": "Bildirimler",
+    "table": "Tablo",
+    "colName": "Cihaz",
+    "colSite": "Konum",
+    "colStatus": "Süre durumu",
+    "statusOk": "Uygun",
+    "statusSoon": "Yakında süresi doluyor",
+    "statusOver": "Gecikmiş",
+    "statusLock": "Engellendi",
+    "feedback": "Geri bildirim",
+    "openDialog": "İletişim kutusunu aç",
+    "dialogTitle": "Cihazı engelle",
+    "dialogText": "Bu işlem kaydedilir.",
+    "confirm": "Onayla",
+    "menu": "İşlemler",
+    "menuEdit": "Düzenle",
+    "menuCopy": "Kopyala",
+    "showToast": "Bildirim göster",
+    "toastText": "Kaydedildi.",
+    "emptyTitle": "Henüz cihaz yok",
+    "emptyText": "İlk cihazı oluşturun.",
+    "primary": "Birincil",
+    "secondary": "İkincil",
+    "ghost": "Hafif",
+    "danger": "Sil",
+    "busy": "Yükleniyor",
+    "tabA": "Genel bakış",
+    "tabB": "Belgeler",
+    "tabC": "Geçmiş"
+  }
 }

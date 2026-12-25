@@ -1,10 +1,76 @@
 {
-  "app": { "name": "DeviceBook", "tagline": "Digital device file" },
-  "nav": {
-    "dashboard": "Dashboard", "devices": "Devices", "catalog": "Device catalog", "sites": "Sites",
-    "maintenance": "Maintenance", "inspections": "Inspections", "service": "Service requests",
-    "documents": "Documents", "warranties": "Warranties", "users": "Users", "settings": "Settings"
+  "app": {
+    "name": "DeviceBook",
+    "tagline": "Digital device file"
   },
-  "theme": { "dark": "Dark", "light": "Light" },
-  "dashboard": { "title": "Dashboard", "placeholder": "The dashboard will be built here (issue DB-0xx)." }
+  "nav": {
+    "dashboard": "Dashboard",
+    "devices": "Devices",
+    "catalog": "Device catalog",
+    "sites": "Sites",
+    "maintenance": "Maintenance",
+    "inspections": "Inspections",
+    "service": "Service requests",
+    "documents": "Documents",
+    "warranties": "Warranties",
+    "users": "Users",
+    "settings": "Settings"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "placeholder": "The dashboard will be built here (issue DB-0xx)."
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading …"
+  },
+  "design": {
+    "title": "Design system",
+    "subtitle": "All base components in light and dark",
+    "buttons": "Buttons",
+    "forms": "Form elements",
+    "name": "Name",
+    "nameHint": "Required",
+    "nameError": "Please enter a name.",
+    "site": "Site",
+    "siteA": "Main site",
+    "siteB": "Branch",
+    "notes": "Notes",
+    "agree": "I confirm the details",
+    "notify": "Notifications",
+    "table": "Table",
+    "colName": "Device",
+    "colSite": "Site",
+    "colStatus": "Deadline status",
+    "statusOk": "OK",
+    "statusSoon": "Due soon",
+    "statusOver": "Overdue",
+    "statusLock": "Blocked",
+    "feedback": "Feedback",
+    "openDialog": "Open dialog",
+    "dialogTitle": "Block device",
+    "dialogText": "This action is logged.",
+    "confirm": "Confirm",
+    "menu": "Actions",
+    "menuEdit": "Edit",
+    "menuCopy": "Copy",
+    "showToast": "Show notice",
+    "toastText": "Saved.",
+    "emptyTitle": "No devices yet",
+    "emptyText": "Create the first device.",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "ghost": "Subtle",
+    "danger": "Delete",
+    "busy": "Loading",
+    "tabA": "Overview",
+    "tabB": "Documents",
+    "tabC": "History"
+  }
 }

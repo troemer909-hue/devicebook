@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { LOCALES, setLocale, type AppLocale } from './i18n';
 import { useThemeStore } from './stores/theme';
+import UiToaster from './components/ui/UiToaster.vue';
 
 const { t, locale } = useI18n();
 const theme = useThemeStore();
@@ -40,6 +41,7 @@ const nav = ['dashboard', 'devices', 'catalog', 'sites', 'maintenance', 'inspect
                 >◐ {{ theme.dark ? t('theme.light') : t('theme.dark') }}</button>
             </header>
             <RouterView />
+            <UiToaster />
         </main>
     </div>
 </template>

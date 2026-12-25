@@ -1,10 +1,76 @@
 {
-  "app": { "name": "DeviceBook", "tagline": "Digitale Geräteakte" },
-  "nav": {
-    "dashboard": "Dashboard", "devices": "Geräte", "catalog": "Gerätekatalog", "sites": "Standorte",
-    "maintenance": "Wartungen", "inspections": "Prüfungen", "service": "Serviceanfragen",
-    "documents": "Dokumente", "warranties": "Garantien", "users": "Benutzer", "settings": "Einstellungen"
+  "app": {
+    "name": "DeviceBook",
+    "tagline": "Digitale Geräteakte"
   },
-  "theme": { "dark": "Dunkel", "light": "Hell" },
-  "dashboard": { "title": "Dashboard", "placeholder": "Hier entsteht das Dashboard (Issue DB-0xx)." }
+  "nav": {
+    "dashboard": "Dashboard",
+    "devices": "Geräte",
+    "catalog": "Gerätekatalog",
+    "sites": "Standorte",
+    "maintenance": "Wartungen",
+    "inspections": "Prüfungen",
+    "service": "Serviceanfragen",
+    "documents": "Dokumente",
+    "warranties": "Garantien",
+    "users": "Benutzer",
+    "settings": "Einstellungen"
+  },
+  "theme": {
+    "dark": "Dunkel",
+    "light": "Hell"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "placeholder": "Hier entsteht das Dashboard (Issue DB-0xx)."
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "loading": "Wird geladen …"
+  },
+  "design": {
+    "title": "Design-System",
+    "subtitle": "Alle Basiskomponenten in Hell und Dunkel",
+    "buttons": "Schaltflächen",
+    "forms": "Formularelemente",
+    "name": "Name",
+    "nameHint": "Pflichtfeld",
+    "nameError": "Bitte einen Namen eingeben.",
+    "site": "Standort",
+    "siteA": "Hauptstandort",
+    "siteB": "Außenstelle",
+    "notes": "Bemerkung",
+    "agree": "Ich bestätige die Angaben",
+    "notify": "Benachrichtigungen",
+    "table": "Tabelle",
+    "colName": "Gerät",
+    "colSite": "Standort",
+    "colStatus": "Fristenstatus",
+    "statusOk": "In Ordnung",
+    "statusSoon": "Bald fällig",
+    "statusOver": "Überfällig",
+    "statusLock": "Gesperrt",
+    "feedback": "Rückmeldungen",
+    "openDialog": "Dialog öffnen",
+    "dialogTitle": "Gerät sperren",
+    "dialogText": "Diese Aktion wird protokolliert.",
+    "confirm": "Bestätigen",
+    "menu": "Aktionen",
+    "menuEdit": "Bearbeiten",
+    "menuCopy": "Kopieren",
+    "showToast": "Hinweis anzeigen",
+    "toastText": "Gespeichert.",
+    "emptyTitle": "Noch keine Geräte",
+    "emptyText": "Legen Sie das erste Gerät an.",
+    "primary": "Primär",
+    "secondary": "Sekundär",
+    "ghost": "Dezent",
+    "danger": "Löschen",
+    "busy": "Lädt",
+    "tabA": "Übersicht",
+    "tabB": "Dokumente",
+    "tabC": "Verlauf"
+  }
 }

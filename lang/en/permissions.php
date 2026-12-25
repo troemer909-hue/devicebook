@@ -11,6 +11,7 @@ return [
     'audit_view' => 'View audit log',
     'settings_view' => 'View settings',
     'settings_manage' => 'Manage settings',
+    'content_view_internal' => 'View internal content',
     'support_grant' => 'Grant support access',
     'platform_manage_tenants' => 'Manage tenants (platform)',
     'platform_request_support' => 'Request support access (platform)',

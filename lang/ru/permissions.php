@@ -11,6 +11,7 @@ return [
     'audit_view' => 'Просмотр журнала',
     'settings_view' => 'Просмотр настроек',
     'settings_manage' => 'Управление настройками',
+    'content_view_internal' => 'Просмотр внутренних материалов',
     'support_grant' => 'Разрешение доступа поддержки',
     'platform_manage_tenants' => 'Управление арендаторами (платформа)',
     'platform_request_support' => 'Запрос доступа поддержки (платформа)',

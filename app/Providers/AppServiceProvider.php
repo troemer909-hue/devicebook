@@ -4,7 +4,10 @@ namespace App\Providers;
 
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
+use App\Models\Organization;
 use App\Models\User;
+use App\Policies\OrganizationPolicy;
+use App\Policies\UserPolicy;
 use App\Tenancy\TenantAwareUserProvider;
 use App\Tenancy\TenantContext;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -45,6 +48,9 @@ class AppServiceProvider extends ServiceProvider
         foreach ($this->app->make(PermissionRegistry::class)->keys() as $key) {
             Gate::define($key, fn (User $user) => $user->hasPermission($key));
         }
+
+        Gate::policy(Organization::class, OrganizationPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
 
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 

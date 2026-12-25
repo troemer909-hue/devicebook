@@ -11,6 +11,7 @@ return [
     'audit_view' => 'Protokoll ansehen',
     'settings_view' => 'Einstellungen ansehen',
     'settings_manage' => 'Einstellungen verwalten',
+    'content_view_internal' => 'Interne Inhalte ansehen',
     'support_grant' => 'Support-Zugriff freigeben',
     'platform_manage_tenants' => 'Mandanten verwalten (Plattform)',
     'platform_request_support' => 'Support-Zugriff anfordern (Plattform)',

@@ -1,0 +1,78 @@
+<?php
+
+namespace Tests\Architecture;
+
+use App\Models\Role;
+use App\Models\UserOrganization;
+use App\Models\UserSession;
+use App\Policies\BasePolicy;
+use App\Tenancy\BelongsToTenant;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
+use ReflectionClass;
+use Tests\TestCase;
+
+/**
+ * Konzept 22.4: "Ein Zugriff ohne Policy-Prüfung ist ... zu verhindern."
+ * Schlägt fehl, wenn eine API-Route keine Zugriffsregel trägt oder ein Mandantenmodell keine Policy hat.
+ */
+class PolicyCoverageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /** Mandantenmodelle ohne eigene Policy, weil sie nur über andere Modelle erreichbar sind. */
+    private const OHNE_POLICY = [
+        UserOrganization::class,
+        UserSession::class,
+        Role::class, // folgt mit den Rollenendpunkten (roles.manage)
+    ];
+
+    public function test_jede_api_route_hat_eine_zugriffsregel(): void
+    {
+        $ohne = [];
+        foreach (Route::getRoutes() as $route) {
+            if (! str_starts_with($route->uri(), 'api/')) {
+                continue;
+            }
+            $mw = $route->gatherMiddleware();
+            $geregelt = collect($mw)->contains(fn ($m) => is_string($m) && (str_starts_with($m, 'can:') || str_starts_with($m, 'access:') || str_starts_with($m, 'App\\Http\\Middleware\\DeclareAccess')));
+            if (! $geregelt) {
+                $ohne[] = implode('|', $route->methods()).' /'.$route->uri();
+            }
+        }
+        $this->assertSame([], $ohne, "API-Routen ohne Zugriffsregel (can:… oder access:public|authenticated):\n".implode("\n", $ohne));
+    }
+
+    public function test_authenticated_routen_verlangen_anmeldung(): void
+    {
+        foreach (Route::getRoutes() as $route) {
+            $mw = $route->gatherMiddleware();
+            if (in_array('access:authenticated', $mw, true)) {
+                $this->assertContains('auth:sanctum', $mw, '/'.$route->uri());
+                $this->assertContains('tenant.context', $mw, '/'.$route->uri());
+            }
+        }
+    }
+
+    public function test_jedes_mandantenmodell_hat_eine_policy_auf_basis_der_basispolicy(): void
+    {
+        $fehlend = [];
+        foreach (glob(app_path('Models/*.php')) as $file) {
+            $class = 'App\\Models\\'.basename($file, '.php');
+            if (! is_subclass_of($class, Model::class) || in_array($class, self::OHNE_POLICY, true)) {
+                continue;
+            }
+            if (! in_array(BelongsToTenant::class, class_uses_recursive($class), true)) {
+                continue;
+            }
+            $policy = Gate::getPolicyFor($class);
+            if ($policy === null || ! $policy instanceof BasePolicy) {
+                $fehlend[] = $class;
+            }
+        }
+        $this->assertSame([], $fehlend, 'Modelle ohne Policy auf Basis von BasePolicy');
+        $this->assertNotNull((new ReflectionClass(BasePolicy::class))->getMethod('allows'));
+    }
+}

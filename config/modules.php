@@ -49,6 +49,15 @@ return [
                 'customer_admin' => ['view'],
             ],
         ],
+        // Sichtbarkeit: interne Inhalte sieht nur, wer content.view_internal besitzt (Servicenähe)
+        'content' => [
+            'permissions' => ['view_internal'],
+            'roles' => [
+                'tenant_admin' => ['view_internal'],
+                'service_lead' => ['view_internal'],
+                'technician' => ['view_internal'],
+            ],
+        ],
         'support' => [
             'permissions' => ['grant'],
             'roles' => ['tenant_admin' => ['grant']],

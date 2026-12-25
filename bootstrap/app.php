@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\DeclareAccess;
 use App\Http\Middleware\SetTenantContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,7 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
-        $middleware->alias(['tenant.context' => SetTenantContext::class]);
+        $middleware->alias(['access' => DeclareAccess::class,
+            'tenant.context' => SetTenantContext::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

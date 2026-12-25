@@ -11,6 +11,7 @@ return [
     'audit_view' => 'Kayıt defterini görüntüle',
     'settings_view' => 'Ayarları görüntüle',
     'settings_manage' => 'Ayarları yönet',
+    'content_view_internal' => 'Dahili içeriği görüntüle',
     'support_grant' => 'Destek erişimine izin ver',
     'platform_manage_tenants' => 'Kiracıları yönet (platform)',
     'platform_request_support' => 'Destek erişimi iste (platform)',

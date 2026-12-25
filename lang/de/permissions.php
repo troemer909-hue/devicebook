@@ -20,4 +20,7 @@ return [
     'support_grant' => 'Support-Zugriff freigeben',
     'platform_manage_tenants' => 'Mandanten verwalten (Plattform)',
     'platform_request_support' => 'Support-Zugriff anfordern (Plattform)',
+    'devices_view' => 'Geräte ansehen',
+    'devices_manage' => 'Geräte verwalten',
+    'devices_decommission' => 'Geräte außer Betrieb nehmen',
 ];

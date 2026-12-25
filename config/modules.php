@@ -54,6 +54,19 @@ return [
                 'read_only' => ['view', 'view_all'],
             ],
         ],
+        // Geräte (Geräteakte, DB-047): Anlegen/Ändern; „decommission“ = außer Betrieb nehmen
+        'devices' => [
+            'permissions' => ['view', 'manage', 'decommission'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage', 'decommission'],
+                'customer_admin' => ['view', 'manage'],
+                'site_manager' => ['view', 'manage'],
+                'service_lead' => ['view', 'manage', 'decommission'],
+                'technician' => ['view', 'manage'],
+                'employee' => ['view'],
+                'read_only' => ['view'],
+            ],
+        ],
         'roles' => [
             'permissions' => ['view', 'manage'],
             'roles' => [

@@ -20,4 +20,7 @@ return [
     'support_grant' => 'Destek erişimine izin ver',
     'platform_manage_tenants' => 'Kiracıları yönet (platform)',
     'platform_request_support' => 'Destek erişimi iste (platform)',
+    'devices_view' => 'Cihazları görüntüle',
+    'devices_manage' => 'Cihazları yönet',
+    'devices_decommission' => 'Cihazları hizmet dışı bırak',
 ];

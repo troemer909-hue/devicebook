@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\DeadlineRequirementController;
 use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\DeviceCategoryController;
+use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
@@ -92,6 +93,12 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::put('/users/{user}/role', [UserController::class, 'changeRole'])->middleware('can:users.manage');
         Route::post('/users/{user}/disable', [UserController::class, 'disable'])->middleware('can:users.manage');
         Route::post('/users/{user}/enable', [UserController::class, 'enable'])->middleware('can:users.manage');
+        // Geräte (Geräteakte)
+        Route::get('/devices', [DeviceController::class, 'index'])->middleware('can:devices.view');
+        Route::post('/devices', [DeviceController::class, 'store'])->middleware('can:devices.manage');
+        Route::get('/devices/{device}', [DeviceController::class, 'show'])->middleware('can:devices.view');
+        Route::patch('/devices/{device}', [DeviceController::class, 'update'])->middleware('can:devices.manage');
+        Route::post('/devices/{device}/decommission', [DeviceController::class, 'decommission'])->middleware('can:devices.decommission');
         // Katalog: Hersteller, Marken, Kategorien (global oder mandanteneigen)
         Route::get('/catalog/manufacturers', [ManufacturerController::class, 'index'])->middleware('can:catalog.view');
         Route::post('/catalog/manufacturers', [ManufacturerController::class, 'store'])->middleware('can:catalog.manage');

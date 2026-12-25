@@ -6,11 +6,12 @@ use App\Audit\AuditEvent;
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
 use App\Catalog\Migration\DeviceValueStore;
-use App\Catalog\Migration\EmptyDeviceValueStore;
+use App\Catalog\Migration\EloquentDeviceValueStore;
 use App\Models\Brand;
 use App\Models\DeadlineRequirement;
 use App\Models\DeadlineRuleVersion;
 use App\Models\Department;
+use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
 use App\Models\DeviceType;
@@ -41,6 +42,7 @@ use App\Policies\DeadlineRuleVersionPolicy;
 use App\Policies\DepartmentPolicy;
 use App\Policies\DeviceCategoryPolicy;
 use App\Policies\DeviceModelPolicy;
+use App\Policies\DevicePolicy;
 use App\Policies\DeviceTypePolicy;
 use App\Policies\DeviceTypeVersionPolicy;
 use App\Policies\FieldDefinitionPolicy;
@@ -77,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(TenantContext::class);
-        $this->app->bind(DeviceValueStore::class, EmptyDeviceValueStore::class); // bis zur Geräteakte (DB-047)
+        $this->app->bind(DeviceValueStore::class, EloquentDeviceValueStore::class);
 
         // Alle Manifeste: Kernmodule aus config/modules.php (core) und optionale Module (manifests)
         $this->app->singleton(ModuleRegistry::class, function ($app) {
@@ -128,6 +130,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DeviceCategory::class, DeviceCategoryPolicy::class);
         Gate::policy(DeviceType::class, DeviceTypePolicy::class);
         Gate::policy(DeviceModel::class, DeviceModelPolicy::class);
+        Gate::policy(Device::class, DevicePolicy::class);
         Gate::policy(ModelVariant::class, ModelVariantPolicy::class);
         Gate::policy(ModelRevision::class, ModelRevisionPolicy::class);
         Gate::policy(ModelDocument::class, ModelDocumentPolicy::class);

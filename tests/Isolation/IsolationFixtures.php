@@ -8,6 +8,7 @@ use App\Models\Brand;
 use App\Models\DeadlineRequirement;
 use App\Models\DeadlineRuleVersion;
 use App\Models\Department;
+use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
 use App\Models\DeviceType;
@@ -123,6 +124,19 @@ final class IsolationFixtures
 
                 return ['id' => $r->id, 'marker' => $r->initiated_by_name];
             },
+            // Gerät des Kunden A1 (Mandant A) mit freigegebener Typversion; marker = Name
+            'device' => function ($tenant, $org) {
+                $type = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+                $version = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $type->id, 'version' => 1]);
+                $version->forceFill(['status' => ReleaseStatus::Approved])->save();
+                $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
+                $device = Device::query()->create([
+                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'site_id' => $site->id, 'device_type_id' => $type->id, 'device_type_version_id' => $version->id,
+                    'name' => 'Fixture-Gerät '.uniqid(),
+                ]);
+
+                return ['id' => $device->id, 'marker' => $device->name];
+            },
             'requirement' => fn ($tenant) => self::requirement($tenant, true),
             'rule' => fn ($tenant) => self::requirement($tenant, false),
             'model' => fn ($tenant) => self::model($tenant, 'model'),
@@ -161,6 +175,8 @@ final class IsolationFixtures
             'POST api/v1/catalog/device-type-versions/{version}/validate' => ['values' => []],
             'PATCH api/v1/catalog/field-definitions/{field}' => ['label' => 'Neu '.uniqid()],
             'POST api/v1/catalog/device-type-versions/{version}/migrations' => ['mode' => 'dry_run'],
+            'PATCH api/v1/devices/{device}' => ['name' => 'Umbenannt '.uniqid()],
+            'POST api/v1/devices/{device}/decommission' => ['date' => '2026-01-01', 'reason' => 'Fixture-Grund'],
             'PATCH api/v1/catalog/deadline-requirements/{requirement}' => ['name' => 'Umbenannt '.uniqid()],
             'PATCH api/v1/catalog/deadline-rules/{rule}' => ['source_text' => 'Quelle '.uniqid()],
             'PATCH api/v1/catalog/models/{model}' => ['name' => 'Umbenannt '.uniqid()],

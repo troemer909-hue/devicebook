@@ -20,4 +20,7 @@ return [
     'support_grant' => 'Разрешение доступа поддержки',
     'platform_manage_tenants' => 'Управление арендаторами (платформа)',
     'platform_request_support' => 'Запрос доступа поддержки (платформа)',
+    'devices_view' => 'Просмотр устройств',
+    'devices_manage' => 'Управление устройствами',
+    'devices_decommission' => 'Вывод устройств из эксплуатации',
 ];

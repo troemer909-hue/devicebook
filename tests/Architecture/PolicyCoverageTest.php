@@ -3,7 +3,9 @@
 namespace Tests\Architecture;
 
 use App\Models\ArchivedFieldValue;
+use App\Models\DeviceAssignment;
 use App\Models\DeviceFieldIndex;
+use App\Models\DeviceStatusEvent;
 use App\Models\Role;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
@@ -30,6 +32,8 @@ class PolicyCoverageTest extends TestCase
         UserSession::class,
         DeviceFieldIndex::class, // interner Index (ADR 0001), keine eigene API; Zugriff nur über das Gerätemodul
         ArchivedFieldValue::class, // nur anfügbares Archiv der Typmigration, kein eigener Endpunkt
+        DeviceAssignment::class, // Zuordnungshistorie, Zugriff nur über das Gerät (DevicePolicy)
+        DeviceStatusEvent::class, // Statusereignisse, Zugriff nur über das Gerät (DevicePolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

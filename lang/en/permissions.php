@@ -20,4 +20,7 @@ return [
     'support_grant' => 'Grant support access',
     'platform_manage_tenants' => 'Manage tenants (platform)',
     'platform_request_support' => 'Request support access (platform)',
+    'devices_view' => 'View devices',
+    'devices_manage' => 'Manage devices',
+    'devices_decommission' => 'Decommission devices',
 ];

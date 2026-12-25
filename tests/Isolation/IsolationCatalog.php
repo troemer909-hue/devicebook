@@ -10,6 +10,7 @@ use Tests\Feature\Catalog\DeadlineRuleTest;
 use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Catalog\ModelCatalogTest;
 use Tests\Feature\Catalog\TypeMigrationTest;
+use Tests\Feature\Devices\DeviceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -158,6 +159,11 @@ final class IsolationCatalog
             'POST api/v1/catalog/model-revisions/{revision}/documents' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
+            'GET api/v1/devices' => ['type' => 'list', 'test' => DeviceTest::class.'::test_liste_nur_eigener_mandant_und_kunde'],
+            'POST api/v1/devices' => ['type' => 'self', 'test' => DeviceTest::class.'::test_geraet_anlegen_referenziert_typversion_und_revision'],
+            'GET api/v1/devices/{device}' => ['type' => 'probe'],
+            'PATCH api/v1/devices/{device}' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/decommission' => ['type' => 'probe'],
             'GET api/v1/catalog/deadline-requirements' => ['type' => 'list', 'test' => DeadlineRuleTest::class.'::test_liste_filter_und_mandantentrennung'],
             'POST api/v1/catalog/deadline-requirements' => ['type' => 'self', 'test' => DeadlineRuleTest::class.'::test_anlegen_verlangt_quelle_und_beginnt_mit_entwurf'],
             'GET api/v1/catalog/deadline-requirements/{requirement}' => ['type' => 'tenant'],

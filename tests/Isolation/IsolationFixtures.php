@@ -19,7 +19,12 @@ final class IsolationFixtures
     public static function creators(): array
     {
         return [
-            'organization' => fn ($tenant, $org) => ['id' => $org->id, 'marker' => $org->name],
+            // Jede Probe erhält einen frischen Kunden: Eine Gegenprobe (z. B. Löschen) darf spätere Proben nicht beeinflussen.
+            'organization' => function ($tenant, $org) {
+                $fresh = Organization::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Kunde '.uniqid()]);
+
+                return ['id' => $fresh->id, 'marker' => $fresh->name];
+            },
             'tenant' => fn ($tenant, $org) => ['id' => $tenant->id, 'marker' => $tenant->name],
             'user' => function ($tenant, $org) {
                 $u = User::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Geheimer Name '.uniqid(), 'organization_scope' => OrganizationScope::Assigned]);
@@ -28,5 +33,22 @@ final class IsolationFixtures
                 return ['id' => $u->id, 'marker' => $u->email];
             },
         ];
+    }
+
+    /**
+     * Gültige Anfragekörper für Routen mit Schreibzugriff. Angreifer und Eigentümer senden denselben Körper;
+     * der Eigentümer muss damit Erfolg haben (Gegenprobe), der Angreifer darf nichts erreichen.
+     *
+     * @param  array<string, string>  $ids  Parametername → ID
+     * @return array<string, mixed>
+     */
+    public static function payload(string $routeKey, array $ids, Organization $org): array
+    {
+        return match ($routeKey) {
+            'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],
+            'POST api/v1/organizations/{organization}/admins' => ['name' => 'Probe Admin', 'email' => 'probe-'.uniqid().'@probe.example.test'],
+            'PUT api/v1/users/{user}/organizations' => ['scope' => 'assigned', 'organization_ids' => [$org->id]],
+            default => [],
+        };
     }
 }

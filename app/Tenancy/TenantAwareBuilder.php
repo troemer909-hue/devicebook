@@ -41,6 +41,10 @@ class TenantAwareBuilder extends Builder
 
     private function guardOrganization(?string $organizationId): void
     {
+        // Nur Modelle mit Kundenbezug; Modelle ohne organization_id (z. B. Benutzer) haben nichts zu prüfen.
+        if (! in_array(BelongsToOrganization::class, class_uses_recursive($this->getModel()), true)) {
+            return;
+        }
         $allowed = app(TenantContext::class)->organizationIds();
         if ($allowed !== null && ! in_array($organizationId, $allowed, true)) {
             throw new TenantViolation('Organisation nicht zugewiesen.');

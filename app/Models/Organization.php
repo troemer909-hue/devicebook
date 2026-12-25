@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Audit\LogsChanges;
 use App\Enums\Locale;
 use App\Enums\OrganizationType;
 use App\Tenancy\BelongsToTenant;
@@ -18,7 +19,7 @@ use LogicException;
 class Organization extends Model
 {
     /** @use HasFactory<OrganizationFactory> */
-    use BelongsToTenant, HasFactory, HasUuids, SoftDeletes;
+    use BelongsToTenant, HasFactory, HasUuids, LogsChanges, SoftDeletes;
 
     protected $fillable = ['tenant_id', 'name', 'type', 'default_locale'];
 

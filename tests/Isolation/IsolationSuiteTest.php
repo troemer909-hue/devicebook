@@ -125,13 +125,13 @@ class IsolationSuiteTest extends TestCase
         $probeKeys = array_keys(array_filter(IsolationCatalog::entries(), fn ($e) => $e['type'] === 'probe'));
         $this->assertNotEmpty($probeKeys);
         $violations = [];
-        $call = fn (User $u) => function (string $method, string $uri) use ($u) {
+        $call = fn (User $u, array $body = []) => function (string $method, string $uri) use ($u, $body) {
             $this->flushSession();
             $this->app['auth']->forgetGuards();
             $this->context()->clear();
             $this->context()->leaveSystem();
 
-            return $this->actingAs($u, 'web')->json($method, $uri);
+            return $this->actingAs($u, 'web')->json($method, $uri, $body);
         };
 
         foreach ($probeKeys as $key) {
@@ -146,11 +146,12 @@ class IsolationSuiteTest extends TestCase
                 $ids[$param] = $made['id'];
                 $markers[] = $made['marker'];
             }
+            $body = IsolationFixtures::payload($key, $ids, $a1);
             foreach ($attackers as $label => $attacker) {
-                $violations = array_merge($violations, IsolationProbe::violations($route, $method, $ids, $markers, $call($attacker), $label));
+                $violations = array_merge($violations, IsolationProbe::violations($route, $method, $ids, $markers, $call($attacker, $body), $label));
             }
             // Gegenprobe: der berechtigte Eigentümer erreicht die Route (die Probe scheitert also nicht an einem falschen Aufruf)
-            $ok = $call($owner)($method, '/'.str_replace(array_map(fn ($n) => '{'.$n.'}', array_keys($ids)), array_values($ids), $uri));
+            $ok = $call($owner, $body)($method, '/'.str_replace(array_map(fn ($n) => '{'.$n.'}', array_keys($ids)), array_values($ids), $uri));
             $this->assertContains($ok->getStatusCode(), [200, 201, 202, 204], "$key: Eigentümer erreicht die Route nicht ({$ok->getStatusCode()}) ".substr((string) $ok->getContent(), 0, 600));
         }
         $this->assertSame([], $violations, implode("\n", $violations));

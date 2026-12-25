@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModuleController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\Platform\TenantController;
+use App\Http\Controllers\Api\V1\ResponsibilityController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function () {
@@ -53,5 +54,12 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
             Route::post('/tenants/{tenant}/admins', [TenantController::class, 'inviteAdmin']);
         });
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
+        Route::post('/organizations', [OrganizationController::class, 'store'])->middleware('can:organizations.manage');
+        Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->middleware('can:organizations.view');
+        Route::patch('/organizations/{organization}', [OrganizationController::class, 'update'])->middleware('can:organizations.manage');
+        Route::delete('/organizations/{organization}', [OrganizationController::class, 'destroy'])->middleware('can:organizations.manage');
+        Route::post('/organizations/{organization}/admins', [OrganizationController::class, 'inviteAdmin'])->middleware('can:users.manage');
+        Route::get('/organizations/{organization}/responsibles', [OrganizationController::class, 'responsibles'])->middleware('can:users.view');
+        Route::put('/users/{user}/organizations', [ResponsibilityController::class, 'update'])->middleware('can:users.manage');
     });
 });

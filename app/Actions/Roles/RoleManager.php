@@ -108,7 +108,7 @@ class RoleManager
     {
         $systemRole = $role->systemRole();
         $platformRole = $systemRole?->isPlatform() ?? false;
-        if ($platformRole !== $target->is_platform_admin) {
+        if ($platformRole !== (bool) $target->is_platform_admin) {
             throw new AuthorizationException(__('roles.not_assignable'));
         }
     }

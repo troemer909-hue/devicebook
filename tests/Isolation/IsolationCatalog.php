@@ -7,6 +7,7 @@ use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
+use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
 
 /**
@@ -42,6 +43,13 @@ final class IsolationCatalog
             'DELETE api/v1/auth/mfa' => ['type' => 'self', 'test' => MfaTest::class.'::test_ausschalten_nur_ohne_rollenpflicht'],
             'DELETE api/v1/users/{user}/mfa' => ['type' => 'probe'],
             'GET api/v1/organizations' => ['type' => 'list', 'test' => OrganizationListTest::class.'::test_liste_enthaelt_nur_eigene_kunden_des_eigenen_mandanten'],
+            'POST api/v1/organizations' => ['type' => 'self', 'test' => OrganizationManagementTest::class.'::test_kunde_anlegen_aendern_loeschen_im_eigenen_mandanten'],
+            'GET api/v1/organizations/{organization}' => ['type' => 'probe'],
+            'PATCH api/v1/organizations/{organization}' => ['type' => 'probe'],
+            'DELETE api/v1/organizations/{organization}' => ['type' => 'probe'],
+            'POST api/v1/organizations/{organization}/admins' => ['type' => 'probe'],
+            'GET api/v1/organizations/{organization}/responsibles' => ['type' => 'probe'],
+            'PUT api/v1/users/{user}/organizations' => ['type' => 'probe'],
             'GET api/v1/audit-events' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_mandanten_und_kundentrennung'],
             'GET api/v1/audit-events/export' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_export_ist_begrenzt_wie_die_liste_und_wird_protokolliert'],
             'GET api/v1/modules' => ['type' => 'list', 'test' => ModuleManagementTest::class.'::test_modulliste_zeigt_nur_den_eigenen_mandanten'],

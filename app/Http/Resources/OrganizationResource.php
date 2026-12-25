@@ -15,6 +15,9 @@ class OrganizationResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'type' => $this->type->value,
+            'default_locale' => $this->default_locale?->value,
+            'effective_locale' => $this->effectiveLocale()->value,
+            'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
 }

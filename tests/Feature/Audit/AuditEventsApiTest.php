@@ -109,10 +109,10 @@ class AuditEventsApiTest extends TestCase
         $this->assertCount(1, $r->json('data'));
 
         $r = $this->as('admin_a')->getJson('/api/v1/audit-events?subject_id='.$this->org['a2']->id)->assertOk();
-        $this->assertCount(1, $r->json('data'));
+        $this->assertCount(2, $r->json('data'), 'Anlage des Kunden und ein weiteres Ereignis');
 
         $this->as('admin_a')->getJson('/api/v1/audit-events?from='.now()->addDay()->toDateString())->assertOk()->assertJsonCount(0, 'data');
-        $this->as('admin_a')->getJson('/api/v1/audit-events?from='.now()->toDateString().'&to='.now()->toDateString())->assertOk()->assertJsonCount(6, 'data');
+        $this->as('admin_a')->getJson('/api/v1/audit-events?from='.now()->toDateString().'&to='.now()->toDateString())->assertOk()->assertJsonCount(8, 'data');
         $this->as('admin_a')->getJson('/api/v1/audit-events?event=gibtsnicht')->assertStatus(422);
         $this->as('admin_a')->getJson('/api/v1/audit-events?from=2026-02-01&to=2026-01-01')->assertStatus(422);
     }
@@ -121,8 +121,8 @@ class AuditEventsApiTest extends TestCase
     {
         $r = $this->as('admin_a')->getJson('/api/v1/audit-events?per_page=2')->assertOk();
         $this->assertCount(2, $r->json('data'));
-        $this->assertSame(6, $r->json('meta.total'));
-        $this->assertSame(3, $r->json('meta.last_page'));
+        $this->assertSame(8, $r->json('meta.total'));
+        $this->assertSame(4, $r->json('meta.last_page'));
         $this->assertCount(count(AuditEventType::cases()), $r->json('event_types'));
         $this->as('admin_a')->getJson('/api/v1/audit-events?per_page=1000')->assertStatus(422);
     }

@@ -12,6 +12,9 @@ enum AuditEventType: string
     case PasswordChanged = 'auth.password_changed';
     case UserLocked = 'user.locked';
     case UserInvited = 'user.invited';
+    case ResponsibilityChanged = 'user.responsibility_changed';
+    case UserDisabled = 'user.disabled';
+    case UserEnabled = 'user.enabled';
     case RoleCreated = 'role.created';
     case RoleUpdated = 'role.updated';
     case RoleDeleted = 'role.deleted';

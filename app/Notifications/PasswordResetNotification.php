@@ -2,20 +2,15 @@
 
 namespace App\Notifications;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-class PasswordResetNotification extends Notification implements ShouldQueue
+class PasswordResetNotification extends TemplatedMail
 {
-    use Queueable;
-
     public function __construct(public readonly string $token) {}
 
-    public function via(object $notifiable): array
+    public static function sample(): static
     {
-        return ['mail'];
+        return new static('beispiel-token');
     }
 
     public function toMail(object $notifiable): MailMessage

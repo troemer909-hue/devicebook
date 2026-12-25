@@ -123,5 +123,30 @@
   "comingSoon": {
     "title": "В разработке",
     "text": "Эта функция появится на одном из следующих этапов."
+  },
+  "audit": {
+    "title": "Журнал",
+    "subtitle": "Кто, что и когда сделал. Записи нельзя изменить.",
+    "export": "Экспорт в CSV",
+    "filterUser": "Пользователь",
+    "filterEvent": "Тип события",
+    "filterFrom": "С",
+    "filterTo": "По",
+    "filterObject": "ID объекта",
+    "allEvents": "Все события",
+    "apply": "Фильтровать",
+    "reset": "Сбросить",
+    "colTime": "Время",
+    "colEvent": "Событие",
+    "colUser": "Пользователь",
+    "colObject": "Объект",
+    "colIp": "IP-адрес",
+    "empty": "Нет записей",
+    "emptyText": "Для этого выбора нет записей журнала.",
+    "pagination": "Страницы",
+    "count": "Записей: {n}",
+    "pageOf": "Страница {page} из {last}",
+    "previous": "Назад",
+    "next": "Далее"
   }
 }

@@ -123,5 +123,30 @@
   "comingSoon": {
     "title": "In preparation",
     "text": "This feature will be provided in one of the next steps."
+  },
+  "audit": {
+    "title": "Audit log",
+    "subtitle": "Who did what and when. Entries cannot be changed.",
+    "export": "Export as CSV",
+    "filterUser": "User",
+    "filterEvent": "Event type",
+    "filterFrom": "From",
+    "filterTo": "To",
+    "filterObject": "Object ID",
+    "allEvents": "All events",
+    "apply": "Filter",
+    "reset": "Reset",
+    "colTime": "Time",
+    "colEvent": "Event",
+    "colUser": "User",
+    "colObject": "Object",
+    "colIp": "IP address",
+    "empty": "No entries",
+    "emptyText": "There are no log entries for this selection.",
+    "pagination": "Pages",
+    "count": "{n} entries",
+    "pageOf": "Page {page} of {last}",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

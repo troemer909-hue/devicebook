@@ -123,5 +123,30 @@
   "comingSoon": {
     "title": "Hazırlanıyor",
     "text": "Bu özellik sonraki adımlardan birinde sunulacak."
+  },
+  "audit": {
+    "title": "Kayıt defteri",
+    "subtitle": "Kim, ne zaman, ne yaptı. Kayıtlar değiştirilemez.",
+    "export": "CSV olarak dışa aktar",
+    "filterUser": "Kullanıcı",
+    "filterEvent": "Olay türü",
+    "filterFrom": "Başlangıç",
+    "filterTo": "Bitiş",
+    "filterObject": "Nesne kimliği",
+    "allEvents": "Tüm olaylar",
+    "apply": "Filtrele",
+    "reset": "Sıfırla",
+    "colTime": "Zaman",
+    "colEvent": "Olay",
+    "colUser": "Kullanıcı",
+    "colObject": "Nesne",
+    "colIp": "IP adresi",
+    "empty": "Kayıt yok",
+    "emptyText": "Bu seçim için kayıt defteri girdisi yok.",
+    "pagination": "Sayfalar",
+    "count": "{n} kayıt",
+    "pageOf": "Sayfa {page} / {last}",
+    "previous": "Önceki",
+    "next": "Sonraki"
   }
 }

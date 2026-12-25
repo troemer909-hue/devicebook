@@ -2,6 +2,7 @@
 
 namespace App\Audit;
 
+use App\Models\Organization;
 use App\Models\User;
 use App\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\Model;
@@ -27,7 +28,7 @@ class AuditLogger
         $tenantId ??= $subject?->getAttribute('tenant_id')
             ?? $actor?->tenant_id
             ?? ($this->context->hasTenant() ? $this->context->tenantId() : null);
-        $organizationId ??= $subject?->getAttribute('organization_id');
+        $organizationId ??= $subject instanceof Organization ? $subject->getKey() : $subject?->getAttribute('organization_id');
 
         $request = app()->bound('request') ? request() : null;
 

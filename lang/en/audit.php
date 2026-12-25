@@ -26,4 +26,14 @@ return [
         'model_deleted' => 'Record deleted',
         'audit_purged' => 'Log purged',
     ],
+    'columns' => [
+        'time' => 'Time',
+        'event' => 'Event',
+        'actor' => 'User',
+        'subject_type' => 'Object type',
+        'subject_id' => 'Object ID',
+        'ip' => 'IP address',
+        'details' => 'Details',
+    ],
+    'export_too_large' => 'The export would contain more than :max entries. Please narrow the period.',
 ];

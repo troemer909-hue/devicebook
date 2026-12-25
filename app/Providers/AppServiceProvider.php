@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Audit\AuditEvent;
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
 use App\Models\Organization;
 use App\Models\User;
+use App\Policies\AuditEventPolicy;
 use App\Policies\OrganizationPolicy;
 use App\Policies\UserPolicy;
 use App\Tenancy\TenantAwareUserProvider;
@@ -51,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::policy(Organization::class, OrganizationPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(AuditEvent::class, AuditEventPolicy::class);
 
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 

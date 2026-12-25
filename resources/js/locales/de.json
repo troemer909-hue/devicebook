@@ -123,5 +123,30 @@
   "comingSoon": {
     "title": "In Vorbereitung",
     "text": "Diese Funktion wird mit einem der nächsten Schritte bereitgestellt."
+  },
+  "audit": {
+    "title": "Protokoll",
+    "subtitle": "Wer hat wann was getan. Einträge sind unveränderlich.",
+    "export": "Als CSV exportieren",
+    "filterUser": "Benutzer",
+    "filterEvent": "Ereignisart",
+    "filterFrom": "Von",
+    "filterTo": "Bis",
+    "filterObject": "Objekt-ID",
+    "allEvents": "Alle Ereignisse",
+    "apply": "Filtern",
+    "reset": "Zurücksetzen",
+    "colTime": "Zeit",
+    "colEvent": "Ereignis",
+    "colUser": "Benutzer",
+    "colObject": "Objekt",
+    "colIp": "IP-Adresse",
+    "empty": "Keine Einträge",
+    "emptyText": "Für diese Auswahl gibt es keine Protokolleinträge.",
+    "pagination": "Seiten",
+    "count": "{n} Einträge",
+    "pageOf": "Seite {page} von {last}",
+    "previous": "Zurück",
+    "next": "Weiter"
   }
 }

@@ -26,4 +26,14 @@ return [
         'model_deleted' => 'Kayıt silindi',
         'audit_purged' => 'Kayıt defteri temizlendi',
     ],
+    'columns' => [
+        'time' => 'Zaman',
+        'event' => 'Olay',
+        'actor' => 'Kullanıcı',
+        'subject_type' => 'Nesne türü',
+        'subject_id' => 'Nesne kimliği',
+        'ip' => 'IP adresi',
+        'details' => 'Ayrıntılar',
+    ],
+    'export_too_large' => 'Dışa aktarma :max kaydı aşıyor. Lütfen dönemi daraltın.',
 ];

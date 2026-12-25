@@ -26,4 +26,14 @@ return [
         'model_deleted' => 'Datensatz gelöscht',
         'audit_purged' => 'Protokoll bereinigt',
     ],
+    'columns' => [
+        'time' => 'Zeit',
+        'event' => 'Ereignis',
+        'actor' => 'Benutzer',
+        'subject_type' => 'Objektart',
+        'subject_id' => 'Objekt-ID',
+        'ip' => 'IP-Adresse',
+        'details' => 'Details',
+    ],
+    'export_too_large' => 'Der Export enthält mehr als :max Einträge. Bitte den Zeitraum einschränken.',
 ];

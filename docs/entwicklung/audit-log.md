@@ -31,3 +31,9 @@ GRANT SELECT, INSERT ON devicebook.audit_events TO 'devicebook_app'@'%';
 GRANT SELECT, INSERT, DELETE ON devicebook.audit_events TO 'devicebook_purge'@'localhost';
 ```
 Hinweis: Migrationen laufen mit einem dritten Benutzer mit Strukturrechten. Der Planer führt `audit:purge` mit den Rechten der Anwendung aus; dann entweder dem Anwendungsbenutzer DELETE auf `audit_events` geben (Schutz nur auf Anwendungsebene) oder den Befehl mit dem Purge-Benutzer starten. Entscheidung gehört zum Serveraufbau (DB-001).
+
+## Ansicht und API (DB-020)
+- `GET /api/v1/audit-events` (Berechtigung `audit.view`): Filter `actor` (Teil der Adresse), `event`, `from`, `to`, `subject_type`, `subject_id`, Paginierung (`per_page` bis 100), Antwort enthält `event_types` mit übersetzten Bezeichnungen.
+- `GET /api/v1/audit-events/export`: CSV (UTF-8 mit Kennung, Trennzeichen `;`, höchstens 50 000 Zeilen, Formelzeichen am Zellanfang werden entschärft). Der Export wird selbst als `export.created` protokolliert.
+- **Wer sieht was:** Mandantenadministrator den ganzen Mandanten. Benutzer mit zugewiesenen Kunden sehen Einträge zu ihren Organisationen und Einträge von Benutzern, die ausschließlich in diesen Organisationen arbeiten; Benutzer, die auch für andere Kunden zuständig sind, bleiben unsichtbar.
+- Frontend: Seite `/protokoll` (`pages/audit/AuditPage.vue`) mit Filtern, Tabelle, Blättern und CSV-Export über denselben Filter.

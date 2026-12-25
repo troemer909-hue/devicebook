@@ -2,6 +2,7 @@
 
 namespace Tests\Isolation;
 
+use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 
@@ -30,6 +31,8 @@ final class IsolationCatalog
             'POST api/v1/auth/logout' => ['type' => 'self', 'test' => $auth.'::test_logout_beendet_die_sitzung'],
             'POST api/v1/auth/password/change' => ['type' => 'self', 'test' => $auth.'::test_passwort_aendern_prueft_aktuelles_passwort_und_beendet_andere_sitzungen'],
             'GET api/v1/organizations' => ['type' => 'list', 'test' => OrganizationListTest::class.'::test_liste_enthaelt_nur_eigene_kunden_des_eigenen_mandanten'],
+            'GET api/v1/audit-events' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_mandanten_und_kundentrennung'],
+            'GET api/v1/audit-events/export' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_export_ist_begrenzt_wie_die_liste_und_wird_protokolliert'],
             'GET api/v1/me' => ['type' => 'self', 'test' => $auth.'::test_kontext_wird_aus_dem_benutzer_abgeleitet_und_begrenzt_die_sicht'],
         ];
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,8 @@ Route::prefix('v1')->group(function () {
 
     Route::middleware(['auth:sanctum', 'tenant.context', 'access:authenticated'])->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
+        Route::get('/audit-events', [AuditEventController::class, 'index'])->middleware('can:audit.view');
+        Route::get('/audit-events/export', [AuditEventController::class, 'export'])->middleware('can:audit.view');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
     });
 });

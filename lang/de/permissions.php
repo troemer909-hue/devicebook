@@ -23,5 +23,7 @@ return [
     'devices_view' => 'Geräte ansehen',
     'devices_manage' => 'Geräte verwalten',
     'devices_decommission' => 'Geräte außer Betrieb nehmen',
+    'documents_view' => 'Dokumente ansehen',
+    'documents_manage' => 'Dokumente verwalten',
     'devices_release' => 'Gerätesperre aufheben',
 ];

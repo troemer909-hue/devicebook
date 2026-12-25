@@ -15,6 +15,9 @@ use App\Models\DeviceModel;
 use App\Models\DeviceQrToken;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
+use App\Models\Document;
+use App\Models\DocumentLink;
+use App\Models\DocumentVersion;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\LabelBatch;
@@ -136,6 +139,18 @@ final class IsolationFixtures
 
                 return ['id' => $device->id, 'marker' => $device->name];
             },
+            // Internes Dokument mit freigegebener Fassung an einem Gerät des Kunden; marker = Titel
+            'deviceDocument' => function ($tenant, $org) {
+                [$document] = self::document($tenant, $org);
+
+                return ['id' => $document->id, 'marker' => $document->title];
+            },
+            // Freigegebene Fassung desselben Aufbaus; marker = Dateiname
+            'docVersion' => function ($tenant, $org) {
+                [, $version] = self::document($tenant, $org);
+
+                return ['id' => $version->id, 'marker' => $version->original_name];
+            },
             // Fertiger Etikettenauftrag mit PDF; marker = Name der erstellenden Person
             'batch' => function ($tenant) {
                 $id = (string) Str::uuid();
@@ -216,12 +231,31 @@ final class IsolationFixtures
         return app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => self::device(Tenant::query()->findOrFail($org->tenant_id), $org)->id);
     }
 
+    /** @return array{0: Document, 1: DocumentVersion} */
+    public static function document(Tenant $tenant, Organization $org): array
+    {
+        $device = self::device($tenant, $org);
+        $document = Document::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'title' => 'Fixture-Dokument '.uniqid(), 'document_type' => 'manual', 'visibility' => 'internal']);
+        DocumentLink::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'document_id' => $document->id, 'linkable_type' => 'device', 'linkable_id' => $device->id]);
+        $id = (string) Str::uuid();
+        $path = 'documents/'.$tenant->id.'/'.$document->id.'/'.$id;
+        Storage::disk('local')->put($path, '%PDF-1.4 fixture');
+        $version = DocumentVersion::query()->create([
+            'id' => $id, 'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'document_id' => $document->id, 'version_no' => 1, 'original_name' => 'fixture-'.uniqid().'.pdf',
+            'mime' => 'application/pdf', 'size' => 16, 'sha256' => hash('sha256', '%PDF-1.4 fixture'), 'storage_path' => $path, 'scan_status' => 'clean', 'scanned_at' => now(),
+        ]);
+        $document->update(['current_version_id' => $version->id]);
+
+        return [$document, $version];
+    }
+
     public static function payload(string $routeKey, array $ids, Organization $org): array
     {
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
             'POST api/v1/devices/{device}/labels' => ['layout' => 'small'],
+            'PATCH api/v1/documents/{deviceDocument}' => ['title' => 'Umbenannt '.uniqid()],
             'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
             'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],

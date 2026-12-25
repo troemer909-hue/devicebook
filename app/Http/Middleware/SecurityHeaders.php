@@ -20,7 +20,10 @@ class SecurityHeaders
         $headers->set('X-Frame-Options', 'DENY');
         $headers->set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), payment=()');
         $headers->set('Cross-Origin-Opener-Policy', 'same-origin');
-        $headers->set('Content-Security-Policy', $this->csp());
+        // Eine bereits gesetzte, engere Richtlinie (z. B. bei ausgelieferten Dokumenten mit „sandbox“) bleibt erhalten.
+        if (! $headers->has('Content-Security-Policy')) {
+            $headers->set('Content-Security-Policy', $this->csp());
+        }
 
         if (config('security.headers.hsts') && $request->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age='.config('security.headers.hsts_max_age').'; includeSubDomains');

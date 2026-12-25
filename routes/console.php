@@ -19,3 +19,6 @@ Schedule::command('queue:prune-batches --hours=48')->dailyAt('04:10');
 
 // QR-Etiketten (DB-053): abgelaufene PDFs löschen
 Schedule::command('labels:purge')->hourly();
+
+// Dokumentenzentrum (DB-056): offene oder fehlgeschlagene Virenscans wiederholen
+Schedule::command('documents:rescan')->everyFiveMinutes();

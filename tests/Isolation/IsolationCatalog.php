@@ -13,6 +13,7 @@ use Tests\Feature\Catalog\TypeMigrationTest;
 use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
 use Tests\Feature\Devices\LabelTest;
+use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -179,6 +180,12 @@ final class IsolationCatalog
             'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['type' => 'probe'],
             'POST api/v1/qr/resolve' => ['type' => 'self', 'test' => DeviceQrTest::class.'::test_fremde_deaktivierte_und_unbekannte_token_liefern_dieselbe_neutrale_antwort'],
             'POST api/v1/devices/{device}/labels' => ['type' => 'probe'],
+            'GET api/v1/documents/{deviceDocument}' => ['type' => 'probe'],
+            'PATCH api/v1/documents/{deviceDocument}' => ['type' => 'probe'],
+            'GET api/v1/document-versions/{docVersion}/download' => ['type' => 'probe'],
+            'GET api/v1/documents' => ['type' => 'list', 'test' => DocumentTest::class.'::test_liste_nur_dokumente_des_eigenen_geraets_und_kunden'],
+            'POST api/v1/documents' => ['type' => 'self', 'test' => DocumentTest::class.'::test_upload_prueft_inhalt_nicht_endung'],
+            'POST api/v1/document-versions' => ['type' => 'self', 'test' => DocumentTest::class.'::test_neue_fassung_ueberschreibt_nichts'],
             'GET api/v1/label-batches/{batch}' => ['type' => 'probe'],
             'GET api/v1/label-batches/{batch}/download' => ['type' => 'probe'],
             'GET api/v1/labels/settings' => ['type' => 'self', 'test' => LabelTest::class.'::test_einstellungen_je_mandant'],

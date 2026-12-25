@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\DeviceQrController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
+use App\Http\Controllers\Api\V1\DocumentController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\LabelController;
@@ -115,6 +116,13 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Dokumentenzentrum (Dateien nur über den berechtigten Abruf; Upload-Routen ohne Pfadparameter: Gerät/Dokument im Formular)
+        Route::get('/documents', [DocumentController::class, 'index'])->middleware('can:documents.view');
+        Route::post('/documents', [DocumentController::class, 'store'])->middleware('can:documents.manage');
+        Route::post('/document-versions', [DocumentController::class, 'storeVersion'])->middleware('can:documents.manage');
+        Route::get('/documents/{deviceDocument}', [DocumentController::class, 'show'])->middleware('can:documents.view');
+        Route::patch('/documents/{deviceDocument}', [DocumentController::class, 'update'])->middleware('can:documents.manage');
+        Route::get('/document-versions/{docVersion}/download', [DocumentController::class, 'download'])->middleware('can:documents.view');
         // QR-Etiketten (PDF als Hintergrundjob)
         Route::get('/labels/settings', [LabelController::class, 'settings'])->middleware('can:devices.view');
         Route::put('/labels/settings', [LabelController::class, 'saveSettings'])->middleware('can:settings.manage');

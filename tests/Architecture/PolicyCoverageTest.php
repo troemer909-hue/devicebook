@@ -8,6 +8,8 @@ use App\Models\DeviceComponentLink;
 use App\Models\DeviceFieldIndex;
 use App\Models\DeviceQrToken;
 use App\Models\DeviceStatusEvent;
+use App\Models\DocumentLink;
+use App\Models\DocumentVersion;
 use App\Models\Role;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
@@ -38,6 +40,8 @@ class PolicyCoverageTest extends TestCase
         DeviceStatusEvent::class, // Statusereignisse, Zugriff nur über das Gerät (DevicePolicy)
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
+        DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        DocumentLink::class, // Verknüpfung, Zugriff nur über das Dokument (DocumentPolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];
 

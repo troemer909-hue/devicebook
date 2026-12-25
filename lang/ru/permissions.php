@@ -23,5 +23,7 @@ return [
     'devices_view' => 'Просмотр устройств',
     'devices_manage' => 'Управление устройствами',
     'devices_decommission' => 'Вывод устройств из эксплуатации',
+    'documents_view' => 'Просмотр документов',
+    'documents_manage' => 'Управление документами',
     'devices_release' => 'Снять блокировку устройства',
 ];

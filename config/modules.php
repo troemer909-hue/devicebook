@@ -67,6 +67,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Dokumentenzentrum (DB-055): Hochladen/Fassungen/Eigenschaften = manage; Sichtbarkeit zusätzlich über content.view_internal
+        'documents' => [
+            'permissions' => ['view', 'manage'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage'],
+                'customer_admin' => ['view', 'manage'],
+                'site_manager' => ['view', 'manage'],
+                'service_lead' => ['view', 'manage'],
+                'technician' => ['view', 'manage'],
+                'employee' => ['view'],
+                'read_only' => ['view'],
+            ],
+        ],
         'roles' => [
             'permissions' => ['view', 'manage'],
             'roles' => [

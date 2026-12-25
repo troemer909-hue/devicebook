@@ -7,6 +7,9 @@ use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
 use App\Catalog\Migration\DeviceValueStore;
 use App\Catalog\Migration\EloquentDeviceValueStore;
+use App\Documents\Scan\ClamAvScanner;
+use App\Documents\Scan\SignatureScanner;
+use App\Documents\Scan\VirusScanner;
 use App\Models\Brand;
 use App\Models\DeadlineRequirement;
 use App\Models\DeadlineRuleVersion;
@@ -16,6 +19,7 @@ use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
 use App\Models\DeviceType;
 use App\Models\DeviceTypeVersion;
+use App\Models\Document;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\LabelBatch;
@@ -46,6 +50,7 @@ use App\Policies\DeviceModelPolicy;
 use App\Policies\DevicePolicy;
 use App\Policies\DeviceTypePolicy;
 use App\Policies\DeviceTypeVersionPolicy;
+use App\Policies\DocumentPolicy;
 use App\Policies\FieldDefinitionPolicy;
 use App\Policies\FieldGroupPolicy;
 use App\Policies\LabelBatchPolicy;
@@ -80,6 +85,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(VirusScanner::class, fn () => config('documents.scanner') === 'clamav' ? new ClamAvScanner : new SignatureScanner);
         $this->app->scoped(TenantContext::class);
         $this->app->bind(DeviceValueStore::class, EloquentDeviceValueStore::class);
 
@@ -134,6 +140,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DeviceModel::class, DeviceModelPolicy::class);
         Gate::policy(Device::class, DevicePolicy::class);
         Gate::policy(LabelBatch::class, LabelBatchPolicy::class);
+        Gate::policy(Document::class, DocumentPolicy::class);
         Gate::policy(ModelVariant::class, ModelVariantPolicy::class);
         Gate::policy(ModelRevision::class, ModelRevisionPolicy::class);
         Gate::policy(ModelDocument::class, ModelDocumentPolicy::class);

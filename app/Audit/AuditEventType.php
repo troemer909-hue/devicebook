@@ -47,6 +47,9 @@ enum AuditEventType: string
     case SupportAccessStarted = 'support.access_started';
     case SupportAccessEnded = 'support.access_ended';
     case DocumentDownloaded = 'document.downloaded';
+    case DocumentUploaded = 'document.uploaded';
+    case DocumentUpdated = 'document.updated';
+    case DocumentBlocked = 'document.blocked';
     case ExportCreated = 'export.created';
     case StatusChanged = 'status.changed';
     case Locked = 'record.locked';

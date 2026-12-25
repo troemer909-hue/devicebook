@@ -56,7 +56,8 @@ class OrganizationListTest extends TestCase
     {
         $r = $this->as($this->a, SystemRole::TenantAdmin)->getJson('/api/v1/organizations')->assertOk();
         $this->assertSame(['a1', 'a2'], collect($r->json('data'))->pluck('name')->all());
-        $this->assertStringNotContainsString('b1', $r->getContent());
+        $this->assertNotContains('b1', collect($r->json('data'))->pluck('name')->all());
+        $this->assertStringNotContainsString($this->org['b1']->id, $r->getContent());
 
         $r = $this->as($this->a, SystemRole::Technician, ['a2'])->getJson('/api/v1/organizations')->assertOk();
         $this->assertSame(['a2'], collect($r->json('data'))->pluck('name')->all(), 'Techniker sieht nur zugewiesene Kunden');

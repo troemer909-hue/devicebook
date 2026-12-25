@@ -102,7 +102,15 @@
     "mfaSubmit": "Bestätigen",
     "mfaFail": "Der Code ist ungültig.",
     "tooMany": "Zu viele Versuche. Bitte warten Sie einen Moment.",
-    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es später erneut."
+    "genericError": "Das hat nicht geklappt. Bitte versuchen Sie es später erneut.",
+    "mfaSetupTitle": "Zweiten Faktor einrichten",
+    "mfaSetupText": "Ihre Rolle verlangt einen zweiten Faktor. Scannen Sie den QR-Code mit einer Authenticator-App und geben Sie den angezeigten Code ein.",
+    "mfaSecret": "Schlüssel zur manuellen Eingabe",
+    "mfaSetupSubmit": "Bestätigen und aktivieren",
+    "mfaRecoveryHint": "Sie können auch einen Wiederherstellungscode eingeben.",
+    "recoveryTitle": "Wiederherstellungscodes",
+    "recoveryText": "Bewahren Sie diese Codes sicher auf. Jeder Code funktioniert genau einmal, falls Sie keinen Zugriff auf Ihre App haben. Sie werden nur jetzt angezeigt.",
+    "recoveryDone": "Ich habe die Codes gesichert"
   },
   "errors": {
     "forbiddenTitle": "Kein Zugriff",

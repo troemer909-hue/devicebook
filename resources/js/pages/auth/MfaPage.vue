@@ -34,7 +34,7 @@ async function submit() {
     <form novalidate class="flex flex-col gap-4" @submit.prevent="submit">
         <h1 class="m-0 text-2xl font-bold tracking-tight">{{ t('auth.mfaTitle') }}</h1>
         <p class="m-0 text-[var(--muted)]">{{ t('auth.mfaText') }}</p>
-        <UiInput v-model="code" :label="t('auth.mfaCode')" required :error="error" />
+        <UiInput v-model="code" :label="t('auth.mfaCode')" :hint="t('auth.mfaRecoveryHint')" required :error="error" />
         <UiButton type="submit" variant="primary" :loading="loading" :disabled="!code">{{ t('auth.mfaSubmit') }}</UiButton>
     </form>
 </template>

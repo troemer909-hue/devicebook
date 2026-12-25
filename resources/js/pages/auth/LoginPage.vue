@@ -22,8 +22,8 @@ async function submit() {
     loading.value = true;
     try {
         const result = await auth.login(email.value, password.value);
-        if (result === 'mfa') {
-            await router.push({ name: 'login-mfa', query: route.query.redirect ? { redirect: String(route.query.redirect) } : undefined });
+        if (result === 'mfa' || result === 'mfa-setup') {
+            await router.push({ name: result === 'mfa' ? 'login-mfa' : 'login-mfa-setup', query: route.query.redirect ? { redirect: String(route.query.redirect) } : undefined });
         } else {
             await router.push(typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : { name: 'dashboard' });
         }

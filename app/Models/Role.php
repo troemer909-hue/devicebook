@@ -16,11 +16,11 @@ class Role extends Model
 {
     use BelongsToTenantOrGlobal, HasUuids;
 
-    protected $fillable = ['tenant_id', 'key', 'name', 'is_system'];
+    protected $fillable = ['tenant_id', 'key', 'name', 'is_system', 'requires_mfa'];
 
     protected function casts(): array
     {
-        return ['is_system' => 'boolean'];
+        return ['is_system' => 'boolean', 'requires_mfa' => 'boolean'];
     }
 
     public function tenant(): BelongsTo

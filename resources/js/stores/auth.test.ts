@@ -4,7 +4,7 @@ import { useAuthStore, type SessionUser } from './auth';
 
 const user: SessionUser = {
     id: '1', name: 'Test', email: 'a@example.test', locale: 'en', tenant: null, organization_scope: 'all',
-    organization_ids: null, is_platform_admin: false, permissions: ['users.view'], support_access: null,
+    organization_ids: null, is_platform_admin: false, permissions: ['users.view'], mfa_enabled: false, mfa_required: false, support_access: null,
 };
 
 function respond(status: number, body: unknown) {

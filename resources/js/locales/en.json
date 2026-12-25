@@ -102,7 +102,15 @@
     "mfaSubmit": "Confirm",
     "mfaFail": "The code is invalid.",
     "tooMany": "Too many attempts. Please wait a moment.",
-    "genericError": "That did not work. Please try again later."
+    "genericError": "That did not work. Please try again later.",
+    "mfaSetupTitle": "Set up the second factor",
+    "mfaSetupText": "Your role requires a second factor. Scan the QR code with an authenticator app and enter the code it shows.",
+    "mfaSecret": "Key for manual entry",
+    "mfaSetupSubmit": "Confirm and activate",
+    "mfaRecoveryHint": "You can also enter a recovery code.",
+    "recoveryTitle": "Recovery codes",
+    "recoveryText": "Keep these codes safe. Each code works exactly once if you cannot use your app. They are shown only now.",
+    "recoveryDone": "I have saved the codes"
   },
   "errors": {
     "forbiddenTitle": "No access",

@@ -7,6 +7,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -18,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        // Der Mandantenkontext muss vor der Routenmodell-Bindung stehen, sonst scheitert jede {parameter}-Route.
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: SetTenantContext::class);
         $middleware->api(append: [SetRequestLocale::class]);
         $middleware->alias(['access' => DeclareAccess::class,
             'tenant.context' => SetTenantContext::class]);

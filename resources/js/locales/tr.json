@@ -102,7 +102,15 @@
     "mfaSubmit": "Onayla",
     "mfaFail": "Kod geçersiz.",
     "tooMany": "Çok fazla deneme. Lütfen biraz bekleyin.",
-    "genericError": "Bu işlem başarısız oldu. Lütfen daha sonra tekrar deneyin."
+    "genericError": "Bu işlem başarısız oldu. Lütfen daha sonra tekrar deneyin.",
+    "mfaSetupTitle": "İkinci faktörü kur",
+    "mfaSetupText": "Rolünüz ikinci faktör gerektiriyor. QR kodunu bir kimlik doğrulama uygulamasıyla tarayın ve görünen kodu girin.",
+    "mfaSecret": "Elle giriş için anahtar",
+    "mfaSetupSubmit": "Onayla ve etkinleştir",
+    "mfaRecoveryHint": "Bir kurtarma kodu da girebilirsiniz.",
+    "recoveryTitle": "Kurtarma kodları",
+    "recoveryText": "Bu kodları güvenli saklayın. Uygulamanıza erişemezseniz her kod yalnızca bir kez çalışır. Yalnızca şimdi gösterilir.",
+    "recoveryDone": "Kodları kaydettim"
   },
   "errors": {
     "forbiddenTitle": "Erişim yok",

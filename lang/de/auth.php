@@ -22,4 +22,9 @@ return [
             'expire' => 'Der Link ist :minutes Minuten gültig.',
         ],
     ],
+    'mfa_invalid' => 'Der Code ist ungültig oder abgelaufen.',
+    'mfa_session_required' => 'Bitte melden Sie sich zuerst mit Ihrem Passwort an.',
+    'mfa_already_enabled' => 'Der zweite Faktor ist bereits aktiv.',
+    'mfa_confirm_failed' => 'Die Bestätigung war nicht erfolgreich.',
+    'mfa_required_by_role' => 'Ihre Rolle verlangt den zweiten Faktor. Er kann nicht ausgeschaltet werden.',
 ];

@@ -25,14 +25,14 @@ class RoleManager
     public function __construct(private readonly PermissionRegistry $registry, private readonly TenantContext $context, private readonly AuditLogger $audit) {}
 
     /** @param  string[]  $permissionKeys */
-    public function create(User $actor, string $name, array $permissionKeys): Role
+    public function create(User $actor, string $name, array $permissionKeys, bool $requiresMfa = false): Role
     {
         $name = trim($name);
         $this->assertNameFree($name);
         $keys = $this->validatedKeys($actor, $permissionKeys);
 
-        return DB::transaction(function () use ($name, $keys, $actor) {
-            $role = Role::create(['name' => $name, 'is_system' => false]);
+        return DB::transaction(function () use ($name, $keys, $actor, $requiresMfa) {
+            $role = Role::create(['name' => $name, 'is_system' => false, 'requires_mfa' => $requiresMfa]);
             $role->permissions()->sync($keys);
             $this->audit->record(AuditEventType::RoleCreated, $role, ['name' => $name, 'permissions' => $keys], $actor);
 
@@ -41,12 +41,15 @@ class RoleManager
     }
 
     /** @param  string[]|null  $permissionKeys */
-    public function update(User $actor, Role $role, ?string $name, ?array $permissionKeys): Role
+    public function update(User $actor, Role $role, ?string $name, ?array $permissionKeys, ?bool $requiresMfa = null): Role
     {
         $this->assertCustom($role);
         if ($name !== null && trim($name) !== $role->name) {
             $this->assertNameFree(trim($name), $role);
             $role->update(['name' => trim($name)]);
+        }
+        if ($requiresMfa !== null) {
+            $role->update(['requires_mfa' => $requiresMfa]);
         }
         if ($permissionKeys !== null) {
             $role->permissions()->sync($this->validatedKeys($actor, $permissionKeys));

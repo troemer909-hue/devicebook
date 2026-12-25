@@ -107,4 +107,30 @@ describe('Anmeldeseiten', () => {
         expect(w.text()).toContain('Dieser Link ist unvollständig');
         expect(w.find('form').exists()).toBe(false);
     });
+
+    it('Pflicht zum zweiten Faktor: Einrichtung mit QR-Code, Bestätigung und einmalige Anzeige der Wiederherstellungscodes', async () => {
+        const user = { id: '1', name: 'T', email: 'a@example.test', locale: 'de', tenant: null, organization_scope: 'all', organization_ids: null, is_platform_admin: false, mfa_enabled: true, mfa_required: true, permissions: [], support_access: null };
+        const f = stub((url) => {
+            if (url === '/api/v1/me') return { status: 401, body: {} };
+            if (url === '/api/v1/auth/login') return { status: 200, body: { mfa_setup_required: true } };
+            if (url === '/api/v1/auth/mfa/setup') return { status: 200, body: { secret: 'ABCDEF', otpauth_uri: 'otpauth://totp/x', qr_svg: '<svg data-qr="1"></svg>' } };
+            if (url === '/api/v1/auth/mfa/confirm') return { status: 200, body: { recovery_codes: ['aaaaa-bbbbb', 'ccccc-ddddd'], user } };
+            return { status: 200, body: {} };
+        });
+        const { w, router } = await mountAt('/login');
+        await w.find('input[type=email]').setValue('a@example.test');
+        await w.find('input[type=password]').setValue('pw');
+        await w.find('form').trigger('submit');
+        await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('login-mfa-setup'));
+        await vi.waitFor(() => expect(w.find('[data-test=qr] svg').exists()).toBe(true));
+        expect(w.find('[data-test=secret]').text()).toBe('ABCDEF');
+        await w.find('input').setValue('123 456');
+        await w.find('form').trigger('submit');
+        await vi.waitFor(() => expect(w.find('[data-test=recovery-codes]').exists()).toBe(true));
+        expect(w.findAll('[data-test=recovery-codes] li').map((l) => l.text())).toEqual(['aaaaa-bbbbb', 'ccccc-ddddd']);
+        const confirm = f.mock.calls.find((c) => c[0] === '/api/v1/auth/mfa/confirm')!;
+        expect(JSON.parse(String((confirm[1] as RequestInit).body))).toEqual({ code: '123456' });
+        await w.findAll('button').find((b) => b.text().includes('gesichert'))!.trigger('click');
+        await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('dashboard'));
+    });
 });

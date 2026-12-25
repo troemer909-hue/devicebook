@@ -8,6 +8,7 @@ const placeholder = () => import('../pages/ComingSoonPage.vue');
 
 export const routes: RouteRecordRaw[] = [
     { path: '/login', name: 'login', component: () => import('../pages/auth/LoginPage.vue'), meta: { ...auth, guestOnly: true } },
+    { path: '/login/mfa-einrichtung', name: 'login-mfa-setup', component: () => import('../pages/auth/MfaSetupPage.vue'), meta: { ...auth, requiresMfaPending: true, mfaSetupPage: true } },
     { path: '/login/mfa', name: 'login-mfa', component: () => import('../pages/auth/MfaPage.vue'), meta: { ...auth, requiresMfaPending: true } },
     { path: '/passwort-vergessen', name: 'forgot-password', component: () => import('../pages/auth/ForgotPasswordPage.vue'), meta: { ...auth, guestOnly: true } },
     // Ziel der Links in den E-Mails (Zurücksetzen und Einladung, ?invitation=1)

@@ -100,6 +100,62 @@ class IsolationSuiteTest extends TestCase
         $this->assertNotEmpty($leak, 'Undichte Route wurde nicht erkannt');
     }
 
+    /** Probe aller Routen mit Pfadparametern: fremder Mandant und fremder Kunde dürfen nichts erreichen. */
+    public function test_probe_routen_verweigern_fremden_mandanten_und_kunden(): void
+    {
+        app(PermissionSync::class)->handle();
+        $this->actingAsSystem();
+        $a = Tenant::factory()->create();
+        $b = Tenant::factory()->create();
+        $a1 = Organization::factory()->create(['tenant_id' => $a->id, 'name' => 'Alpha-Kunde']);
+        $a2 = Organization::factory()->create(['tenant_id' => $a->id, 'name' => 'Beta-Kunde']);
+
+        $mk = function (Tenant $t, SystemRole $role, ?Organization $org) {
+            $u = User::factory()->create(['tenant_id' => $t->id, 'organization_scope' => $org ? OrganizationScope::Assigned : OrganizationScope::All]);
+            if ($org) {
+                UserOrganization::create(['user_id' => $u->id, 'organization_id' => $org->id]);
+            }
+            $u->roles()->attach(Role::query()->where('key', $role->value)->firstOrFail()->id);
+
+            return $u->fresh();
+        };
+        $attackers = ['Mandant B' => $mk($b, SystemRole::TenantAdmin, null), 'Kunde A2' => $mk($a, SystemRole::CustomerAdmin, $a2)];
+        $owner = $mk($a, SystemRole::TenantAdmin, null);
+
+        $probeKeys = array_keys(array_filter(IsolationCatalog::entries(), fn ($e) => $e['type'] === 'probe'));
+        $this->assertNotEmpty($probeKeys);
+        $violations = [];
+        $call = fn (User $u) => function (string $method, string $uri) use ($u) {
+            $this->flushSession();
+            $this->app['auth']->forgetGuards();
+            $this->context()->clear();
+            $this->context()->leaveSystem();
+
+            return $this->actingAs($u, 'web')->json($method, $uri);
+        };
+
+        foreach ($probeKeys as $key) {
+            [$method, $uri] = explode(' ', $key, 2);
+            $route = collect(Route::getRoutes()->getRoutes())->first(fn ($r) => $r->uri() === $uri && in_array($method, $r->methods(), true));
+            $this->assertNotNull($route, $key);
+            $this->actingAsSystem();
+            $ids = [];
+            $markers = [];
+            foreach ($route->parameterNames() as $param) {
+                $made = IsolationFixtures::creators()[$param]($a, $a1);
+                $ids[$param] = $made['id'];
+                $markers[] = $made['marker'];
+            }
+            foreach ($attackers as $label => $attacker) {
+                $violations = array_merge($violations, IsolationProbe::violations($route, $method, $ids, $markers, $call($attacker), $label));
+            }
+            // Gegenprobe: der berechtigte Eigentümer erreicht die Route (die Probe scheitert also nicht an einem falschen Aufruf)
+            $ok = $call($owner)($method, '/'.str_replace(array_map(fn ($n) => '{'.$n.'}', array_keys($ids)), array_values($ids), $uri));
+            $this->assertContains($ok->getStatusCode(), [200, 201, 202, 204], "$key: Eigentümer erreicht die Route nicht ({$ok->getStatusCode()}) ".substr((string) $ok->getContent(), 0, 600));
+        }
+        $this->assertSame([], $violations, implode("\n", $violations));
+    }
+
     /** @return array{Tenant, Organization, Organization, Tenant, User, User} */
     private function seed2(): array
     {

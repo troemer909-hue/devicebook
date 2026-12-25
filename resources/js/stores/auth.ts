@@ -11,17 +11,22 @@ export interface SessionUser {
     organization_scope: 'all' | 'assigned';
     organization_ids: string[] | null;
     is_platform_admin: boolean;
+    mfa_enabled: boolean;
+    mfa_required: boolean;
     permissions: string[];
     support_access: { until: string; reason?: string } | null;
 }
 
 type UserEnvelope = { data: SessionUser };
 
+export interface MfaSetupData { secret: string; otpauth_uri: string; qr_svg: string }
+
 export const useAuthStore = defineStore('auth', {
     state: () => ({
         user: null as SessionUser | null,
         ready: false,
         mfaPending: false,
+        mfaSetup: false,
     }),
     getters: {
         isAuthenticated: (s) => s.user !== null,
@@ -46,22 +51,38 @@ export const useAuthStore = defineStore('auth', {
                 this.ready = true;
             }
         },
-        /** @returns 'ok' oder 'mfa', wenn ein zweiter Faktor verlangt wird */
-        async login(email: string, password: string): Promise<'ok' | 'mfa'> {
-            const res = await api<UserEnvelope & { mfa_required?: boolean }>('POST', '/api/v1/auth/login', { email, password });
-            if (res.mfa_required) {
+        /** @returns 'ok', 'mfa' (Code erforderlich) oder 'mfa-setup' (Rolle verlangt den zweiten Faktor, er ist noch nicht eingerichtet) */
+        async login(email: string, password: string): Promise<'ok' | 'mfa' | 'mfa-setup'> {
+            const res = await api<UserEnvelope & { mfa_required?: boolean; mfa_setup_required?: boolean }>('POST', '/api/v1/auth/login', { email, password });
+            if (res.mfa_required || res.mfa_setup_required) {
                 this.mfaPending = true;
-                return 'mfa';
+                this.mfaSetup = !!res.mfa_setup_required;
+                return res.mfa_setup_required ? 'mfa-setup' : 'mfa';
             }
             this.mfaPending = false;
+            this.mfaSetup = false;
             this.applyUser(res.data);
             return 'ok';
         },
-        /** Zweiter Faktor (Vertrag mit DB-014: POST /api/v1/auth/mfa/verify {code}). */
+        /** Zweiter Faktor: Code aus der App oder Wiederherstellungscode. */
         async verifyMfa(code: string): Promise<void> {
             const res = await api<UserEnvelope>('POST', '/api/v1/auth/mfa/verify', { code });
             this.mfaPending = false;
             this.applyUser(res.data);
+        },
+        /** Einrichtung beginnen (Secret, otpauth-URI und QR-Code als SVG). */
+        async startMfaSetup(): Promise<MfaSetupData> {
+            return api<MfaSetupData>('POST', '/api/v1/auth/mfa/setup');
+        },
+        /** Einrichtung bestätigen. Bei einer angefangenen Anmeldung ist der Benutzer danach angemeldet. */
+        async confirmMfaSetup(code: string): Promise<string[]> {
+            const res = await api<{ recovery_codes: string[]; user?: SessionUser }>('POST', '/api/v1/auth/mfa/confirm', { code });
+            if (res.user) {
+                this.mfaPending = false;
+                this.mfaSetup = false;
+                this.applyUser(res.user);
+            }
+            return res.recovery_codes;
         },
         async logout(): Promise<void> {
             try {
@@ -69,6 +90,7 @@ export const useAuthStore = defineStore('auth', {
             } finally {
                 this.applyUser(null);
                 this.mfaPending = false;
+                this.mfaSetup = false;
             }
         },
         /** Sitzung serverseitig beendet (401 bei einem Aufruf). */

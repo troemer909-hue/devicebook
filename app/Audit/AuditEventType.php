@@ -17,6 +17,12 @@ enum AuditEventType: string
     case RoleDeleted = 'role.deleted';
     case RoleAssigned = 'role.assigned';
     case RoleRevoked = 'role.revoked';
+    case MfaEnabled = 'mfa.enabled';
+    case MfaDisabled = 'mfa.disabled';
+    case MfaReset = 'mfa.reset';
+    case MfaFailed = 'mfa.failed';
+    case MfaRecoveryUsed = 'mfa.recovery_used';
+    case MfaRecoveryRegenerated = 'mfa.recovery_regenerated';
     case SupportAccessStarted = 'support.access_started';
     case SupportAccessEnded = 'support.access_ended';
     case DocumentDownloaded = 'document.downloaded';

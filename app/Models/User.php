@@ -74,6 +74,15 @@ class User extends Authenticatable
         ));
     }
 
+    /** Verlangt mindestens eine Rolle des Benutzers den zweiten Faktor? */
+    public function requiresMfa(): bool
+    {
+        return Role::query()
+            ->whereIn('roles.id', UserRole::query()->where('user_id', $this->getKey())->select('role_id'))
+            ->where('requires_mfa', true)
+            ->exists();
+    }
+
     public function hasPermission(string $key): bool
     {
         return in_array($key, $this->permissionKeys(), true);

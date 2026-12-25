@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,9 +16,15 @@ Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->middleware(['access:public', 'throttle:login']);
         Route::post('/password/forgot', [AuthController::class, 'forgotPassword'])->middleware(['access:public', 'throttle:password-reset']);
+        // Zweiter Faktor während der angefangenen Anmeldung (Sitzung merkt sich den Benutzer, er ist noch nicht angemeldet)
+        Route::post('/mfa/verify', [MfaController::class, 'verify'])->middleware(['access:public', 'throttle:mfa']);
+        Route::post('/mfa/setup', [MfaController::class, 'setup'])->middleware(['access:public', 'throttle:mfa']);
+        Route::post('/mfa/confirm', [MfaController::class, 'confirm'])->middleware(['access:public', 'throttle:mfa']);
         Route::post('/password/reset', [AuthController::class, 'resetPassword'])->middleware(['access:public', 'throttle:password-reset']);
 
         Route::middleware(['auth:sanctum', 'tenant.context', 'access:authenticated'])->group(function () {
+            Route::post('/mfa/recovery-codes', [MfaController::class, 'regenerateRecoveryCodes'])->middleware('throttle:mfa');
+            Route::delete('/mfa', [MfaController::class, 'disable']);
             Route::post('/logout', [AuthController::class, 'logout']);
             Route::post('/password/change', [AuthController::class, 'changePassword']);
         });
@@ -27,6 +34,7 @@ Route::prefix('v1')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::get('/audit-events', [AuditEventController::class, 'index'])->middleware('can:audit.view');
         Route::get('/audit-events/export', [AuditEventController::class, 'export'])->middleware('can:audit.view');
+        Route::delete('/users/{user}/mfa', [MfaController::class, 'reset'])->middleware('can:users.manage');
         Route::get('/organizations', [OrganizationController::class, 'index'])->middleware('can:organizations.view');
     });
 });

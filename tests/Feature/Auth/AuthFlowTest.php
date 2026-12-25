@@ -21,20 +21,18 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
 use Tests\Concerns\InteractsWithTenancy;
+use Tests\Concerns\SimulatesSpaBrowser;
 use Tests\TestCase;
 
 class AuthFlowTest extends TestCase
 {
-    use InteractsWithTenancy, RefreshDatabase;
+    use InteractsWithTenancy, RefreshDatabase, SimulatesSpaBrowser;
 
     private const PW = UserFactory::PASSWORD;
 
     private Tenant $tenant;
 
     private User $user;
-
-    /** @var array<string,string> Cookies der "Browser"-Sitzung */
-    private array $cookies = [];
 
     protected function setUp(): void
     {
@@ -46,27 +44,6 @@ class AuthFlowTest extends TestCase
         $this->user = User::factory()->create(['tenant_id' => $this->tenant->id, 'email' => 'anna@example.test']);
         $this->context()->leaveSystem();
         $this->context()->clear();
-    }
-
-    /** Simuliert die SPA: Cookies werden zwischen Anfragen mitgeführt. */
-    private function call_api(string $method, string $uri, array $data = [])
-    {
-        $this->app['auth']->forgetGuards();
-        $this->app['session']->forgetDrivers();
-        $this->app->forgetInstance('session.store'); // wie ein neuer Browser-Request: nur Cookie, kein Speicher im Prozess
-        $this->context()->clear();
-        // Der Test-Client sendet Cookies bei JSON-Anfragen nur mit withCredentials().
-        $request = $this->withHeaders(['Referer' => 'http://localhost', 'Origin' => 'http://localhost'])->withCredentials();
-        foreach ($this->cookies as $name => $value) {
-            $request = $request->withCookie($name, $value);
-        }
-        $response = $request->json($method, $uri, $data);
-        $sessionCookie = $response->getCookie(config('session.cookie'));
-        if ($sessionCookie !== null) {
-            $this->cookies[config('session.cookie')] = $sessionCookie->getValue(); // entschlüsselt
-        }
-
-        return $response;
     }
 
     private function login(string $email = 'anna@example.test', string $password = self::PW)

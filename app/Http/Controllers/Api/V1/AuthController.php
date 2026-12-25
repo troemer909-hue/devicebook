@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Auth\AttemptLogin;
 use App\Actions\Auth\ChangePassword;
+use App\Actions\Auth\LoginOutcome;
 use App\Actions\Auth\ResetUserPassword;
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
@@ -22,14 +23,18 @@ class AuthController extends Controller
 {
     public function login(LoginRequest $request, AttemptLogin $attempt): JsonResponse
     {
-        $user = $attempt->handle($request->string('email'), $request->string('password'));
+        $outcome = $attempt->attempt($request->string('email'), $request->string('password'));
 
-        if ($user === null) {
+        if ($outcome->status === LoginOutcome::FAILED) {
             return response()->json(['message' => __('auth.failed')], 422);
         }
         $request->session()->regenerate();
 
-        return (new UserResource($user))->response();
+        return match ($outcome->status) {
+            LoginOutcome::MFA_REQUIRED => response()->json(['mfa_required' => true]),
+            LoginOutcome::MFA_SETUP_REQUIRED => response()->json(['mfa_setup_required' => true]),
+            default => (new UserResource($outcome->user))->response(),
+        };
     }
 
     public function logout(Request $request, AuditLogger $audit): JsonResponse

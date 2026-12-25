@@ -23,3 +23,11 @@ Die Middleware `tenant.context` setzt den Kontext aus dem Benutzer: Mandant, und
 
 ## Tests
 Die Auth-Tests laufen mit dem Datenbank-Sitzungstreiber. Der Test-Client sendet Cookies bei JSON-Anfragen nur mit `withCredentials()`.
+
+## Zweiter Faktor (DB-014)
+- **TOTP** nach RFC 6238 (SHA-1, 6 Stellen, 30 s, Toleranz ±1 Schritt), eigene Implementierung `App\Auth\Mfa\Totp` (Testvektoren aus dem RFC). Jeder Code ist nur einmal nutzbar (`last_used_step`, bedingtes Update). Das Geheimnis liegt verschlüsselt (`encrypted`-Cast, App-Schlüssel).
+- **Wiederherstellungscodes:** 10 Stück, einmalig im Klartext angezeigt, gespeichert als HMAC-SHA256 (mit App-Schlüssel); jeder Code gilt einmal; Neuerzeugen macht die alten ungültig.
+- **Pflicht je Rolle:** Spalte `roles.requires_mfa`. Standard (`config/security.php`, `mfa.required_roles`): Systemadministrator, Mandantenadministrator, Kundenadministrator, Serviceleiter, Techniker, externer Prüfer. Mandanteneigene Rollen setzen das Merkmal selbst (`RoleManager`). Ohne eingerichteten zweiten Faktor wird nicht angemeldet; die Anmeldung führt in die Einrichtung.
+- **Ablauf:** Passwort richtig → Sitzung merkt sich den Benutzer (`PendingLogin`, 10 Minuten, Benutzer ist NICHT angemeldet) → `POST /auth/mfa/verify` (bzw. `/mfa/setup` und `/mfa/confirm` bei Pflicht ohne Einrichtung) → erst dann `Auth::login`. Fehlversuche zählen für die Kontosperre; nach 5 Fehlversuchen wird die angefangene Anmeldung verworfen. Ratenbegrenzung `throttle:mfa`.
+- **Verwaltung:** `POST /auth/mfa/recovery-codes` und `DELETE /auth/mfa` (beide mit Passwort; Ausschalten nur ohne Rollenpflicht); Zurücksetzen durch Administratoren mit `users.manage`: `DELETE /users/{user}/mfa` (Policy, protokolliert als `mfa.reset`).
+- **Grenze:** Besteht eine Sitzung bereits, wenn eine Rolle nachträglich MFA verlangt, greift die Pflicht erst bei der nächsten Anmeldung.

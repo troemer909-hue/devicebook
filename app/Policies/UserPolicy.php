@@ -26,6 +26,9 @@ class UserPolicy extends BasePolicy
             return false;
         }
 
-        return array_diff($model->assignedOrganizationIds(), $user->contextOrganizationIds()) === [];
+        $assigned = $model->assignedOrganizationIds();
+
+        // Ohne Kundenzuordnung verwaltbar nur mit Zugriff auf alle Kunden (siehe oben)
+        return $assigned !== [] && array_diff($assigned, $user->contextOrganizationIds()) === [];
     }
 }

@@ -7,6 +7,9 @@
 - **Shell** `layouts/AppShell.vue`: Menü, Sprachwahl, Hell/Dunkel, Abmelden, Kundenumschalter (nur mit `organizations.view` und mehr als einem Kunden; reine Ansichtsauswahl, der Server begrenzt den Zugriff), Hinweisleiste „Support-Zugriff aktiv“ (Feld `support_access` aus `/api/v1/me`, bis zum Support-Zugriff `null`).
 - **Links aus E-Mails:** `/reset-password?token=…&email=…` (Zurücksetzen) und mit `&invitation=1` (Einladung annehmen).
 
-## Offene Verträge
-- **Zweiter Faktor:** Die Seite erwartet von `POST /api/v1/auth/login` die Antwort `{ "mfa_required": true }` und sendet den Code an `POST /api/v1/auth/mfa/verify {code}`. Beides liefert erst DB-014; bis dahin ist die Seite nur durch Tests mit simulierter API belegt.
+## Zweiter Faktor (DB-014)
+`POST /api/v1/auth/login` antwortet mit `{mfa_required: true}` (Code erforderlich → `/login/mfa`) oder `{mfa_setup_required: true}` (Rolle verlangt MFA, noch nicht eingerichtet → `/login/mfa-einrichtung`). Der Benutzer ist in beiden Fällen noch nicht angemeldet. Die Seite für die Einrichtung zeigt QR-Code und Schlüssel, bestätigt den Code und zeigt die Wiederherstellungscodes einmalig.
+
+## Offen
 - **Support-Zugriff:** `support_access` ist noch immer `null` (Konzept 5.3).
+- Eine Seite zum freiwilligen Ein- und Ausschalten sowie Erneuern der Wiederherstellungscodes (API vorhanden) folgt mit dem Benutzerprofil.

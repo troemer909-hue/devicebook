@@ -22,4 +22,9 @@ return [
             'expire' => 'Bağlantı :minutes dakika geçerlidir.',
         ],
     ],
+    'mfa_invalid' => 'Kod geçersiz veya süresi dolmuş.',
+    'mfa_session_required' => 'Lütfen önce parolanızla oturum açın.',
+    'mfa_already_enabled' => 'İkinci faktör zaten etkin.',
+    'mfa_confirm_failed' => 'Doğrulama başarısız oldu.',
+    'mfa_required_by_role' => 'Rolünüz ikinci faktörü gerektiriyor. Kapatılamaz.',
 ];

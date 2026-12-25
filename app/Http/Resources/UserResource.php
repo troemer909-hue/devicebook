@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Auth\Mfa\MfaService;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -20,6 +21,8 @@ class UserResource extends JsonResource
             'organization_scope' => $this->organization_scope->value,
             'organization_ids' => $this->organization_scope->value === 'all' ? null : $this->assignedOrganizationIds(),
             'is_platform_admin' => $this->is_platform_admin,
+            'mfa_enabled' => app(MfaService::class)->isEnabled($this->resource),
+            'mfa_required' => $this->requiresMfa(),
             'permissions' => $this->permissionKeys(),
             'support_access' => null, // folgt mit dem Support-Zugriff (Konzept 5.3)
         ];

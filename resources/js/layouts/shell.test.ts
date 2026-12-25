@@ -9,7 +9,7 @@ import App from '../App.vue';
 
 const base: SessionUser = {
     id: '1', name: 'Test', email: 'a@example.test', locale: 'de', tenant: { id: 't', name: 'T' }, organization_scope: 'all',
-    organization_ids: null, is_platform_admin: false, permissions: [], support_access: null,
+    organization_ids: null, is_platform_admin: false, mfa_enabled: false, mfa_required: false, permissions: [], support_access: null,
 };
 
 function mockApi(user: SessionUser | null, orgs: { id: string; name: string; type: string }[] = []) {

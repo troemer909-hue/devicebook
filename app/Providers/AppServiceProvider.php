@@ -58,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
         Auth::provider('tenant-eloquent', fn ($app, array $config) => new TenantAwareUserProvider($app['hash'], $config['model']));
 
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(10)->by(mb_strtolower((string) $request->input('email')).'|'.$request->ip()));
+        RateLimiter::for('mfa', fn (Request $request) => Limit::perMinute(10)->by(($request->hasSession() ? $request->session()->getId() : '').'|'.$request->ip()));
         RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
     }
 }

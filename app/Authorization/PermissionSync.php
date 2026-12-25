@@ -28,6 +28,7 @@ class PermissionSync
                 $role = Role::query()->firstOrCreate(['key' => $case->value], ['is_system' => true, 'tenant_id' => null]);
                 // Standardrollen spiegeln den Code exakt (sie sind schreibgeschützt)
                 $role->permissions()->sync($this->registry->defaultsFor($case));
+                $role->forceFill(['requires_mfa' => in_array($case->value, (array) config('security.mfa.required_roles'), true)])->save();
             }
 
             return ['permissions' => count($this->registry->keys()), 'roles' => count(SystemRole::cases()), 'pruned' => $pruned];

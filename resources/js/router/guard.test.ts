@@ -11,6 +11,7 @@ function auth(over: Partial<GuardAuth> = {}, permissions: string[] = []): GuardA
         ready: true,
         isAuthenticated: false,
         mfaPending: false,
+        mfaSetup: false,
         fetchMe: vi.fn(async () => undefined),
         can: (p: string) => permissions.includes(p),
         ...over,
@@ -44,5 +45,13 @@ describe('Routen-Wächter', () => {
         const meta = { public: true, requiresMfaPending: true };
         expect(await resolveAccess(route('/login/mfa', meta), auth())).toEqual({ name: 'login' });
         expect(await resolveAccess(route('/login/mfa', meta), auth({ mfaPending: true }))).toBe(true);
+    });
+
+    it('leitet je nach Art des zweiten Faktors auf die passende Seite', async () => {
+        const verify = { public: true, requiresMfaPending: true };
+        const setup = { public: true, requiresMfaPending: true, mfaSetupPage: true };
+        expect(await resolveAccess(route('/login/mfa', verify), auth({ mfaPending: true, mfaSetup: true }))).toEqual({ name: 'login-mfa-setup' });
+        expect(await resolveAccess(route('/login/mfa-einrichtung', setup), auth({ mfaPending: true, mfaSetup: false }))).toEqual({ name: 'login-mfa' });
+        expect(await resolveAccess(route('/login/mfa-einrichtung', setup), auth({ mfaPending: true, mfaSetup: true }))).toBe(true);
     });
 });

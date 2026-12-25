@@ -5,6 +5,7 @@ export interface GuardAuth {
     ready: boolean;
     isAuthenticated: boolean;
     mfaPending: boolean;
+    mfaSetup: boolean;
     fetchMe(): Promise<void>;
     can(permission: string): boolean;
 }
@@ -19,6 +20,8 @@ declare module 'vue-router' {
         permission?: string;
         /** Seite nur mit angefangener Anmeldung (zweiter Faktor). */
         requiresMfaPending?: boolean;
+        /** Einrichtung des zweiten Faktors (Pflicht der Rolle) statt Code-Eingabe. */
+        mfaSetupPage?: boolean;
         layout?: 'auth' | 'app';
     }
 }
@@ -27,7 +30,12 @@ declare module 'vue-router' {
 export async function resolveAccess(to: RouteLocationNormalized, auth: GuardAuth): Promise<true | RouteLocationRaw> {
     if (!auth.ready) await auth.fetchMe();
 
-    if (to.meta.requiresMfaPending && !auth.mfaPending) return { name: 'login' };
+    // Zweiter Faktor: nur mit angefangener Anmeldung, und die richtige der beiden Seiten
+    if (to.meta.requiresMfaPending) {
+        if (!auth.mfaPending) return { name: 'login' };
+        if (auth.mfaSetup && !to.meta.mfaSetupPage) return { name: 'login-mfa-setup' };
+        if (!auth.mfaSetup && to.meta.mfaSetupPage) return { name: 'login-mfa' };
+    }
 
     if (!to.meta.public && !auth.isAuthenticated) {
         return { name: 'login', query: to.fullPath !== '/' ? { redirect: to.fullPath } : undefined };

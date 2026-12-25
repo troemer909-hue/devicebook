@@ -16,6 +16,7 @@ export const routes: RouteRecordRaw[] = [
 
     { path: '/', name: 'dashboard', component: DashboardPage },
     { path: '/kunden', name: 'customers', component: () => import('../pages/customers/CustomersPage.vue'), meta: { permission: 'organizations.view' } },
+    { path: '/standorte', name: 'sites', component: () => import('../pages/sites/SitesPage.vue'), meta: { permission: 'sites.view' } },
     { path: '/benutzer', name: 'users', component: () => import('../pages/users/UsersPage.vue'), meta: { permission: 'users.view' } },
     { path: '/profil', name: 'profile', component: () => import('../pages/profile/ProfilePage.vue') },
     { path: '/protokoll', name: 'audit', component: () => import('../pages/audit/AuditPage.vue'), meta: { permission: 'audit.view' } },

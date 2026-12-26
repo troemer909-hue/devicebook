@@ -115,6 +115,13 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // KI-Übersetzung auf Anforderung (DB-095); zusätzlich nur nutzbar bei Lizenz, Freigabe und Zustimmung des Mandanten
+        'translations' => [
+            'permissions' => ['use'],
+            'roles' => [
+                'tenant_admin' => ['use'], 'service_lead' => ['use'], 'technician' => ['use'], 'customer_admin' => ['use'], 'site_manager' => ['use'], 'employee' => ['use'],
+            ],
+        ],
         // Dokumentenzentrum (DB-055): Hochladen/Fassungen/Eigenschaften = manage; Sichtbarkeit zusätzlich über content.view_internal
         'documents' => [
             'permissions' => ['view', 'manage'],

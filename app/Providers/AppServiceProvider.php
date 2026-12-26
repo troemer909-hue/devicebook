@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Ai\AnthropicProvider;
+use App\Ai\TranslationProvider;
 use App\Audit\AuditEvent;
 use App\Authorization\ArrayManifest;
 use App\Authorization\PermissionRegistry;
@@ -130,6 +132,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(TranslationProvider::class, fn () => match (config('ai.translation.provider')) {
+            default => new AnthropicProvider,
+        });
         $this->app->bind(VirusScanner::class, fn () => config('documents.scanner') === 'clamav' ? new ClamAvScanner : new SignatureScanner);
         $this->app->scoped(TenantContext::class);
         $this->app->bind(DeviceValueStore::class, EloquentDeviceValueStore::class);

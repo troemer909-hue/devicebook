@@ -45,6 +45,7 @@ use App\Http\Controllers\Api\V1\ServiceRequestController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
+use App\Http\Controllers\Api\V1\TranslationController;
 use App\Http\Controllers\Api\V1\TypeMigrationController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\WarrantyController;
@@ -148,6 +149,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
         Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
+        // KI-Übersetzung auf Anforderung (DB-095)
+        Route::post('/translations', [TranslationController::class, 'store'])->middleware('can:translations.use');
+        Route::get('/settings/ai-translation', [TranslationController::class, 'settings'])->middleware('can:settings.view');
+        Route::put('/settings/ai-translation', [TranslationController::class, 'saveSettings'])->middleware('can:settings.manage');
         // Eigene Benachrichtigungen (DB-088)
         Route::get('/notifications', [NotificationController::class, 'index'])->middleware('access:authenticated');
         Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->middleware('access:authenticated');

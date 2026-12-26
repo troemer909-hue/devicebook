@@ -2,6 +2,7 @@
 
 namespace Tests\Isolation;
 
+use Tests\Feature\Ai\TranslationTest;
 use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
@@ -185,6 +186,9 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'POST api/v1/translations' => ['type' => 'self', 'test' => TranslationTest::class.'::test_nur_auf_anforderung_mit_zwischenspeicher_und_ohne_fremde_texte'],
+            'GET api/v1/settings/ai-translation' => ['type' => 'self', 'test' => TranslationTest::class.'::test_aktivierung_braucht_lizenz_freigabe_und_zustimmung'],
+            'PUT api/v1/settings/ai-translation' => ['type' => 'self', 'test' => TranslationTest::class.'::test_aktivierung_braucht_lizenz_freigabe_und_zustimmung'],
             'GET api/v1/exports' => ['type' => 'list', 'test' => ReportCenterTest::class.'::test_verlauf_zeigt_nur_eigene_auftraege_und_mandanten_sind_getrennt'],
             'POST api/v1/exports/reports' => ['type' => 'self', 'test' => ReportCenterTest::class.'::test_auswertungen_zeigen_nur_sichtbare_daten_und_laufen_als_job'],
             'GET api/v1/notifications' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],

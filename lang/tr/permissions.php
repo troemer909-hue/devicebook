@@ -41,4 +41,5 @@ return [
     'service_work' => 'Servis taleplerini işle ve çalışmaları belgele',
     'warranties_view' => 'Garantileri görüntüle',
     'warranties_manage' => 'Garantileri yönet',
+    'translations_use' => 'YZ çevirisini kullan',
 ];

@@ -24,6 +24,8 @@ use App\Models\ServiceCounter;
 use App\Models\ServiceMessage;
 use App\Models\ServiceStatusChange;
 use App\Models\TrainingParticipant;
+use App\Models\Translation;
+use App\Models\TranslationUsage;
 use App\Models\UserNotification;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
@@ -64,6 +66,8 @@ class PolicyCoverageTest extends TestCase
         ServiceCounter::class, // interner Zähler
         UserNotification::class, // nur eigene Zeilen: jede Abfrage ist an user_id des Aufrufers gebunden
         NotificationPreference::class,
+        Translation::class, // Zugriff nur über die Quelle des Textes (Vorgang, Policy des Vorgangs)
+        TranslationUsage::class,
         NotificationLog::class,
         NotificationDigestItem::class,
         WarrantyExtension::class, // Verlängerungen, Zugriff nur über die Garantie (WarrantyPolicy)

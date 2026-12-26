@@ -41,4 +41,5 @@ return [
     'service_work' => 'Work on service requests and document work',
     'warranties_view' => 'View warranties',
     'warranties_manage' => 'Manage warranties',
+    'translations_use' => 'Use AI translation',
 ];

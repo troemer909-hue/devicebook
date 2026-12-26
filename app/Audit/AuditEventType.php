@@ -50,6 +50,9 @@ enum AuditEventType: string
     case DocumentUploaded = 'document.uploaded';
     case DocumentUpdated = 'document.updated';
     case DocumentBlocked = 'document.blocked';
+    case AiTranslationConfigured = 'ai.translation_configured';
+    case AiTranslationRequested = 'ai.translation_requested';
+    case AiTranslationFailed = 'ai.translation_failed';
     case ExportCreated = 'export.created';
     case ExportDownloaded = 'export.downloaded';
     case StatusChanged = 'status.changed';

@@ -41,4 +41,5 @@ return [
     'service_work' => 'Serviceanfragen bearbeiten und Arbeiten dokumentieren',
     'warranties_view' => 'Garantien ansehen',
     'warranties_manage' => 'Garantien verwalten',
+    'translations_use' => 'KI-Übersetzung nutzen',
 ];

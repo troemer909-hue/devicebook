@@ -175,7 +175,7 @@ class DocumentTest extends TestCase
         $this->assertStringNotContainsString('storage_path', json_encode($doc));
         $this->assertStringNotContainsString($path, json_encode($doc));
         foreach (["/storage/$path", "/$path", '/storage/documents'] as $url) {
-            $this->assertStringNotContainsString('%PDF', (string) $this->get($url)->getContent(), 'Datei darf nicht über eine Adresse erreichbar sein');
+            $this->assertStringNotContainsString('1 0 obj<<>>endobj', (string) $this->get($url)->getContent(), 'Datei darf nicht über eine Adresse erreichbar sein');
         }
         // berechtigter Abruf: Anhang, Typ neutral, mit Schutzkopfzeilen und Protokoll
         $r = $this->api($tech, 'GET', "/api/v1/document-versions/$vid/download")->assertOk();

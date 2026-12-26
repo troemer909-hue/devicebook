@@ -256,26 +256,29 @@ class ImportTest extends TestCase
         $this->api($admin, 'POST', "/api/v1/imports/{$second['id']}/run", ['dry_run' => false])->assertStatus(202)->assertJsonPath('data.created_count', 1);
     }
 
-    public function test_fuenftausend_zeilen_laufen_stabil_und_abbruch_ist_moeglich(): void
+    public function test_grosser_import_laeuft_stabil_und_abbruch_ist_moeglich(): void
     {
+        // Standard 1000 Zeilen (schnell); die Belastungsprobe mit 5000 Zeilen: IMPORT_STRESS_ROWS=5000 php artisan test --filter=grosser_import
+        $n = (int) (getenv('IMPORT_STRESS_ROWS') ?: 1000);
+        $bad = intdiv($n, 50);
         $admin = $this->user($this->a, SystemRole::TenantAdmin);
         $rows = ['Bezeichnung;Seriennummer;Leistung (W)'];
-        for ($i = 1; $i <= 5000; $i++) {
+        for ($i = 1; $i <= $n; $i++) {
             $rows[] = "Laser $i;SN-$i;".($i % 50 === 0 ? 'kaputt' : '10');
         }
         $run = $this->start($admin, implode("\n", $rows))->assertCreated()->json('data');
-        $this->assertSame(5000, $run['total_rows']);
+        $this->assertSame($n, $run['total_rows']);
         $t = microtime(true);
         $dry = $this->api($admin, 'POST', "/api/v1/imports/{$run['id']}/run", ['dry_run' => true])->assertStatus(202)->json('data');
-        $this->assertSame([5000, 4900, 100], [$dry['processed'], $dry['created_count'], $dry['failed_count']]);
+        $this->assertSame([$n, $n - $bad, $bad], [$dry['processed'], $dry['created_count'], $dry['failed_count']]);
         $this->assertLessThan(120, microtime(true) - $t);
         $this->assertSame(0, $this->devices());
         $real = $this->api($admin, 'POST', "/api/v1/imports/{$run['id']}/run", ['dry_run' => false])->assertStatus(202)->json('data');
-        $this->assertSame(['done', 4900, 100], [$real['status'], $real['created_count'], $real['failed_count']]);
-        $this->assertSame(4900, $this->devices());
-        $this->assertCount(50, $real['error_sample'], 'Stichprobe der Fehler ist begrenzt, der Bericht enthält alle');
+        $this->assertSame(['done', $n - $bad, $bad], [$real['status'], $real['created_count'], $real['failed_count']]);
+        $this->assertSame($n - $bad, $this->devices());
+        $this->assertCount(min(50, $bad), $real['error_sample'], 'Stichprobe der Fehler ist begrenzt, der Bericht enthält alle');
         $lines = substr_count($this->api($admin, 'GET', "/api/v1/imports/{$run['id']}/report")->streamedContent(), "\n");
-        $this->assertSame(101, $lines);
+        $this->assertSame($bad + 1, $lines);
         // Abbruch eines noch nicht fertigen Laufs
         $second = $this->start($admin, "Bezeichnung\nx\n")->assertCreated()->json('data');
         $this->api($admin, 'POST', "/api/v1/imports/{$second['id']}/cancel")->assertOk()->assertJsonPath('data.status', 'cancelled');

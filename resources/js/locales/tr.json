@@ -493,7 +493,8 @@
       "models": "Modeller",
       "manufacturers": "Üreticiler",
       "categories": "Kategoriler",
-      "types": "Cihaz türleri"
+      "types": "Cihaz türleri",
+      "checklists": "Kontrol listeleri"
     },
     "modelsSubtitle": "Varyantlar, revizyonlar ve üretici belgeleriyle modeller.",
     "manufacturersSubtitle": "Katalogdaki üreticiler ve markalar.",
@@ -827,5 +828,75 @@
     "doneTitle": "Cihaz devredildi",
     "doneText": "Cihaz artık “{target}” müşterisine ait.",
     "doneQr": "Lütfen yeni bir etiket basın (Etiketler, “Yeniden düzenle”). Eski QR kod devre dışı."
+  },
+  "checklists": {
+    "title": "Kontrol listeleri",
+    "subtitle": "Bakım ve muayene için sürümlü şablonlar",
+    "create": "Kontrol listesi oluştur",
+    "createTitle": "Yeni kontrol listesi",
+    "name": "Ad",
+    "kind": "Tür",
+    "deviceType": "Cihaz türü",
+    "colName": "Ad",
+    "colStatus": "Durum",
+    "colActions": "İşlemler",
+    "open": "Aç",
+    "created": "Kontrol listesi oluşturuldu.",
+    "loadFailed": "Kontrol listeleri yüklenemedi.",
+    "empty": "Henüz kontrol listesi yok",
+    "emptyText": "Bir cihaz türü için ilk kontrol listesini oluşturun.",
+    "emptyReadOnly": "Kontrol listesi yok.",
+    "kinds": {
+      "maintenance": "Bakım",
+      "inspection": "Muayene",
+      "calibration": "Kalibrasyon",
+      "other": "Diğer"
+    },
+    "status": {
+      "draft": "Taslak",
+      "approved": "Onaylandı",
+      "withdrawn": "Geri çekildi"
+    },
+    "types": {
+      "yes_no": "Evet/Hayır",
+      "text": "Metin",
+      "measurement": "Ölçüm",
+      "photo": "Fotoğraf"
+    },
+    "sources": {
+      "manufacturer": "Üretici",
+      "standard": "Standart/mevzuat",
+      "internal": "Dahili"
+    },
+    "itemLabel": "Madde adı",
+    "itemKey": "Anahtar",
+    "itemType": "Tür",
+    "unit": "Birim",
+    "nominal": "Hedef değer",
+    "min": "Asgari",
+    "max": "Azami",
+    "sourceKind": "Kaynak türü",
+    "sourceText": "Hedef değerin kaynağı",
+    "required": "Zorunlu madde",
+    "addItem": "Madde ekle",
+    "noItems": "Henüz madde yok.",
+    "preview": "Önizleme",
+    "edit": "Düzenle",
+    "approve": "Onayla",
+    "discard": "Taslağı sil",
+    "derive": "Yeni sürüm türet",
+    "withdraw": "Geri çek",
+    "approvedBy": "Onaylayan: {name}",
+    "readonly": "Bu sürüm onaylandı ve salt okunurdur. Değişiklik için yeni bir sürüm türetin.",
+    "saved": "Kaydedildi.",
+    "approved": "Sürüm onaylandı.",
+    "derived": "Yeni sürüm taslak olarak oluşturuldu.",
+    "withdrawn": "Sürüm geri çekildi.",
+    "discarded": "Taslak silindi.",
+    "yes": "Evet",
+    "no": "Hayır",
+    "target": "Hedef",
+    "source": "Kaynak",
+    "photoHint": "Fotoğraf çek veya yükle"
   }
 }

@@ -493,7 +493,8 @@
       "models": "Models",
       "manufacturers": "Manufacturers",
       "categories": "Categories",
-      "types": "Device types"
+      "types": "Device types",
+      "checklists": "Checklists"
     },
     "modelsSubtitle": "Models with variants, revisions and manufacturer documents.",
     "manufacturersSubtitle": "Manufacturers and brands in the catalogue.",
@@ -827,5 +828,75 @@
     "doneTitle": "Device handed over",
     "doneText": "The device now belongs to “{target}”.",
     "doneQr": "Please print a new label (Labels, “Reissue”). The old QR code is deactivated."
+  },
+  "checklists": {
+    "title": "Checklists",
+    "subtitle": "Versioned templates for maintenance and inspection",
+    "create": "Create checklist",
+    "createTitle": "New checklist",
+    "name": "Name",
+    "kind": "Kind",
+    "deviceType": "Device type",
+    "colName": "Name",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "open": "Open",
+    "created": "Checklist created.",
+    "loadFailed": "The checklists could not be loaded.",
+    "empty": "No checklists yet",
+    "emptyText": "Create the first checklist for a device type.",
+    "emptyReadOnly": "There are no checklists.",
+    "kinds": {
+      "maintenance": "Maintenance",
+      "inspection": "Inspection",
+      "calibration": "Calibration",
+      "other": "Other"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "withdrawn": "Withdrawn"
+    },
+    "types": {
+      "yes_no": "Yes/No",
+      "text": "Text",
+      "measurement": "Measurement",
+      "photo": "Photo"
+    },
+    "sources": {
+      "manufacturer": "Manufacturer",
+      "standard": "Standard/regulation",
+      "internal": "Internal"
+    },
+    "itemLabel": "Label",
+    "itemKey": "Key",
+    "itemType": "Type",
+    "unit": "Unit",
+    "nominal": "Target value",
+    "min": "Minimum",
+    "max": "Maximum",
+    "sourceKind": "Kind of source",
+    "sourceText": "Source of the target value",
+    "required": "Required item",
+    "addItem": "Add item",
+    "noItems": "No items yet.",
+    "preview": "Preview",
+    "edit": "Edit",
+    "approve": "Approve",
+    "discard": "Discard draft",
+    "derive": "Derive new version",
+    "withdraw": "Withdraw",
+    "approvedBy": "Approved by {name}",
+    "readonly": "This version is approved and read-only. Derive a new version to make changes.",
+    "saved": "Saved.",
+    "approved": "Version approved.",
+    "derived": "New version created as a draft.",
+    "withdrawn": "Version withdrawn.",
+    "discarded": "Draft discarded.",
+    "yes": "Yes",
+    "no": "No",
+    "target": "Target",
+    "source": "Source",
+    "photoHint": "Take or upload a photo"
   }
 }

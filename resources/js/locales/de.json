@@ -493,7 +493,8 @@
       "models": "Modelle",
       "manufacturers": "Hersteller",
       "categories": "Kategorien",
-      "types": "Gerätetypen"
+      "types": "Gerätetypen",
+      "checklists": "Checklisten"
     },
     "modelsSubtitle": "Modelle mit Varianten, Revisionen und Herstellerdokumenten.",
     "manufacturersSubtitle": "Hersteller und Marken des Katalogs.",
@@ -827,5 +828,75 @@
     "doneTitle": "Gerät übergeben",
     "doneText": "Das Gerät gehört jetzt zu „{target}“.",
     "doneQr": "Bitte ein neues Etikett drucken (Etiketten, „Neu ausstellen“). Der alte QR-Code ist deaktiviert."
+  },
+  "checklists": {
+    "title": "Checklisten",
+    "subtitle": "Versionierte Vorlagen für Wartung und Prüfung",
+    "create": "Checkliste anlegen",
+    "createTitle": "Neue Checkliste",
+    "name": "Name",
+    "kind": "Art",
+    "deviceType": "Gerätetyp",
+    "colName": "Name",
+    "colStatus": "Stand",
+    "colActions": "Aktionen",
+    "open": "Öffnen",
+    "created": "Checkliste angelegt.",
+    "loadFailed": "Die Checklisten konnten nicht geladen werden.",
+    "empty": "Noch keine Checklisten",
+    "emptyText": "Legen Sie die erste Checkliste für einen Gerätetyp an.",
+    "emptyReadOnly": "Es sind keine Checklisten vorhanden.",
+    "kinds": {
+      "maintenance": "Wartung",
+      "inspection": "Prüfung",
+      "calibration": "Kalibrierung",
+      "other": "Sonstiges"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "approved": "Freigegeben",
+      "withdrawn": "Zurückgezogen"
+    },
+    "types": {
+      "yes_no": "Ja/Nein",
+      "text": "Text",
+      "measurement": "Messwert",
+      "photo": "Foto"
+    },
+    "sources": {
+      "manufacturer": "Hersteller",
+      "standard": "Norm/Regelwerk",
+      "internal": "Intern"
+    },
+    "itemLabel": "Bezeichnung",
+    "itemKey": "Schlüssel",
+    "itemType": "Typ",
+    "unit": "Einheit",
+    "nominal": "Sollwert",
+    "min": "Mindestwert",
+    "max": "Höchstwert",
+    "sourceKind": "Art der Quelle",
+    "sourceText": "Quelle des Sollwerts",
+    "required": "Pflichtpunkt",
+    "addItem": "Punkt hinzufügen",
+    "noItems": "Noch keine Punkte.",
+    "preview": "Vorschau",
+    "edit": "Bearbeiten",
+    "approve": "Freigeben",
+    "discard": "Entwurf verwerfen",
+    "derive": "Neue Version ableiten",
+    "withdraw": "Zurückziehen",
+    "approvedBy": "Freigegeben von {name}",
+    "readonly": "Diese Version ist freigegeben und schreibgeschützt. Leiten Sie eine neue Version ab, um Änderungen vorzunehmen.",
+    "saved": "Gespeichert.",
+    "approved": "Version freigegeben.",
+    "derived": "Neue Version als Entwurf angelegt.",
+    "withdrawn": "Version zurückgezogen.",
+    "discarded": "Entwurf verworfen.",
+    "yes": "Ja",
+    "no": "Nein",
+    "target": "Soll",
+    "source": "Quelle",
+    "photoHint": "Foto aufnehmen oder hochladen"
   }
 }

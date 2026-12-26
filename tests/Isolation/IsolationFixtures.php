@@ -4,6 +4,7 @@ namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
 use App\Enums\ReleaseStatus;
+use App\Models\Appointment;
 use App\Models\Brand;
 use App\Models\Checklist;
 use App\Models\ChecklistItem;
@@ -216,6 +217,12 @@ final class IsolationFixtures
                 $a = ServiceAttachment::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'service_request_id' => $r->id, 'document_id' => $d->id]);
 
                 return ['id' => $a->id, 'marker' => $r->title];
+            },
+            'appointment' => function ($tenant, $org) {
+                $r = ServiceRequest::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => self::device($tenant, $org)->id, 'number' => random_int(1000, 99999999), 'title' => 'Fixture-Marker-'.uniqid(), 'status' => 'new', 'priority' => 'normal']);
+                $a = Appointment::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'service_request_id' => $r->id, 'device_id' => $r->device_id, 'starts_at' => '2027-03-01 09:00:00', 'ends_at' => '2027-03-01 10:00:00', 'status' => 'proposed', 'note' => 'Fixture-Marker-'.uniqid()]);
+
+                return ['id' => $a->id, 'marker' => $a->note];
             },
             'finding' => function ($tenant, $org) {
                 $t = self::inspectionTask($tenant, $org, true);
@@ -445,6 +452,9 @@ final class IsolationFixtures
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['reason' => 'Fixture-Meldung'],
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['__files' => ['file' => UploadedFile::fake()->image('probe.png', 20, 20)]],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => self::doneTaskFor($ids['serviceRequest']),
+            'POST api/v1/service-requests/{serviceRequest}/appointments' => ['starts_at' => '2027-03-02T09:00:00Z', 'ends_at' => '2027-03-02T10:00:00Z'],
+            'PATCH api/v1/appointments/{appointment}' => ['starts_at' => '2027-03-03T09:00:00Z', 'ends_at' => '2027-03-03T10:00:00Z'],
+            'POST api/v1/appointments/{appointment}/cancel' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],

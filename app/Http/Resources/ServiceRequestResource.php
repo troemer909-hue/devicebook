@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Appointment;
 use App\Models\Document;
 use App\Models\MaintenanceTask;
 use App\Models\ServiceAttachment;
@@ -38,6 +39,7 @@ class ServiceRequestResource extends JsonResource
                 'status_changes' => $this->statusChanges->map(fn ($c) => ['from' => $c->from_status, 'to' => $c->to_status, 'reason' => $c->reason, 'user_name' => $c->user_name, 'occurred_at' => $c->occurred_at?->toIso8601String()])->values(),
                 // Interne Nachrichten und Arbeitsdokumentation sehen Kundenbenutzer nie
                 'messages' => $this->messages->filter(fn ($m) => $internal || $m->visibility === 'customer')->map(fn ($m) => ['id' => $m->id, 'visibility' => $m->visibility, 'body' => $m->body, 'author_name' => $m->author_name, 'created_at' => $m->created_at?->toIso8601String()])->values(),
+                'appointments' => AppointmentResource::collection(Appointment::query()->where('service_request_id', $this->id)->where('status', '!=', 'cancelled')->orderBy('starts_at')->get())->resolve($request),
                 'linked_tasks' => MaintenanceTask::query()->where('service_request_id', $this->id)->orderBy('completed_on')->get(['id', 'kind', 'title', 'completed_on', 'result'])->map(fn ($t) => ['id' => $t->id, 'kind' => $t->kind, 'title' => $t->title, 'completed_on' => $t->completed_on?->toDateString(), 'result' => $t->result])->values()->all(),
                 'attachments' => $this->attachmentList($request),
                 'attachment_notice' => __('service.attachment_notice'),

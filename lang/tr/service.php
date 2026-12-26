@@ -13,4 +13,7 @@ return [
     'attachment_not_found' => 'Ek bulunamadı.',
     'already_reported' => 'Ek zaten bildirildi.',
     'task_unknown' => 'Görev bulunamadı, başka bir cihaza ait veya tamamlanmamış.',
+    'appointment_cancelled' => 'Randevu iptal edildi.',
+    'appointment_not_proposed' => 'Yalnızca önerilen randevular onaylanabilir.',
+    'appointment_range' => 'Bitiş, başlangıçtan sonra olmalıdır.',
 ];

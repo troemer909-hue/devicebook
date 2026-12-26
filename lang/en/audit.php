@@ -67,6 +67,7 @@ return [
         'service_assigned' => 'Service request assigned',
         'service_reopened' => 'Service request reopened',
         'service_attachment_reported' => 'Attachment reported as inadmissible',
+        'service_appointment' => 'Service appointment changed',
         'service_work_documented' => 'Work documented',
         'device_handed_over' => 'Device handed over',
         'device_qr_issued' => 'QR code issued',

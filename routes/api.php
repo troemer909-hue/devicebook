@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
@@ -139,6 +140,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/service-requests/{serviceRequest}/attachments', [ServiceRequestController::class, 'attach'])->middleware('can:service.reply');
         Route::post('/service-attachments/{serviceAttachment}/report', [ServiceRequestController::class, 'reportAttachment'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/linked-tasks', [ServiceRequestController::class, 'linkTask'])->middleware('can:service.work');
+        Route::get('/appointments', [AppointmentController::class, 'index'])->middleware('can:service.view');
+        Route::post('/service-requests/{serviceRequest}/appointments', [AppointmentController::class, 'store'])->middleware('can:service.work');
+        Route::patch('/appointments/{appointment}', [AppointmentController::class, 'update'])->middleware('can:service.work');
+        Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
+        Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
         // Dashboard (DB-077)
         Route::get('/dashboard', [DashboardController::class, 'summary'])->middleware('can:devices.view');

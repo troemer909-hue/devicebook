@@ -67,6 +67,7 @@ return [
         'service_assigned' => 'Serviceanfrage zugewiesen',
         'service_reopened' => 'Serviceanfrage wiedereröffnet',
         'service_attachment_reported' => 'Anhang als unzulässig gemeldet',
+        'service_appointment' => 'Termin im Service geändert',
         'service_work_documented' => 'Arbeiten dokumentiert',
         'device_handed_over' => 'Gerät übergeben',
         'device_qr_issued' => 'QR-Code ausgestellt',

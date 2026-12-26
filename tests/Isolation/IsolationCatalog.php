@@ -28,6 +28,7 @@ use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
+use Tests\Feature\Service\AppointmentTest;
 use Tests\Feature\Service\ServiceRequestTest;
 use Tests\Feature\Sites\SiteManagementTest;
 use Tests\Feature\Users\UserManagementTest;
@@ -181,6 +182,11 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/appointments' => ['type' => 'list', 'test' => AppointmentTest::class.'::test_kunden_sehen_nur_eigene_termine_und_mandanten_sind_getrennt'],
+            'POST api/v1/service-requests/{serviceRequest}/appointments' => ['type' => 'probe'],
+            'PATCH api/v1/appointments/{appointment}' => ['type' => 'probe'],
+            'POST api/v1/appointments/{appointment}/confirm' => ['type' => 'probe'],
+            'POST api/v1/appointments/{appointment}/cancel' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/reopen' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/work-orders' => ['type' => 'probe'],
             'GET api/v1/calendar' => ['type' => 'list', 'test' => CalendarTest::class.'::test_kunden_und_mandantentrennung'],

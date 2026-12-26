@@ -13,4 +13,7 @@ return [
     'attachment_not_found' => 'Der Anhang wurde nicht gefunden.',
     'already_reported' => 'Der Anhang wurde bereits gemeldet.',
     'task_unknown' => 'Die Aufgabe wurde nicht gefunden, gehört zu einem anderen Gerät oder ist nicht abgeschlossen.',
+    'appointment_cancelled' => 'Der Termin ist abgesagt.',
+    'appointment_not_proposed' => 'Nur vorgeschlagene Termine lassen sich bestätigen.',
+    'appointment_range' => 'Das Ende muss nach dem Beginn liegen.',
 ];

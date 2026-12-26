@@ -40,3 +40,10 @@ Abgeschlossene oder stornierte Vorgänge bleiben unverändert. Die Wiedereröffn
 - Nach der Erzeugung erscheint der Bericht als Anhang im Vorgang und in der Geräteakte (Dokumentenzentrum), und der Betreiber erhält eine Nachricht im Vorgang (Rückmeldung). Gleiche Eingabe ergibt denselben Bericht; die Rückmeldung entsteht nur einmal je Dokument.
 - Korrektur: Ein abgeschlossener Vorgang ändert sich nicht. Eine Korrektur läuft über die Wiedereröffnung als neuer Vorgang mit eigenem Bericht; Fassungen desselben Vorgangs entstehen nur bei anderer Sprache.
 - Offen: Der Bericht enthält keine Fotos aus dem Vorgang; die Rückmeldung ist eine Nachricht im Vorgang, keine E-Mail (Benachrichtigungen folgen mit DB-088/089).
+
+## Termine (DB-084)
+- Tabelle `appointments` (UTC). Service schlägt vor (`POST /service-requests/{id}/appointments`, Recht `service.work`), Betreiber oder Service bestätigt (`POST /appointments/{id}/confirm`), Verschieben (`PATCH`, nur Service) setzt auf „vorgeschlagen“ zurück, Absagen mit Begründung (`…/cancel`, auch Kunde). Liste `GET /appointments?from&to&technician_id&status`; im Vorgang erscheinen die offenen Termine unter `appointments`.
+- **Doppelbuchungen:** Die Antwort enthält `conflicts` (überschneidende, nicht abgesagte Termine desselben Technikers). Es wird gewarnt, nicht verhindert; Kunden sehen `conflicts` nie.
+- **Benachrichtigung:** Jede Änderung löst das Ereignis `ServiceAppointmentChanged` aus (proposed, rescheduled, confirmed, cancelled) und steht im Audit-Log. Der Versand an Beteiligte folgt mit dem Notification Center (DB-088).
+- Der Termin ändert den Status des Vorgangs nicht; „Termin geplant“ setzt der Service weiterhin selbst.
+- Offen: iCal-Export (im Issue optional) ist nicht gebaut; Erinnerungen folgen mit DB-088.

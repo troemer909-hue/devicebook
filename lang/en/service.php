@@ -13,4 +13,7 @@ return [
     'attachment_not_found' => 'The attachment was not found.',
     'already_reported' => 'The attachment has already been reported.',
     'task_unknown' => 'The task was not found, belongs to another device or is not completed.',
+    'appointment_cancelled' => 'The appointment is cancelled.',
+    'appointment_not_proposed' => 'Only proposed appointments can be confirmed.',
+    'appointment_range' => 'The end must be after the start.',
 ];

@@ -7,6 +7,7 @@ import { api, ApiError } from '../../api/client';
 import { useAuthStore } from '../../stores/auth';
 import { useToastStore } from '../../stores/toast';
 import DynamicFieldForm, { type FieldDef, type FieldValues, type GroupDef } from '../../components/catalog/DynamicFieldForm.vue';
+import ReportPdfButton from '../../components/app/ReportPdfButton.vue';
 import UiButton from '../../components/ui/UiButton.vue';
 import UiDialog from '../../components/ui/UiDialog.vue';
 import UiEmptyState from '../../components/ui/UiEmptyState.vue';
@@ -219,6 +220,7 @@ const shown = (f: FieldDef) => {
                     <UiButton v-if="editable && !blocked" data-test="status-set" @click="openStatus('set')">{{ t('devices.changeStatus') }}</UiButton>
                     <UiButton v-if="editable && !blocked" data-test="block" @click="openStatus('block')">{{ t('devices.block') }}</UiButton>
                     <UiButton v-if="canRelease && blocked" data-test="release" @click="openStatus('release')">{{ t('devices.release') }}</UiButton>
+                    <ReportPdfButton v-if="auth.can('maintenance.perform')" :device-id="device.id" report-type="device_sheet" :label="t('reportPdf.deviceSheet')" />
                     <UiButton v-if="canHandover" data-test="handover" @click="handingOver = true">{{ t('handover.open') }}</UiButton>
                     <UiButton v-if="canDecommission" data-test="decommission" @click="decommissioning = true">{{ t('devices.decommission') }}</UiButton>
                 </template>

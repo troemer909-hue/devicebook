@@ -1275,5 +1275,13 @@
       "expired": "Süresi doldu",
       "revoked": "İptal edildi"
     }
+  },
+  "reportPdf": {
+    "create": "PDF tutanağı oluştur",
+    "deviceSheet": "Cihaz bilgi formu (PDF)",
+    "ready": "PDF tutanağı indirildi.",
+    "failed": "PDF tutanağı oluşturulamadı.",
+    "slow": "PDF tutanağı hâlâ hazırlanıyor. Lütfen bir dakika sonra tekrar deneyin.",
+    "scanning": "Belge hâlâ denetleniyor. Lütfen daha sonra tekrar deneyin."
   }
 }

@@ -6,6 +6,7 @@ import { api, ApiError, apiUpload } from '../../api/client';
 import { clearDraft, loadDraft, saveDraft } from '../../composables/draft';
 import { useAuthStore } from '../../stores/auth';
 import { useToastStore } from '../../stores/toast';
+import ReportPdfButton from '../../components/app/ReportPdfButton.vue';
 import UiButton from '../../components/ui/UiButton.vue';
 import UiCard from '../../components/ui/UiCard.vue';
 import UiCheckbox from '../../components/ui/UiCheckbox.vue';
@@ -187,6 +188,7 @@ const firstError = computed(() => Object.values(errors.value).flat()[0] ?? null)
                 <p v-if="task.result" data-test="finished-result">{{ t('taskRun.resultLabel') }}: {{ t(`taskRun.results.${task.result}`) }}</p>
                 <p v-if="task.has_deviations" class="font-medium">{{ t('taskRun.hasDeviations') }}</p>
                 <p v-if="task.block_recommended" class="font-medium" data-test="block-recommended">{{ t('taskRun.blockRecommended') }}</p>
+                <ReportPdfButton v-if="task.status === 'done' && auth.can('maintenance.perform')" :device-id="task.device_id" :report-type="task.kind === 'inspection' ? 'inspection_report' : 'maintenance_report'" :subject-id="task.id" />
             </UiCard>
 
             <UiEmptyState v-else-if="!canPerform" :title="t('taskRun.readOnly')" :text="t('taskRun.readOnlyText')" />

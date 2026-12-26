@@ -1275,5 +1275,13 @@
       "expired": "Abgelaufen",
       "revoked": "Widerrufen"
     }
+  },
+  "reportPdf": {
+    "create": "PDF-Protokoll erstellen",
+    "deviceSheet": "Gerätestammblatt als PDF",
+    "ready": "Das PDF-Protokoll wurde heruntergeladen.",
+    "failed": "Das PDF-Protokoll konnte nicht erstellt werden.",
+    "slow": "Das PDF-Protokoll wird noch erzeugt. Bitte versuchen Sie es in einer Minute erneut.",
+    "scanning": "Das Dokument wird noch geprüft. Bitte später erneut versuchen."
   }
 }

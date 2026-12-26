@@ -43,5 +43,26 @@ const seed = () => JSON.parse(fs.readFileSync(process.env.E2E_SEED, 'utf8'));
         if (again.status < 400) throw new Error('erledigte Aufgabe ließ sich erneut abschließen');
     }, S);
 
+    await test('PDF-Protokoll der erledigten Wartung über die Schaltfläche herunterladen', async (page) => {
+        await page.goto(BASE + '/');
+        const dev = (await api(page, 'GET', '/api/v1/devices?q=E2E-SN-0001')).body.data[0];
+        const done = (await api(page, 'GET', '/api/v1/maintenance-tasks?device_id=' + dev.id + '&per_page=50')).body.data.find((t) => t.status === 'done');
+        await page.goto(BASE + '/aufgaben/' + done.id);
+        await page.locator('[data-test=finished]').waitFor();
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.locator('[data-test=report-pdf]').click()]);
+        const file = await download.path();
+        const head = require('fs').readFileSync(file).subarray(0, 5).toString();
+        if (head !== '%PDF-') throw new Error('Datei ist kein PDF: ' + head);
+        if (require('fs').statSync(file).size < 1000) throw new Error('PDF auffällig klein');
+    }, S);
+
+    await test('Gerätestammblatt als PDF aus der Geräteakte', async (page) => {
+        await page.goto(BASE + '/');
+        const dev = (await api(page, 'GET', '/api/v1/devices?q=E2E-SN-0001')).body.data[0];
+        await page.goto(BASE + '/geraete/' + dev.id);
+        const [download] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.getByRole('button', { name: /Gerätestammblatt/ }).click()]);
+        if (require('fs').readFileSync(await download.path()).subarray(0, 5).toString() !== '%PDF-') throw new Error('kein PDF');
+    }, S);
+
     finish();
 })();

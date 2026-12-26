@@ -1275,5 +1275,13 @@
       "expired": "Expired",
       "revoked": "Revoked"
     }
+  },
+  "reportPdf": {
+    "create": "Create PDF report",
+    "deviceSheet": "Device data sheet as PDF",
+    "ready": "The PDF report has been downloaded.",
+    "failed": "The PDF report could not be created.",
+    "slow": "The PDF report is still being generated. Please try again in a minute.",
+    "scanning": "The document is still being checked. Please try again later."
   }
 }

@@ -27,7 +27,7 @@ fi
 RELOAD_CMD="${DEVICEBOOK_RELOAD_CMD-sudo systemctl reload php8.3-fpm}"
 WORKER_CMD="${DEVICEBOOK_WORKER_CMD-sudo systemctl restart devicebook-worker}"
 
-current_target() { readlink -f "$BASE/current" 2>/dev/null || true; }
+current_target() { [ -e "$BASE/current" ] && readlink -f "$BASE/current" || true; }
 healthy() { curl -fsSL -m 15 "$HEALTH_URL" >/dev/null; }
 reload_services() {
   [ -z "$RELOAD_CMD" ] || $RELOAD_CMD

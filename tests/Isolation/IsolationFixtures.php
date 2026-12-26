@@ -5,6 +5,9 @@ namespace Tests\Isolation;
 use App\Enums\OrganizationScope;
 use App\Enums\ReleaseStatus;
 use App\Models\Brand;
+use App\Models\Checklist;
+use App\Models\ChecklistItem;
+use App\Models\ChecklistVersion;
 use App\Models\DeadlineRequirement;
 use App\Models\DeadlineRuleVersion;
 use App\Models\Department;
@@ -239,6 +242,8 @@ final class IsolationFixtures
 
                 return ['id' => $link->id, 'marker' => $child->name];
             },
+            'checklist' => fn ($tenant) => self::checklist($tenant, true),
+            'checklistVersion' => fn ($tenant) => self::checklist($tenant, false),
             'requirement' => fn ($tenant) => self::requirement($tenant, true),
             'rule' => fn ($tenant) => self::requirement($tenant, false),
             'model' => fn ($tenant) => self::model($tenant, 'model'),
@@ -349,6 +354,9 @@ final class IsolationFixtures
             'PATCH api/v1/devices/{device}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/devices/{device}/decommission' => ['date' => '2026-01-01', 'reason' => 'Fixture-Grund'],
             'PATCH api/v1/catalog/deadline-requirements/{requirement}' => ['name' => 'Umbenannt '.uniqid()],
+            'PATCH api/v1/catalog/checklists/{checklist}' => ['name' => 'Umbenannt '.uniqid()],
+            'PUT api/v1/catalog/checklist-versions/{checklistVersion}/items' => ['items' => [['key' => 'neu', 'type' => 'text', 'label' => 'Bemerkung']]],
+            'PATCH api/v1/catalog/checklist-versions/{checklistVersion}' => ['notes' => 'Notiz '.uniqid()],
             'PATCH api/v1/catalog/deadline-rules/{rule}' => ['source_text' => 'Quelle '.uniqid()],
             'PATCH api/v1/catalog/models/{model}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/catalog/models/{model}/variants' => ['name' => 'Variante '.uniqid()],
@@ -383,6 +391,20 @@ final class IsolationFixtures
             'document' => ['id' => $doc->id, 'marker' => $doc->title],
             default => ['id' => $model->id, 'marker' => $model->name],
         };
+    }
+
+    /** Checkliste mit Version 1: freigegeben (für „Version ableiten“) oder als Entwurf (für Freigabe, Änderung, Löschen). */
+    private static function checklist(Tenant $tenant, bool $approved): array
+    {
+        $t = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
+        $list = Checklist::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $t->id, 'kind' => 'maintenance', 'name' => 'Fixture-Checkliste '.uniqid()]);
+        $v = ChecklistVersion::query()->create(['tenant_id' => $tenant->id, 'checklist_id' => $list->id, 'version' => 1]);
+        ChecklistItem::query()->create(['tenant_id' => $tenant->id, 'checklist_version_id' => $v->id, 'sort_order' => 1, 'key' => 'sicht', 'type' => 'yes_no', 'label' => 'Sichtprüfung']);
+        if ($approved) {
+            $v->forceFill(['status' => ReleaseStatus::Approved])->save();
+        }
+
+        return ['id' => $approved ? $list->id : $v->id, 'marker' => $list->name];
     }
 
     /** Fristenanforderung mit Version 1: freigegeben (für „neue Version ableiten“) oder als Entwurf (für Freigabe, Änderung, Löschen). */

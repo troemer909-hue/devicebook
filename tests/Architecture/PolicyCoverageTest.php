@@ -3,6 +3,7 @@
 namespace Tests\Architecture;
 
 use App\Models\ArchivedFieldValue;
+use App\Models\ChecklistItem;
 use App\Models\DeviceAssignment;
 use App\Models\DeviceComponentLink;
 use App\Models\DeviceFieldIndex;
@@ -42,6 +43,7 @@ class PolicyCoverageTest extends TestCase
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        ChecklistItem::class, // Punkte, Zugriff nur über die Version (ChecklistVersionPolicy)
         TrainingParticipant::class, // personenbezogen, Zugriff nur über die Einweisung (TrainingPolicy)
         DocumentLink::class, // Verknüpfung, Zugriff nur über das Dokument (DocumentPolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)

@@ -6,6 +6,7 @@ use Tests\Feature\Audit\AuditEventsApiTest;
 use Tests\Feature\Auth\AuthFlowTest;
 use Tests\Feature\Auth\MfaTest;
 use Tests\Feature\Catalog\CatalogTest;
+use Tests\Feature\Catalog\ChecklistTest;
 use Tests\Feature\Catalog\DeadlineRuleTest;
 use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Catalog\ModelCatalogTest;
@@ -225,6 +226,18 @@ final class IsolationCatalog
             'DELETE api/v1/catalog/deadline-requirements/{requirement}' => ['type' => 'tenant'],
             'POST api/v1/catalog/deadline-requirements/{requirement}/copy' => ['type' => 'tenant'],
             'POST api/v1/catalog/deadline-requirements/{requirement}/versions' => ['type' => 'tenant'],
+            'GET api/v1/catalog/checklists' => ['type' => 'list', 'test' => ChecklistTest::class.'::test_liste_filter_und_mandantentrennung'],
+            'POST api/v1/catalog/checklists' => ['type' => 'self', 'test' => ChecklistTest::class.'::test_anlegen_prueft_messwerte_und_beginnt_mit_entwurf'],
+            'GET api/v1/catalog/checklists/{checklist}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/checklists/{checklist}' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/checklists/{checklist}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/checklists/{checklist}/versions' => ['type' => 'tenant'],
+            'GET api/v1/catalog/checklist-versions/{checklistVersion}' => ['type' => 'tenant'],
+            'PATCH api/v1/catalog/checklist-versions/{checklistVersion}' => ['type' => 'tenant'],
+            'PUT api/v1/catalog/checklist-versions/{checklistVersion}/items' => ['type' => 'tenant'],
+            'DELETE api/v1/catalog/checklist-versions/{checklistVersion}' => ['type' => 'tenant'],
+            'POST api/v1/catalog/checklist-versions/{checklistVersion}/approve' => ['type' => 'tenant'],
+            'POST api/v1/catalog/checklist-versions/{checklistVersion}/withdraw' => ['type' => 'tenant'],
             'GET api/v1/catalog/deadline-rules/{rule}' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/deadline-rules/{rule}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/deadline-rules/{rule}' => ['type' => 'tenant'],

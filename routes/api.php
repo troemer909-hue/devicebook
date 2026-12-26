@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
+use App\Http\Controllers\Api\V1\ChecklistController;
 use App\Http\Controllers\Api\V1\DeadlineRequirementController;
 use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
@@ -228,6 +229,19 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::delete('/catalog/deadline-requirements/{requirement}', [DeadlineRequirementController::class, 'destroy'])->middleware('can:catalog.manage');
         Route::post('/catalog/deadline-requirements/{requirement}/copy', [DeadlineRequirementController::class, 'copy'])->middleware('can:catalog.manage');
         Route::post('/catalog/deadline-requirements/{requirement}/versions', [DeadlineRequirementController::class, 'deriveVersion'])->middleware('can:catalog.manage');
+        // Versionierte Checklisten (DB-064)
+        Route::get('/catalog/checklists', [ChecklistController::class, 'index'])->middleware('can:catalog.view');
+        Route::post('/catalog/checklists', [ChecklistController::class, 'store'])->middleware('can:catalog.manage');
+        Route::get('/catalog/checklists/{checklist}', [ChecklistController::class, 'show'])->middleware('can:catalog.view');
+        Route::patch('/catalog/checklists/{checklist}', [ChecklistController::class, 'update'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/checklists/{checklist}', [ChecklistController::class, 'destroy'])->middleware('can:catalog.manage');
+        Route::post('/catalog/checklists/{checklist}/versions', [ChecklistController::class, 'derive'])->middleware('can:catalog.manage');
+        Route::get('/catalog/checklist-versions/{checklistVersion}', [ChecklistController::class, 'version'])->middleware('can:catalog.view');
+        Route::patch('/catalog/checklist-versions/{checklistVersion}', [ChecklistController::class, 'updateVersion'])->middleware('can:catalog.manage');
+        Route::put('/catalog/checklist-versions/{checklistVersion}/items', [ChecklistController::class, 'setItems'])->middleware('can:catalog.manage');
+        Route::delete('/catalog/checklist-versions/{checklistVersion}', [ChecklistController::class, 'destroyVersion'])->middleware('can:catalog.manage');
+        Route::post('/catalog/checklist-versions/{checklistVersion}/approve', [ChecklistController::class, 'approve'])->middleware('can:catalog.manage');
+        Route::post('/catalog/checklist-versions/{checklistVersion}/withdraw', [ChecklistController::class, 'withdraw'])->middleware('can:catalog.manage');
         Route::get('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'show'])->middleware('can:catalog.view');
         Route::patch('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'update'])->middleware('can:catalog.manage');
         Route::delete('/catalog/deadline-rules/{rule}', [DeadlineRuleVersionController::class, 'destroy'])->middleware('can:catalog.manage');

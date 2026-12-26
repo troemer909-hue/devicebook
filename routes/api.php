@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\ChecklistController;
+use App\Http\Controllers\Api\V1\CounterReadingController;
 use App\Http\Controllers\Api\V1\DeadlineRequirementController;
 use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
@@ -121,6 +122,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Zählerstände (DB-066)
+        Route::get('/devices/{device}/counter-readings', [CounterReadingController::class, 'index'])->middleware('can:devices.view');
+        Route::get('/devices/{device}/counters', [CounterReadingController::class, 'current'])->middleware('can:devices.view');
+        Route::post('/devices/{device}/counter-readings', [CounterReadingController::class, 'store'])->middleware('can:devices.manage');
         // Register der Geräteakte: Installation und Einweisung (DB-063)
         Route::get('/devices/{device}/installations', [DeviceRecordController::class, 'installations'])->middleware('can:devices.view');
         Route::post('/devices/{device}/installations', [DeviceRecordController::class, 'storeInstallation'])->middleware('can:devices.manage');

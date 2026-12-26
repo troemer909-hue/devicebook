@@ -271,6 +271,7 @@ final class IsolationFixtures
     {
         $type = DeviceType::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Typ '.uniqid()]);
         $version = DeviceTypeVersion::query()->create(['tenant_id' => $tenant->id, 'device_type_id' => $type->id, 'version' => 1]);
+        FieldDefinition::query()->create(['tenant_id' => $tenant->id, 'device_type_version_id' => $version->id, 'key' => 'betriebsstunden', 'type' => 'decimal', 'label' => 'Betriebsstunden', 'unit' => 'h', 'sort_order' => 1]);
         $version->forceFill(['status' => ReleaseStatus::Approved])->save();
         $site = Site::factory()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id]);
 
@@ -327,6 +328,7 @@ final class IsolationFixtures
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
+            'POST api/v1/devices/{device}/counter-readings' => ['counter_key' => 'betriebsstunden', 'value' => 10, 'read_on' => '2025-03-01'],
             'PATCH api/v1/installations/{installation}' => ['notes' => 'Geändert '.uniqid()],
             'POST api/v1/devices/{device}/trainings' => ['trained_on' => '2025-02-02', 'topic' => 'Probe', 'participants' => [['name' => 'Probe Person']]],
             'PATCH api/v1/trainings/{training}' => ['topic' => 'Geändert '.uniqid()],

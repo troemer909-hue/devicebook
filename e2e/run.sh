@@ -47,6 +47,10 @@ php artisan serve --host=127.0.0.1 --port="$PORT" >"$TMP/server.log" 2>&1 &
 SERVER_PID=$!
 for _ in $(seq 1 30); do curl -fs "http://127.0.0.1:$PORT/up" >/dev/null && break; sleep 0.5; done
 STATUS=0
-for spec in e2e/specs/*.spec.cjs; do E2E_BASE="http://127.0.0.1:$PORT" node "$spec" || STATUS=1; done
+for spec in e2e/specs/*.spec.cjs; do
+  E2E_BASE="http://127.0.0.1:$PORT" node "$spec" || STATUS=1
+  # Kundenbenutzer anlegen, sobald „E2E Kunde Gamma“ mit Gerät existiert
+  case "$spec" in *stammdaten-und-service*) php artisan tinker --execute="$(tail -n +2 e2e/support/seed-customer.php)" >/dev/null ;; esac
+done
 [ "${CREATED_ENV:-0}" = 1 ] && rm -f .env
 exit $STATUS

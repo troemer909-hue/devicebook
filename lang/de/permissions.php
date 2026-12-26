@@ -34,4 +34,9 @@ return [
     'maintenance_perform' => 'Wartung durchführen',
     'instruments_view' => 'Messmittel ansehen',
     'instruments_manage' => 'Messmittel verwalten',
+    'service_view' => 'Serviceanfragen ansehen',
+    'service_create' => 'Serviceanfragen erfassen',
+    'service_reply' => 'In Serviceanfragen antworten und stornieren',
+    'service_manage' => 'Serviceanfragen zuweisen und abschließen',
+    'service_work' => 'Serviceanfragen bearbeiten und Arbeiten dokumentieren',
 ];

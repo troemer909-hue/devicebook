@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\V1\Platform\TenantController;
 use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\ResponsibilityController;
+use App\Http\Controllers\Api\V1\ServiceRequestController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
@@ -127,6 +128,15 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Service Desk (DB-080)
+        Route::get('/service-requests', [ServiceRequestController::class, 'index'])->middleware('can:service.view');
+        Route::post('/service-requests', [ServiceRequestController::class, 'store'])->middleware('can:service.create');
+        Route::get('/service-requests/{serviceRequest}', [ServiceRequestController::class, 'show'])->middleware('can:service.view');
+        Route::post('/service-requests/{serviceRequest}/transition', [ServiceRequestController::class, 'transition'])->middleware('can:service.reply');
+        Route::post('/service-requests/{serviceRequest}/assign', [ServiceRequestController::class, 'assign'])->middleware('can:service.manage');
+        Route::post('/service-requests/{serviceRequest}/reply', [ServiceRequestController::class, 'reply'])->middleware('can:service.reply');
+        Route::post('/service-requests/{serviceRequest}/reopen', [ServiceRequestController::class, 'reopen'])->middleware('can:service.manage');
+        Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
         // Dashboard (DB-077)
         Route::get('/dashboard', [DashboardController::class, 'summary'])->middleware('can:devices.view');
         Route::get('/dashboard/deadlines', [DashboardController::class, 'deadlines'])->middleware('can:devices.view');

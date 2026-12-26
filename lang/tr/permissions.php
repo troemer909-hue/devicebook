@@ -34,4 +34,9 @@ return [
     'maintenance_perform' => 'Bakımı gerçekleştir',
     'instruments_view' => 'Ölçüm cihazlarını görüntüle',
     'instruments_manage' => 'Ölçüm cihazlarını yönet',
+    'service_view' => 'Servis taleplerini görüntüle',
+    'service_create' => 'Servis talebi oluştur',
+    'service_reply' => 'Servis taleplerini yanıtla ve iptal et',
+    'service_manage' => 'Servis taleplerini ata ve kapat',
+    'service_work' => 'Servis taleplerini işle ve çalışmaları belgele',
 ];

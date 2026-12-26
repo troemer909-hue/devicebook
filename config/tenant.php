@@ -10,6 +10,7 @@ return [
         'ui.theme' => 'system',            // system | light | dark
         'deadlines.due_soon_days' => 30,   // „bald fällig“ (Konzept 7.4); Platzhalter bis zur fachlichen Festlegung
         'support.max_duration_minutes' => 480,
+        'service.four_eyes' => true,       // Abschlussprüfung: abschließen darf nicht, wer sie angestoßen hat (Konzept 12.2)
     ],
 
     // Länder, in denen Standorte angelegt werden können (1.0: nur Deutschland; DACH folgt durch Ergänzen, Konzept 2)

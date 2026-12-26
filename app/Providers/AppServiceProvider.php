@@ -45,6 +45,7 @@ use App\Models\ModelRevision;
 use App\Models\ModelVariant;
 use App\Models\Organization;
 use App\Models\Report;
+use App\Models\ServiceRequest;
 use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
@@ -90,6 +91,7 @@ use App\Policies\ModelRevisionPolicy;
 use App\Policies\ModelVariantPolicy;
 use App\Policies\OrganizationPolicy;
 use App\Policies\ReportPolicy;
+use App\Policies\ServiceRequestPolicy;
 use App\Policies\SitePolicy;
 use App\Policies\SiteRoomPolicy;
 use App\Policies\SupportAccessGrantPolicy;
@@ -180,6 +182,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(MaintenancePlan::class, MaintenancePlanPolicy::class);
         Gate::policy(Finding::class, FindingPolicy::class);
         Gate::policy(Report::class, ReportPolicy::class);
+        Gate::policy(ServiceRequest::class, ServiceRequestPolicy::class);
         Gate::policy(InspectionType::class, InspectionTypePolicy::class);
         Gate::policy(MaintenanceTask::class, MaintenanceTaskPolicy::class);
         // Ein neuer Zählerstand stößt die Fristneuberechnung der Wartungsaufgaben an (DB-066)

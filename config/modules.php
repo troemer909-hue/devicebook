@@ -89,6 +89,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Service Desk (DB-080): erfassen = create; antworten/stornieren = reply (auch Kunden); Zuweisen, Abschluss, Wiedereröffnung = manage; Arbeiten dokumentieren und bearbeiten = work
+        'service' => [
+            'permissions' => ['view', 'create', 'reply', 'manage', 'work'],
+            'roles' => [
+                'tenant_admin' => ['view', 'create', 'reply', 'manage', 'work'],
+                'service_lead' => ['view', 'create', 'reply', 'manage', 'work'],
+                'technician' => ['view', 'create', 'reply', 'work'],
+                'customer_admin' => ['view', 'create', 'reply'],
+                'site_manager' => ['view', 'create', 'reply'],
+                'employee' => ['view', 'create', 'reply'],
+                'read_only' => ['view'],
+            ],
+        ],
         // Dokumentenzentrum (DB-055): Hochladen/Fassungen/Eigenschaften = manage; Sichtbarkeit zusätzlich über content.view_internal
         'documents' => [
             'permissions' => ['view', 'manage'],

@@ -34,4 +34,9 @@ return [
     'maintenance_perform' => 'Perform maintenance',
     'instruments_view' => 'View measuring instruments',
     'instruments_manage' => 'Manage measuring instruments',
+    'service_view' => 'View service requests',
+    'service_create' => 'Create service requests',
+    'service_reply' => 'Reply to and cancel service requests',
+    'service_manage' => 'Assign and close service requests',
+    'service_work' => 'Work on service requests and document work',
 ];

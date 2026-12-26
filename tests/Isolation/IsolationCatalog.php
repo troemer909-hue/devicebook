@@ -28,6 +28,7 @@ use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
+use Tests\Feature\Service\ServiceRequestTest;
 use Tests\Feature\Sites\SiteManagementTest;
 use Tests\Feature\Users\UserManagementTest;
 
@@ -171,6 +172,14 @@ final class IsolationCatalog
             'POST api/v1/catalog/model-revisions/{revision}/documents' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
+            'GET api/v1/service-requests' => ['type' => 'list', 'test' => ServiceRequestTest::class.'::test_kunden_sehen_nur_eigene_vorgaenge_und_mandanten_sind_getrennt'],
+            'POST api/v1/service-requests' => ['type' => 'self', 'test' => ServiceRequestTest::class.'::test_anlegen_nur_fuer_sichtbare_geraete_mit_laufender_nummer'],
+            'GET api/v1/service-requests/{serviceRequest}' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/transition' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/assign' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/reply' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/reopen' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/work-orders' => ['type' => 'probe'],
             'GET api/v1/calendar' => ['type' => 'list', 'test' => CalendarTest::class.'::test_kunden_und_mandantentrennung'],
             'GET api/v1/dashboard' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],
             'GET api/v1/dashboard/deadlines' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],

@@ -17,9 +17,14 @@ use App\Models\DueDateChange;
 use App\Models\InstrumentUsage;
 use App\Models\ResultVersion;
 use App\Models\Role;
+use App\Models\ServiceAttachment;
+use App\Models\ServiceCounter;
+use App\Models\ServiceMessage;
+use App\Models\ServiceStatusChange;
 use App\Models\TrainingParticipant;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
+use App\Models\WorkOrder;
 use App\Policies\BasePolicy;
 use App\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
@@ -50,6 +55,11 @@ class PolicyCoverageTest extends TestCase
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
         DueDate::class, // gespeicherter Fristenstatus, keine eigene API (DB-072); Anzeige über Plan und Dashboard
         DueDateChange::class, // Ereignisse für Benachrichtigungen
+        ServiceStatusChange::class, // Verlauf, Zugriff nur über die Serviceanfrage (ServiceRequestPolicy)
+        ServiceMessage::class, // Zugriff nur über die Serviceanfrage; interne Nachrichten nur mit Recht content.view_internal
+        ServiceAttachment::class, // Zugriff nur über die Serviceanfrage (Anhänge folgen mit DB-081)
+        ServiceCounter::class, // interner Zähler
+        WorkOrder::class, // Zugriff nur über die Serviceanfrage
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)
         InstrumentUsage::class, // Einsätze, Zugriff über die Durchführung
         Calibration::class, // Zugriff über das Messmittel (MeasuringInstrumentPolicy)

@@ -40,6 +40,7 @@ use App\Models\ModelVariant;
 use App\Models\Organization;
 use App\Models\Report;
 use App\Models\ResultVersion;
+use App\Models\ServiceRequest;
 use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
@@ -201,6 +202,12 @@ final class IsolationFixtures
 
                 return ['id' => $r->id, 'marker' => $r->error];
             },
+            'serviceRequest' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $r = ServiceRequest::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'number' => random_int(1000, 99999999), 'title' => 'Fixture-Marker-'.uniqid(), 'status' => 'new', 'priority' => 'normal']);
+
+                return ['id' => $r->id, 'marker' => $r->title];
+            },
             'finding' => function ($tenant, $org) {
                 $t = self::inspectionTask($tenant, $org, true);
                 $f = Finding::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => MaintenanceTask::query()->findOrFail($t['id'])->device_id, 'maintenance_task_id' => $t['id'], 'severity' => 'minor', 'description' => 'Fixture-Mangel '.uniqid(), 'status' => 'open']);
@@ -322,6 +329,14 @@ final class IsolationFixtures
     }
 
     /** Für die Freigabe-Probe muss das Gerät gesperrt sein; Anbauen und Tauschen brauchen eine weitere Komponente des Kunden. */
+    /** Wiedereröffnung braucht einen abgeschlossenen, Arbeitsdokumentation einen laufenden Vorgang. */
+    private static function closedRequest(string $id, string $status, array $payload): array
+    {
+        app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => ServiceRequest::query()->whereKey($id)->update(['status' => $status]));
+
+        return $payload;
+    }
+
     private static function blocked(string $deviceId): array
     {
         app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => Device::query()->whereKey($deviceId)->update(['operating_status' => 'blocked']));
@@ -383,6 +398,8 @@ final class IsolationFixtures
     {
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
+            'POST api/v1/service-requests/{serviceRequest}/reopen' => self::closedRequest($ids['serviceRequest'], 'completed', ['reason' => 'Fixture-Grund']),
+            'POST api/v1/service-requests/{serviceRequest}/work-orders' => self::closedRequest($ids['serviceRequest'], 'in_work', ['performed_on' => '2026-05-02', 'work_done' => 'Fixture-Arbeit']),
             'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
             'POST api/v1/devices/{device}/inspection-plans' => self::inspectionPlanPayload($ids['device']),
             'POST api/v1/devices/{device}/maintenance-plans' => ['deadline_requirement_id' => self::planRequirementId($ids['device'])],
@@ -404,6 +421,9 @@ final class IsolationFixtures
             'PUT api/v1/imports/{importRun}/mapping' => ['mapping' => ['name' => 'Bezeichnung']],
             'POST api/v1/imports/{importRun}/run' => ['dry_run' => true],
             'PATCH api/v1/documents/{deviceDocument}' => ['title' => 'Umbenannt '.uniqid()],
+            'POST api/v1/service-requests/{serviceRequest}/transition' => ['status' => 'in_progress'],
+            'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
+            'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],
             'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],

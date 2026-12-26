@@ -65,6 +65,11 @@ enum AuditEventType: string
     case InspectionCompleted = 'inspection.completed';
     case InspectionAmended = 'inspection.amended';
     case FindingResolved = 'finding.resolved';
+    case ServiceCreated = 'service.created';
+    case ServiceStatusChanged = 'service.status_changed';
+    case ServiceAssigned = 'service.assigned';
+    case ServiceReopened = 'service.reopened';
+    case ServiceWorkDocumented = 'service.work_documented';
     case TrainingAnonymized = 'training.anonymized';
     case TrainingParticipantsChanged = 'training.participants_changed';
     case QrDeactivated = 'device.qr_deactivated';

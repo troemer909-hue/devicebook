@@ -17,9 +17,10 @@ return [
             ],
         ],
         'organizations' => [
-            'permissions' => ['view', 'manage'],
+            // „end“ = Vertragsende melden, Löschung prüfen und ausführen (DB-101); nur Mandantenadministratoren
+            'permissions' => ['view', 'manage', 'end'],
             'roles' => [
-                'tenant_admin' => ['view', 'manage'],
+                'tenant_admin' => ['view', 'manage', 'end'],
                 'customer_admin' => ['view'],
                 'site_manager' => ['view'],
                 'employee' => ['view'],

@@ -5,6 +5,7 @@ return [
     'users_view' => 'Просмотр пользователей',
     'users_manage' => 'Управление пользователями',
     'organizations_view' => 'Просмотр заказчиков',
+    'organizations_end' => 'Завершение и удаление клиентов',
     'organizations_manage' => 'Управление заказчиками',
     'catalog_view' => 'Просмотр каталога',
     'catalog_manage' => 'Ведение каталога',

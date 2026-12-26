@@ -5,6 +5,7 @@ return [
     'users_view' => 'Kullanıcıları görüntüle',
     'users_manage' => 'Kullanıcıları yönet',
     'organizations_view' => 'Müşterileri görüntüle',
+    'organizations_end' => 'Müşterileri sonlandır ve sil',
     'organizations_manage' => 'Müşterileri yönet',
     'catalog_view' => 'Kataloğu görüntüle',
     'catalog_manage' => 'Kataloğu yönet',

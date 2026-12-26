@@ -47,3 +47,6 @@ Schedule::command('integrations:bizzify --outbox')->everyTenMinutes();
 
 // Externe Prüfer (DB-099): abgelaufene Zugänge beenden; die Middleware sperrt zusätzlich bei jeder Anfrage sofort
 Schedule::command('access:expire-temporary')->everyMinute();
+
+// Aufbewahrung (DB-101): Betriebsdaten nach Fristen löschen, täglich nachts
+Schedule::command('retention:run')->dailyAt('03:30');

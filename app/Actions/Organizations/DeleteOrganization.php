@@ -5,6 +5,7 @@ namespace App\Actions\Organizations;
 use App\Enums\OrganizationType;
 use App\Models\Organization;
 use App\Models\UserOrganization;
+use App\Retention\OrganizationEnding;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -15,6 +16,10 @@ class DeleteOrganization
     {
         if ($organization->type === OrganizationType::OwnOperation) {
             throw ValidationException::withMessages(['organization' => __('organizations.cannot_delete_own')]);
+        }
+        $blockers = app(OrganizationEnding::class)->blockers($organization);
+        if ($blockers !== []) {
+            throw ValidationException::withMessages(['organization' => __('retention.blocked')]);
         }
         DB::transaction(function () use ($organization) {
             UserOrganization::query()->where('organization_id', $organization->id)->delete();

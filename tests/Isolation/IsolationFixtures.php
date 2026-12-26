@@ -78,6 +78,13 @@ final class IsolationFixtures
 
                 return ['id' => $fresh->id, 'marker' => $fresh->name];
             },
+            // Kunde mit abgelaufener Auslaufphase und ohne Sperrvermerk, damit die Löschung selbst geprüft werden kann (DB-101)
+            'customer' => function ($tenant, $org) {
+                $fresh = Organization::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Loeschkunde '.uniqid()]);
+                $fresh->forceFill(['ended_at' => now()->subDays(100), 'erase_after' => now()->subDays(10)])->save();
+
+                return ['id' => $fresh->id, 'marker' => $fresh->name];
+            },
             // Jede Probe erhält eine frische offene Anfrage: Freigeben, Ablehnen und Widerrufen verbrauchen sie.
             'grant' => function ($tenant, $org) {
                 $platform = User::factory()->create(['tenant_id' => null, 'is_platform_admin' => true, 'email' => 'fixture-'.uniqid().'@plattform.example.test']);
@@ -494,6 +501,7 @@ final class IsolationFixtures
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
             'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],
             'PATCH api/v1/organizations/{organization}' => ['name' => 'Umbenannt '.uniqid()],
+            'POST api/v1/organizations/{customer}/erase' => ['confirm_name' => (string) Organization::query()->find($ids['customer'])?->name],
             'POST api/v1/organizations/{organization}/admins' => ['name' => 'Probe Admin', 'email' => 'probe-'.uniqid().'@probe.example.test'],
             'PATCH api/v1/sites/{site}' => ['name' => 'Umbenannt '.uniqid()],
             'POST api/v1/sites/{site}/rooms', 'POST api/v1/sites/{site}/departments', 'PATCH api/v1/rooms/{room}', 'PATCH api/v1/departments/{department}' => ['name' => 'Neu '.uniqid()],

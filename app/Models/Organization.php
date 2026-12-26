@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Audit\LogsChanges;
 use App\Enums\Locale;
 use App\Enums\OrganizationType;
+use App\Retention\ReadOnlyGuard;
 use App\Tenancy\BelongsToTenant;
 use App\Tenancy\OrganizationScope;
 use Database\Factories\OrganizationFactory;
@@ -28,6 +29,8 @@ class Organization extends Model
         // Kundenbenutzer und zugewiesene Servicemitarbeiter sehen nur ihre Organisationen.
         static::addGlobalScope(new OrganizationScope('id'));
 
+        static::saved(fn () => ReadOnlyGuard::forget());
+
         // Ein Selbstbetreiber-Mandant hat genau eine Organisation „Eigener Betrieb“.
         static::saving(function (Organization $organization) {
             if ($organization->type !== OrganizationType::OwnOperation) {
@@ -49,6 +52,8 @@ class Organization extends Model
         return [
             'type' => OrganizationType::class,
             'default_locale' => Locale::class,
+            'ended_at' => 'datetime',
+            'erase_after' => 'datetime',
         ];
     }
 

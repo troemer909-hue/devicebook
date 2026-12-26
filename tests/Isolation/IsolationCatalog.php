@@ -32,6 +32,7 @@ use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
 use Tests\Feature\Platform\TenantAdministrationTest;
+use Tests\Feature\Retention\RetentionTest;
 use Tests\Feature\Service\AppointmentTest;
 use Tests\Feature\Service\ServiceRequestTest;
 use Tests\Feature\Sites\SiteManagementTest;
@@ -78,6 +79,12 @@ final class IsolationCatalog
             'PATCH api/v1/organizations/{organization}' => ['type' => 'probe'],
             'DELETE api/v1/organizations/{organization}' => ['type' => 'probe'],
             'POST api/v1/organizations/{organization}/admins' => ['type' => 'probe'],
+            'POST api/v1/organizations/{organization}/end-contract' => ['type' => 'probe'],
+            'POST api/v1/organizations/{organization}/cancel-end' => ['type' => 'probe'],
+            'GET api/v1/organizations/{organization}/erasure-check' => ['type' => 'probe'],
+            'POST api/v1/organizations/{customer}/erase' => ['type' => 'probe'],
+            'GET api/v1/settings/retention' => ['type' => 'self', 'test' => RetentionTest::class.'::test_fristen_nur_im_eigenen_mandanten_und_innerhalb_der_grenzen'],
+            'PUT api/v1/settings/retention' => ['type' => 'self', 'test' => RetentionTest::class.'::test_fristen_nur_im_eigenen_mandanten_und_innerhalb_der_grenzen'],
             'GET api/v1/organizations/{organization}/responsibles' => ['type' => 'probe'],
             'PUT api/v1/users/{user}/organizations' => ['type' => 'probe'],
             'GET api/v1/audit-events' => ['type' => 'list', 'test' => AuditEventsApiTest::class.'::test_mandanten_und_kundentrennung'],

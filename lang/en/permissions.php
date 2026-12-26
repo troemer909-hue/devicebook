@@ -5,6 +5,7 @@ return [
     'users_view' => 'View users',
     'users_manage' => 'Manage users',
     'organizations_view' => 'View customers',
+    'organizations_end' => 'End and erase customers',
     'organizations_manage' => 'Manage customers',
     'catalog_view' => 'View catalog',
     'catalog_manage' => 'Manage catalog',

@@ -5,6 +5,7 @@ return [
     'users_view' => 'Benutzer ansehen',
     'users_manage' => 'Benutzer verwalten',
     'organizations_view' => 'Kunden ansehen',
+    'organizations_end' => 'Kunden löschen (Vertragsende)',
     'organizations_manage' => 'Kunden verwalten',
     'catalog_view' => 'Katalog ansehen',
     'catalog_manage' => 'Katalog pflegen',

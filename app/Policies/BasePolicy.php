@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Enums\Visibility;
 use App\Models\User;
+use App\Retention\ReadOnlyGuard;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -64,6 +65,7 @@ abstract class BasePolicy
         }
 
         return $this->sameTenant($user, $model)
+            && $this->writableOrganization($model, $ability)
             && $this->organizationAllowed($user, $model)
             && $this->visibilityAllowed($user, $model)
             && $this->objectRelation($user, $model, $ability);
@@ -75,6 +77,16 @@ abstract class BasePolicy
         $tenantId = $user->effectiveTenantId();
 
         return $tenantId !== null && $model->getAttribute('tenant_id') === $tenantId;
+    }
+
+    /** Auslaufphase (DB-101): Ändern und Löschen sind für Objekte eines Kunden mit gemeldetem Vertragsende gesperrt; Lesen bleibt. */
+    protected function writableOrganization(Model $model, string $ability): bool
+    {
+        if (in_array($ability, ['view', 'viewAny'], true)) {
+            return true;
+        }
+
+        return ! ReadOnlyGuard::ended($this->organizationIdOf($model));
     }
 
     /** Schritt 2a: Kundenorganisation */

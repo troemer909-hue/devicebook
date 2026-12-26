@@ -3,6 +3,8 @@
 namespace Tests\Architecture;
 
 use App\Audit\AuditEvent;
+use App\Models\ErasureLog;
+use App\Models\RetentionLog;
 use App\Tenancy\BelongsToTenant;
 use App\Tenancy\BelongsToTenantOrGlobal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,8 +19,8 @@ class TenancyRulesTest extends TestCase
     use RefreshDatabase;
 
     /** Modelle mit tenant_id, die bewusst nicht gefiltert sind (mit Begründung). */
-    /** Ausnahmen mit Begründung: das Audit-Log hat eigene Scopes (nullable tenant_id, nur anfügbar). */
-    private const AUSNAHMEN = [AuditEvent::class];
+    /** Ausnahmen mit Begründung: das Audit-Log hat eigene Scopes (nullable tenant_id, nur anfügbar); Lösch- und Aufbewahrungsprotokoll tragen nur Zähler, haben bewusst keinen Fremdschlüssel und müssen die gelöschten Daten überdauern (DB-101). */
+    private const AUSNAHMEN = [AuditEvent::class, ErasureLog::class, RetentionLog::class];
 
     public function test_keine_scope_umgehung_oder_rohabfrage_ausserhalb_der_basisschicht(): void
     {

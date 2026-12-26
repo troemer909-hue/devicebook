@@ -1,5 +1,7 @@
 # Deployment auf devicebook.eastcon-aesthetic.de (DB-002)
 
+**Läuft der Server mit Plesk, gilt stattdessen `deployment-plesk.md` (provision.sh dort nicht ausführen).**
+
 Aufbau: Releases in `/var/www/devicebook/releases/<Zeitstempel>`, aktive Version über den Symlink `current`, gemeinsame Daten in `shared/` (`.env`, `storage/` mit Dokumenten, Sitzungen, Protokollen). Ein Deployment baut ein neues Release, migriert, schaltet um und prüft; bei fehlgeschlagener Prüfung wird automatisch zurückgeschaltet. **Bisher nicht auf einem echten Server erprobt** (Server steht noch nicht), bitte beim ersten Lauf Schritt für Schritt prüfen.
 
 ## A. Einmalige Einrichtung (Betriebsverantwortlicher, als root)

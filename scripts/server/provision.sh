@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Richtet einen frischen Ubuntu/Debian-Server für DeviceBook ein. Idempotent, ohne Geheimnisse.
+# ACHTUNG: nur für einen leeren Server ohne Verwaltungsoberfläche. Auf einem Plesk-Server NICHT ausführen (siehe docs/betrieb/deployment-plesk.md).
 set -euo pipefail
 
 DOMAIN=""; DEPLOY_USER="deploy"

@@ -10,12 +10,22 @@ set -euo pipefail
 BASE="${DEVICEBOOK_BASE:-/var/www/devicebook}"
 REPO="${DEVICEBOOK_REPO:-https://github.com/troemer909-hue/devicebook.git}"
 KEEP="${DEVICEBOOK_KEEP_RELEASES:-5}"
-HEALTH_URL="${DEVICEBOOK_HEALTH_URL:-http://127.0.0.1/up}"
-HOST_HEADER="${DEVICEBOOK_HOST:-devicebook.eastcon-aesthetic.de}"
+HOST_NAME="${DEVICEBOOK_HOST:-devicebook.eastcon-aesthetic.de}"
+HEALTH_URL="${DEVICEBOOK_HEALTH_URL:-https://$HOST_NAME/up}"
+# PHP-Programm für die Kommandozeile (bei Plesk z. B. /opt/plesk/php/8.3/bin/php) und Composer
+PHP="${DEVICEBOOK_PHP:-php}"
+COMPOSER="${DEVICEBOOK_COMPOSER:-$PHP $(command -v composer)}"   # Composer mit demselben PHP wie die Anwendung ausführen
+# Dienste nach dem Umschalten neu laden; leer lassen, wenn der Deploy-Benutzer das nicht darf (dann genügt queue:restart)
+RELOAD_CMD="${DEVICEBOOK_RELOAD_CMD-sudo systemctl reload php8.3-fpm}"
+WORKER_CMD="${DEVICEBOOK_WORKER_CMD-sudo systemctl restart devicebook-worker}"
 
 current_target() { readlink -f "$BASE/current" 2>/dev/null || true; }
-healthy() { curl -fsS -m 10 -H "Host: $HOST_HEADER" "$HEALTH_URL" >/dev/null; }
-reload_services() { sudo systemctl reload php8.3-fpm; sudo systemctl restart devicebook-worker; }
+healthy() { curl -fsSL -m 15 "$HEALTH_URL" >/dev/null; }
+reload_services() {
+  [ -z "$RELOAD_CMD" ] || $RELOAD_CMD
+  [ -z "$WORKER_CMD" ] || $WORKER_CMD
+  "$PHP" "$BASE/current/artisan" queue:restart || true   # laufende Worker beenden sich nach dem aktuellen Job und starten neu
+}
 
 if [ "${1:-}" = "--rollback" ]; then
   PREV="$(ls -1dt "$BASE"/releases/*/ | sed -n 2p | sed 's#/$##')"
@@ -39,7 +49,7 @@ rm -rf "$REL/.git"
 
 echo "== Abhängigkeiten und Oberfläche bauen"
 cd "$REL"
-composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+$COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 npm ci --no-audit --no-fund
 npm run build
 rm -rf node_modules
@@ -51,27 +61,27 @@ ln -sfn "$BASE/shared/.env" "$REL/.env"
 mkdir -p "$BASE/shared/storage"/{app,framework/cache,framework/sessions,framework/views,logs}
 
 echo "== Wartungsmodus, Migration, Caches"
-[ -n "$PREVIOUS" ] && php "$PREVIOUS/artisan" down --retry=30 || true
-php artisan migrate --force
-php artisan permissions:sync
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+[ -n "$PREVIOUS" ] && "$PHP" "$PREVIOUS/artisan" down --retry=30 || true
+"$PHP" artisan migrate --force
+"$PHP" artisan permissions:sync
+"$PHP" artisan config:cache
+"$PHP" artisan route:cache
+"$PHP" artisan view:cache
 
 echo "== Umschalten"
 ln -sfn "$REL" "$BASE/current"
 reload_services
-[ -n "$PREVIOUS" ] && php artisan up || true
+[ -n "$PREVIOUS" ] && "$PHP" artisan up || true
 
 echo "== Prüfung"
 sleep 3
 if healthy; then
   echo "Release $STAMP ($COMMIT) ist aktiv."
-  php artisan monitor:check || echo "Hinweis: monitor:check meldet Alarme (beim ersten Deployment normal, bis Cron und Worker laufen)."
+  "$PHP" artisan monitor:check || echo "Hinweis: monitor:check meldet Alarme (beim ersten Deployment normal, bis Cron und Worker laufen)."
 else
   echo "Prüfung fehlgeschlagen – schalte zurück." >&2
   if [ -n "$PREVIOUS" ]; then
-    ln -sfn "$PREVIOUS" "$BASE/current"; reload_services; php "$PREVIOUS/artisan" up || true
+    ln -sfn "$PREVIOUS" "$BASE/current"; reload_services; "$PHP" "$PREVIOUS/artisan" up || true
     echo "Zurückgeschaltet auf $PREVIOUS. Fehlerursache: $BASE/shared/storage/logs" >&2
   fi
   exit 1

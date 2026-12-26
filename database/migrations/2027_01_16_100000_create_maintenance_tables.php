@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('interval_time_unit', 10)->nullable();
             $table->decimal('interval_counter', 14, 2)->nullable();
             $table->text('interval_reason')->nullable();
+            $table->string('kind', 12)->default('maintenance'); // maintenance | inspection (getrennte Prüffrist: eigener Plan, eigene Regel)
+            $table->uuid('inspection_type_id')->nullable();
             $table->boolean('active')->default(true);
             $table->date('last_done_on')->nullable();
             $table->decimal('last_done_counter', 14, 2)->nullable();
@@ -36,7 +38,11 @@ return new class extends Migration
             $table->foreignUuid('tenant_id')->constrained('tenants')->restrictOnDelete();
             $table->foreignUuid('organization_id')->constrained('organizations')->restrictOnDelete();
             $table->foreignUuid('device_id')->constrained('devices')->restrictOnDelete();
-            $table->foreignUuid('maintenance_plan_id')->constrained('maintenance_plans')->restrictOnDelete();
+            $table->foreignUuid('maintenance_plan_id')->nullable()->constrained('maintenance_plans')->restrictOnDelete(); // leer bei Folgeaufgaben aus Mängeln
+            $table->string('kind', 12)->default('maintenance');
+            $table->uuid('inspection_type_id')->nullable();
+            $table->string('result', 24)->nullable(); // Prüfung: passed | passed_with_findings | failed
+            $table->json('measurements')->nullable(); // Soll-/Istwerte mit Quelle
             $table->foreignUuid('rule_version_id')->nullable()->constrained('deadline_rule_versions')->restrictOnDelete();
             $table->foreignUuid('checklist_version_id')->nullable()->constrained('checklist_versions')->restrictOnDelete();
             $table->string('title', 200);

@@ -13,6 +13,7 @@ use App\Models\DeviceStatusEvent;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
 use App\Models\InstrumentUsage;
+use App\Models\ResultVersion;
 use App\Models\Role;
 use App\Models\TrainingParticipant;
 use App\Models\UserOrganization;
@@ -45,6 +46,7 @@ class PolicyCoverageTest extends TestCase
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)
         InstrumentUsage::class, // Einsätze, Zugriff über die Durchführung
         Calibration::class, // Zugriff über das Messmittel (MeasuringInstrumentPolicy)
         ChecklistItem::class, // Punkte, Zugriff nur über die Version (ChecklistVersionPolicy)

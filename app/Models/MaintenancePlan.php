@@ -17,7 +17,7 @@ class MaintenancePlan extends Model
 
     protected $fillable = [
         'tenant_id', 'organization_id', 'device_id', 'deadline_requirement_id', 'checklist_id', 'assignee_id', 'interval_time_value', 'interval_time_unit', 'interval_counter',
-        'interval_reason', 'active', 'last_done_on', 'last_done_counter', 'last_due_on', 'notes',
+        'interval_reason', 'kind', 'inspection_type_id', 'active', 'last_done_on', 'last_done_counter', 'last_due_on', 'notes',
     ];
 
     protected function casts(): array

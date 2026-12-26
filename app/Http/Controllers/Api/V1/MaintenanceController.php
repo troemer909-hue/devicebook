@@ -22,7 +22,7 @@ class MaintenanceController extends Controller
     {
         $this->authorize('view', $device);
 
-        return MaintenancePlanResource::collection(MaintenancePlan::query()->where('device_id', $device->id)->with(['device', 'requirement'])->get());
+        return MaintenancePlanResource::collection(MaintenancePlan::query()->where('device_id', $device->id)->where('kind', 'maintenance')->with(['device', 'requirement'])->get());
     }
 
     public function storePlan(MaintenancePlanRequest $request, Device $device, MaintenanceManager $maintenance): JsonResponse
@@ -44,7 +44,7 @@ class MaintenanceController extends Controller
     public function tasks(Request $request): AnonymousResourceCollection
     {
         $this->authorize('viewAny', MaintenanceTask::class);
-        $q = MaintenanceTask::query()->whereIn('device_id', Device::query()->visibleTo($request->user())->select('devices.id'))->orderByRaw('due_on IS NULL')->orderBy('due_on');
+        $q = MaintenanceTask::query()->where('kind', 'maintenance')->whereIn('device_id', Device::query()->visibleTo($request->user())->select('devices.id'))->orderByRaw('due_on IS NULL')->orderBy('due_on');
         foreach (['status', 'device_id', 'assignee_id'] as $f) {
             if ($request->filled($f)) {
                 $q->where($f, $request->query($f));

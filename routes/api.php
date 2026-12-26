@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ImportController;
+use App\Http\Controllers\Api\V1\InspectionController;
 use App\Http\Controllers\Api\V1\InstrumentController;
 use App\Http\Controllers\Api\V1\LabelController;
 use App\Http\Controllers\Api\V1\MaintenanceController;
@@ -124,6 +125,17 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Prüfungen (DB-069): Rechte wie die Wartung (maintenance.*)
+        Route::get('/inspection-types', [InspectionController::class, 'types'])->middleware('can:maintenance.view');
+        Route::post('/inspection-types', [InspectionController::class, 'storeType'])->middleware('can:maintenance.manage');
+        Route::get('/devices/{device}/inspection-plans', [InspectionController::class, 'plans'])->middleware('can:maintenance.view');
+        Route::post('/devices/{device}/inspection-plans', [InspectionController::class, 'storePlan'])->middleware('can:maintenance.manage');
+        Route::get('/inspection-tasks', [InspectionController::class, 'tasks'])->middleware('can:maintenance.view');
+        Route::post('/inspection-tasks/{inspectionTask}/complete', [InspectionController::class, 'complete'])->middleware('can:maintenance.perform');
+        Route::get('/inspection-tasks/{inspectionTask}/versions', [InspectionController::class, 'versions'])->middleware('can:maintenance.view');
+        Route::post('/inspection-tasks/{reviewedTask}/amend', [InspectionController::class, 'amend'])->middleware('can:maintenance.perform');
+        Route::get('/findings', [InspectionController::class, 'findings'])->middleware('can:maintenance.view');
+        Route::post('/findings/{finding}/resolve', [InspectionController::class, 'resolveFinding'])->middleware('can:maintenance.perform');
         // Messmittel und Kalibrierung (DB-068)
         Route::get('/instruments', [InstrumentController::class, 'index'])->middleware('can:instruments.view');
         Route::post('/instruments', [InstrumentController::class, 'store'])->middleware('can:instruments.manage');

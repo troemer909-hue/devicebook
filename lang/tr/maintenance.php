@@ -16,4 +16,13 @@ return [
     'result_required' => '"{label}" maddesi zorunludur.',
     'result_boolean' => 'Lütfen evet veya hayır girin.',
     'result_numeric' => 'Lütfen bir sayı girin.',
+    'inspection_type_unknown' => 'Muayene türü bilinmiyor.',
+    'inspection_type_taken' => 'Bu adda bir muayene türü zaten var.',
+    'amend_only_done_inspection' => 'Yalnızca tamamlanmış bir muayenenin sonucu düzeltilebilir.',
+    'amend_reason_required' => 'Düzeltme için bir gerekçe gerekir.',
+    'finding_resolved' => 'Bulgu zaten giderildi.',
+    'result_invalid' => 'Lütfen bir sonuç girin (geçti, bulgularla geçti, kaldı).',
+    'passed_without_findings' => 'Geçen bir muayenenin bulgusu olmaz.',
+    'findings_required' => 'Bu sonuç için en az bir bulgu girilmelidir.',
+    'follow_up_title' => 'Bulguyu gider: :text',
 ];

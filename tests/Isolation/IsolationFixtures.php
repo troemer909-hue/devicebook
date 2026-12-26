@@ -25,7 +25,9 @@ use App\Models\DocumentVersion;
 use App\Models\ExportRun;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
+use App\Models\Finding;
 use App\Models\ImportRun;
+use App\Models\InspectionType;
 use App\Models\Installation;
 use App\Models\LabelBatch;
 use App\Models\MaintenancePlan;
@@ -36,6 +38,7 @@ use App\Models\ModelDocument;
 use App\Models\ModelRevision;
 use App\Models\ModelVariant;
 use App\Models\Organization;
+use App\Models\ResultVersion;
 use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
@@ -189,6 +192,14 @@ final class IsolationFixtures
                 return ['id' => $h->id, 'marker' => $h->performed_by_name];
             },
             // Installation und Einweisung am Gerät des Kunden A1; marker = Notiz bzw. Thema
+            'inspectionTask' => fn ($tenant, $org) => self::inspectionTask($tenant, $org, false),
+            'reviewedTask' => fn ($tenant, $org) => self::inspectionTask($tenant, $org, true),
+            'finding' => function ($tenant, $org) {
+                $t = self::inspectionTask($tenant, $org, true);
+                $f = Finding::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => MaintenanceTask::query()->findOrFail($t['id'])->device_id, 'maintenance_task_id' => $t['id'], 'severity' => 'minor', 'description' => 'Fixture-Mangel '.uniqid(), 'status' => 'open']);
+
+                return ['id' => $f->id, 'marker' => $f->description];
+            },
             'instrument' => function ($tenant) {
                 $i = MeasuringInstrument::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Messmittel '.uniqid(), 'calibration_interval_months' => 12]);
 
@@ -311,6 +322,17 @@ final class IsolationFixtures
         return ['reason' => 'Fixture-Freigabe'];
     }
 
+    /** @return array<string, string> */
+    private static function inspectionPlanPayload(string $deviceId): array
+    {
+        return app(TenantContext::class)->runAsSystem('isolation.fixture', function () use ($deviceId) {
+            $device = Device::query()->findOrFail($deviceId);
+            $type = InspectionType::query()->create(['tenant_id' => $device->tenant_id, 'name' => 'Fixture-Prüfart '.uniqid()]);
+
+            return ['deadline_requirement_id' => self::deviceRequirement($device, 'inspection')->id, 'inspection_type_id' => $type->id];
+        });
+    }
+
     private static function planRequirementId(string $deviceId): string
     {
         return app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => self::deviceRequirement(Device::query()->findOrFail($deviceId))->id);
@@ -355,7 +377,11 @@ final class IsolationFixtures
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
+            'POST api/v1/devices/{device}/inspection-plans' => self::inspectionPlanPayload($ids['device']),
             'POST api/v1/devices/{device}/maintenance-plans' => ['deadline_requirement_id' => self::planRequirementId($ids['device'])],
+            'POST api/v1/inspection-tasks/{inspectionTask}/complete' => ['completed_on' => '2026-06-03', 'result' => 'passed'],
+            'POST api/v1/inspection-tasks/{reviewedTask}/amend' => ['result' => 'failed', 'reason' => 'Korrektur', 'findings' => [['severity' => 'minor', 'description' => 'Fixture']]],
+            'POST api/v1/findings/{finding}/resolve' => ['resolved_on' => '2026-06-05'],
             'PATCH api/v1/instruments/{instrument}' => ['notes' => 'Geändert '.uniqid()],
             'POST api/v1/instruments/{instrument}/calibrations' => ['calibrated_on' => '2026-01-10', 'result' => 'passed'],
             'PATCH api/v1/maintenance-plans/{maintenancePlan}' => ['notes' => 'Geändert '.uniqid()],
@@ -428,6 +454,21 @@ final class IsolationFixtures
         };
     }
 
+    /** Prüfaufgabe (offen oder abgeschlossen mit Ergebnisfassung 1) an einem Fixture-Gerät. */
+    private static function inspectionTask(Tenant $tenant, Organization $org, bool $done): array
+    {
+        $plan = self::maintenancePlan($tenant, $org);
+        $t = MaintenanceTask::query()->create([
+            'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $plan->device_id, 'maintenance_plan_id' => $plan->id, 'kind' => 'inspection', 'title' => 'Fixture-Prüfung '.uniqid(),
+            'status' => $done ? 'done' : 'open', 'open_key' => $done ? null : $plan->id, 'due_on' => '2026-06-01', 'completed_on' => $done ? '2026-06-02' : null, 'result' => $done ? 'passed' : null,
+        ]);
+        if ($done) {
+            ResultVersion::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'maintenance_task_id' => $t->id, 'version' => 1, 'result' => 'passed']);
+        }
+
+        return ['id' => $t->id, 'marker' => $t->title];
+    }
+
     /** Wartungsplan an einem Fixture-Gerät mit freigegebener Regel (ohne Aufgabe). */
     private static function maintenancePlan(Tenant $tenant, Organization $org): MaintenancePlan
     {
@@ -438,9 +479,9 @@ final class IsolationFixtures
     }
 
     /** Wartungsanforderung mit freigegebener Zeitregel zum Typ des Geräts. */
-    public static function deviceRequirement(Device $device): DeadlineRequirement
+    public static function deviceRequirement(Device $device, string $kind = 'maintenance'): DeadlineRequirement
     {
-        $req = DeadlineRequirement::query()->create(['tenant_id' => $device->tenant_id, 'device_type_id' => $device->device_type_id, 'kind' => 'maintenance', 'name' => 'Fixture-Wartung '.uniqid()]);
+        $req = DeadlineRequirement::query()->create(['tenant_id' => $device->tenant_id, 'device_type_id' => $device->device_type_id, 'kind' => $kind, 'name' => 'Fixture-Wartung '.uniqid()]);
         $v = DeadlineRuleVersion::query()->create([
             'tenant_id' => $device->tenant_id, 'deadline_requirement_id' => $req->id, 'version' => 1, 'interval_type' => 'time', 'time_value' => 12, 'time_unit' => 'months',
             'source_kind' => 'manufacturer', 'source_text' => 'Fixture-Quelle',

@@ -19,6 +19,7 @@ class MaintenancePlanRequest extends FormRequest
 
         return [
             'deadline_requirement_id' => $create ? ['required', 'uuid'] : ['prohibited'],
+            'inspection_type_id' => ['nullable', 'uuid'],
             'checklist_id' => ['nullable', 'uuid'],
             'assignee_id' => ['nullable', 'uuid'],
             'active' => $create ? ['prohibited'] : ['sometimes', 'boolean'],

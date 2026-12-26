@@ -17,16 +17,16 @@ class MaintenanceTask extends Model
 
     protected $fillable = [
         'tenant_id', 'organization_id', 'device_id', 'maintenance_plan_id', 'rule_version_id', 'checklist_version_id', 'title', 'status', 'open_key', 'due_on', 'due_counter',
-        'planned_for', 'planned_note', 'assignee_id', 'completed_on', 'completed_by', 'counter_at_completion', 'results', 'has_deviations', 'note',
+        'planned_for', 'planned_note', 'assignee_id', 'completed_on', 'completed_by', 'counter_at_completion', 'kind', 'inspection_type_id', 'result', 'measurements', 'results', 'has_deviations', 'note',
     ];
 
-    protected array $auditExclude = ['results'];
+    protected array $auditExclude = ['results', 'measurements'];
 
     protected function casts(): array
     {
         return [
             'due_on' => 'date:Y-m-d', 'planned_for' => 'date:Y-m-d', 'completed_on' => 'date:Y-m-d', 'due_counter' => 'float', 'counter_at_completion' => 'float',
-            'results' => 'array', 'has_deviations' => 'bool',
+            'results' => 'array', 'measurements' => 'array', 'has_deviations' => 'bool',
         ];
     }
 

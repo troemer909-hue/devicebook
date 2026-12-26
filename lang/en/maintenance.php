@@ -16,4 +16,13 @@ return [
     'result_required' => 'The item "{label}" is required.',
     'result_boolean' => 'Please answer yes or no.',
     'result_numeric' => 'Please enter a number.',
+    'inspection_type_unknown' => 'The inspection type is unknown.',
+    'inspection_type_taken' => 'An inspection type with this name already exists.',
+    'amend_only_done_inspection' => 'Only the result of a completed inspection can be corrected.',
+    'amend_reason_required' => 'A correction needs a reason.',
+    'finding_resolved' => 'The finding is already resolved.',
+    'result_invalid' => 'Please give a result (passed, passed with findings, failed).',
+    'passed_without_findings' => 'A passed inspection has no findings.',
+    'findings_required' => 'This result requires at least one finding.',
+    'follow_up_title' => 'Rectify finding: :text',
 ];

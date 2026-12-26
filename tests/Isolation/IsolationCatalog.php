@@ -18,6 +18,7 @@ use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
 use Tests\Feature\Imports\ImportTest;
+use Tests\Feature\Maintenance\InspectionTest;
 use Tests\Feature\Maintenance\InstrumentTest;
 use Tests\Feature\Maintenance\MaintenanceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
@@ -190,6 +191,16 @@ final class IsolationCatalog
             'POST api/v1/devices/{device}/handover' => ['type' => 'probe'],
             'GET api/v1/device-handovers/{handover}' => ['type' => 'probe'],
             'GET api/v1/device-handovers' => ['type' => 'list', 'test' => HandoverTest::class.'::test_vorbesitzer_verliert_zugriff_und_behaelt_archivkopie'],
+            'GET api/v1/inspection-types' => ['type' => 'list', 'test' => InspectionTest::class.'::test_pruefarten_liste_und_mandantentrennung'],
+            'POST api/v1/inspection-types' => ['type' => 'self', 'test' => InspectionTest::class.'::test_pruefarten_liste_und_mandantentrennung'],
+            'GET api/v1/devices/{device}/inspection-plans' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/inspection-plans' => ['type' => 'probe'],
+            'GET api/v1/inspection-tasks' => ['type' => 'list', 'test' => InspectionTest::class.'::test_ergebnis_mit_maengeln_folgeaufgabe_und_fassungen'],
+            'POST api/v1/inspection-tasks/{inspectionTask}/complete' => ['type' => 'probe'],
+            'GET api/v1/inspection-tasks/{inspectionTask}/versions' => ['type' => 'probe'],
+            'POST api/v1/inspection-tasks/{reviewedTask}/amend' => ['type' => 'probe'],
+            'GET api/v1/findings' => ['type' => 'list', 'test' => InspectionTest::class.'::test_ergebnis_mit_maengeln_folgeaufgabe_und_fassungen'],
+            'POST api/v1/findings/{finding}/resolve' => ['type' => 'probe'],
             'GET api/v1/instruments' => ['type' => 'list', 'test' => InstrumentTest::class.'::test_liste_und_mandantentrennung'],
             'POST api/v1/instruments' => ['type' => 'self', 'test' => InstrumentTest::class.'::test_anlegen_und_aendern'],
             'GET api/v1/instruments/{instrument}' => ['type' => 'probe'],

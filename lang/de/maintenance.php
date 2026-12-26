@@ -16,4 +16,13 @@ return [
     'result_required' => 'Der Punkt „{label}“ ist ein Pflichtpunkt.',
     'result_boolean' => 'Bitte Ja oder Nein angeben.',
     'result_numeric' => 'Bitte eine Zahl angeben.',
+    'inspection_type_unknown' => 'Die Prüfart ist unbekannt.',
+    'inspection_type_taken' => 'Eine Prüfart mit diesem Namen gibt es bereits.',
+    'amend_only_done_inspection' => 'Nur das Ergebnis einer abgeschlossenen Prüfung kann korrigiert werden.',
+    'amend_reason_required' => 'Eine Korrektur braucht eine Begründung.',
+    'finding_resolved' => 'Der Mangel ist bereits erledigt.',
+    'result_invalid' => 'Bitte ein Ergebnis angeben (bestanden, mit Mängeln bestanden, nicht bestanden).',
+    'passed_without_findings' => 'Eine bestandene Prüfung hat keine Mängel.',
+    'findings_required' => 'Bei diesem Ergebnis ist mindestens ein Mangel anzugeben.',
+    'follow_up_title' => 'Mängelbeseitigung: :text',
 ];

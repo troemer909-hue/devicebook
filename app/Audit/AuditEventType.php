@@ -61,6 +61,9 @@ enum AuditEventType: string
     case QrIssued = 'device.qr_issued';
     case DeviceHandedOver = 'device.handed_over';
     case MaintenanceCompleted = 'maintenance.completed';
+    case InspectionCompleted = 'inspection.completed';
+    case InspectionAmended = 'inspection.amended';
+    case FindingResolved = 'finding.resolved';
     case TrainingAnonymized = 'training.anonymized';
     case TrainingParticipantsChanged = 'training.participants_changed';
     case QrDeactivated = 'device.qr_deactivated';

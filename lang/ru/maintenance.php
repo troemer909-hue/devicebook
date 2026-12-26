@@ -13,7 +13,7 @@ return [
     'task_closed' => 'Задача уже завершена или отменена.',
     'no_checklist' => 'У задачи нет чек-листа; результаты внести нельзя.',
     'result_unknown' => 'Пункт не относится к чек-листу.',
-    'result_required' => 'Пункт «{label}» обязателен.',
+    'result_required' => 'Пункт «:label» обязателен.',
     'result_boolean' => 'Укажите «да» или «нет».',
     'result_numeric' => 'Введите число.',
     'inspection_type_unknown' => 'Вид проверки неизвестен.',

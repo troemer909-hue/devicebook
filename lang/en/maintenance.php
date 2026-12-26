@@ -13,7 +13,7 @@ return [
     'task_closed' => 'The task is already completed or cancelled.',
     'no_checklist' => 'The task has no checklist; results cannot be recorded.',
     'result_unknown' => 'The item does not belong to the checklist.',
-    'result_required' => 'The item "{label}" is required.',
+    'result_required' => 'The item ":label" is required.',
     'result_boolean' => 'Please answer yes or no.',
     'result_numeric' => 'Please enter a number.',
     'inspection_type_unknown' => 'The inspection type is unknown.',

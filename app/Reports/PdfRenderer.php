@@ -31,6 +31,7 @@ class PdfRenderer
             .'h1{font-size:16pt;margin:0 0 4mm}h2{font-size:11.5pt;margin:7mm 0 2mm;border-bottom:0.3mm solid #444;padding-bottom:1mm}'
             .'table{border-collapse:collapse;width:100%}td,th{padding:1.2mm 1.6mm;vertical-align:top;text-align:left;word-wrap:break-word}'
             .'table.kv td.k{width:34%;color:#444}table.grid th,table.grid td{border:0.2mm solid #888}table.grid th{background:#eee}'
+            .'.img{margin:2mm 0;page-break-inside:avoid}.cap{font-size:8pt;color:#444}tr{page-break-inside:avoid}'
             .'.foot{position:fixed;bottom:-12mm;left:0;right:0;font-size:8pt;color:#555;text-align:center}</style></head><body>';
         $html .= '<h1>'.$e($doc->title).'</h1>';
         if ($doc->facts !== []) {
@@ -42,12 +43,18 @@ class PdfRenderer
         }
         foreach ($doc->sections as $s) {
             $html .= '<h2>'.$e((string) ($s['heading'] ?? '')).'</h2>';
+            if (! empty($s['text'])) {
+                $html .= '<p>'.nl2br($e((string) $s['text'])).'</p>';
+            }
             if (! empty($s['rows'])) {
                 $html .= '<table class="kv">';
                 foreach ($s['rows'] as [$k, $v]) {
                     $html .= '<tr><td class="k">'.$e($k).'</td><td>'.nl2br($e($v)).'</td></tr>';
                 }
                 $html .= '</table>';
+            }
+            foreach ($s['images'] ?? [] as $img) {
+                $html .= '<div class="img"><img src="'.$e((string) $img['src']).'" style="max-width:120mm;max-height:90mm"><br><span class="cap">'.$e((string) $img['caption']).'</span></div>';
             }
             if (! empty($s['table'])) {
                 $html .= '<table class="grid"><tr>';

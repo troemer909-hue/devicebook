@@ -32,10 +32,7 @@ class ReportController extends Controller
         if ($subjectId === null) {
             throw ValidationException::withMessages(['subject_id' => __('reports.subject_unknown')]);
         }
-        $report = $reports->request($request->user(), $type, $subjectId, $request->validated('locale') ?? $request->user()->locale->value, $request->validated('visibility') ?? 'internal');
-        if ($report->device_id !== $device->id) {
-            throw ValidationException::withMessages(['subject_id' => __('reports.subject_unknown')]);
-        }
+        $report = $reports->request($request->user(), $device, $type, $subjectId, $request->validated('locale') ?? $request->user()->locale->value, $request->validated('visibility') ?? 'internal');
 
         return (new ReportResource($report))->response()->setStatusCode($report->wasRecentlyCreated ? 202 : 200);
     }

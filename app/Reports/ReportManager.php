@@ -43,7 +43,7 @@ class ReportManager
     }
 
     /** Gegenstand finden (im Mandantenkontext des Aufrufers) und Auftrag anlegen. Ein bereits fertiges Protokoll gleicher Eingabe wird wiederverwendet. */
-    public function request(User $user, string $type, string $subjectId, string $locale, string $visibility = 'internal'): Report
+    public function request(User $user, Device $expected, string $type, string $subjectId, string $locale, string $visibility = 'internal'): Report
     {
         $definition = $this->definition($type);
         $subject = $definition->subject($subjectId);
@@ -51,6 +51,9 @@ class ReportManager
             throw ValidationException::withMessages(['subject_id' => __('reports.subject_unknown')]);
         }
         $device = $definition->device($subject);
+        if ($device->id !== $expected->id) {
+            throw ValidationException::withMessages(['subject_id' => __('reports.subject_unknown')]);
+        }
         $hash = $definition->build($subject, $locale)->hash();
         $existing = Report::query()->where('report_type', $type)->where('subject_id', $subjectId)->where('locale', $locale)->where('input_hash', $hash)->where('status', 'done')->orderByDesc('created_at')->first();
         if ($existing) {

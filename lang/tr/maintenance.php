@@ -13,7 +13,7 @@ return [
     'task_closed' => 'Görev zaten tamamlandı veya iptal edildi.',
     'no_checklist' => 'Görevin kontrol listesi yok; sonuç kaydedilemez.',
     'result_unknown' => 'Madde kontrol listesine ait değil.',
-    'result_required' => '"{label}" maddesi zorunludur.',
+    'result_required' => '":label" maddesi zorunludur.',
     'result_boolean' => 'Lütfen evet veya hayır girin.',
     'result_numeric' => 'Lütfen bir sayı girin.',
     'inspection_type_unknown' => 'Muayene türü bilinmiyor.',

@@ -13,7 +13,7 @@ return [
     'task_closed' => 'Die Aufgabe ist bereits abgeschlossen oder abgebrochen.',
     'no_checklist' => 'Die Aufgabe hat keine Checkliste; Ergebnisse können nicht erfasst werden.',
     'result_unknown' => 'Der Punkt gehört nicht zur Checkliste.',
-    'result_required' => 'Der Punkt „{label}“ ist ein Pflichtpunkt.',
+    'result_required' => 'Der Punkt „:label“ ist ein Pflichtpunkt.',
     'result_boolean' => 'Bitte Ja oder Nein angeben.',
     'result_numeric' => 'Bitte eine Zahl angeben.',
     'inspection_type_unknown' => 'Die Prüfart ist unbekannt.',

@@ -55,6 +55,8 @@ return [
         'integration_linked' => 'Интеграция связана',
         'integration_unlinked' => 'Связь с интеграцией снята',
         'integration_imported' => 'Импортировано из интеграции',
+        'temporary_access_invited' => 'Приглашён временный доступ',
+        'temporary_access_revoked' => 'Временный доступ отозван',
         'export_created' => 'Экспорт создан',
         'status_changed' => 'Статус изменён',
         'record_locked' => 'Запись заблокирована',

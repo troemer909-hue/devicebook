@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Actions\Support\SupportAccessManager;
+use App\Actions\Users\TemporaryAccessManager;
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
 use App\Enums\TenantStatus;
@@ -40,6 +41,10 @@ class SetTenantContext
                 abort(403, __('users.disabled'));
             }
             $this->context->set($user->tenant_id, $user->contextOrganizationIds());
+            // Zeitlich begrenzter Zugang (DB-099): abgelaufen oder widerrufen endet sofort, auch ohne Job
+            if (! app(TemporaryAccessManager::class)->validFor($user)) {
+                abort(403, __('users.temporary_ended'));
+            }
         } elseif ($user !== null && $user->is_platform_admin && $user->active_support_grant_id !== null) {
             return $this->handleSupportAccess($request, $next, $user);
         } else {

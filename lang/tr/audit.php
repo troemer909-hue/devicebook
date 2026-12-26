@@ -55,6 +55,8 @@ return [
         'integration_linked' => 'Entegrasyon bağlandı',
         'integration_unlinked' => 'Entegrasyon bağlantısı kaldırıldı',
         'integration_imported' => 'Entegrasyondan aktarıldı',
+        'temporary_access_invited' => 'Süreli erişim davet edildi',
+        'temporary_access_revoked' => 'Süreli erişim iptal edildi',
         'export_created' => 'Dışa aktarma oluşturuldu',
         'status_changed' => 'Durum değişti',
         'record_locked' => 'Kayıt kilitlendi',

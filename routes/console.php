@@ -44,3 +44,6 @@ Schedule::command('notifications:digest')->dailyAt('07:10');
 // Bizzify (DB-097/098): nur für den Eastcon-Mandanten; ohne Konfiguration ohne Wirkung
 Schedule::command('integrations:bizzify --pull')->hourly();
 Schedule::command('integrations:bizzify --outbox')->everyTenMinutes();
+
+// Externe Prüfer (DB-099): abgelaufene Zugänge beenden; die Middleware sperrt zusätzlich bei jeder Anfrage sofort
+Schedule::command('access:expire-temporary')->everyMinute();

@@ -55,6 +55,8 @@ return [
         'integration_linked' => 'Anbindung verknüpft',
         'integration_unlinked' => 'Anbindung gelöst',
         'integration_imported' => 'Aus Anbindung übernommen',
+        'temporary_access_invited' => 'Zeitlich begrenzter Zugang eingeladen',
+        'temporary_access_revoked' => 'Zeitlich begrenzter Zugang widerrufen',
         'export_created' => 'Export erstellt',
         'status_changed' => 'Status geändert',
         'record_locked' => 'Datensatz gesperrt',

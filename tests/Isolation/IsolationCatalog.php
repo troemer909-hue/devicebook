@@ -35,6 +35,7 @@ use Tests\Feature\Platform\TenantAdministrationTest;
 use Tests\Feature\Service\AppointmentTest;
 use Tests\Feature\Service\ServiceRequestTest;
 use Tests\Feature\Sites\SiteManagementTest;
+use Tests\Feature\Users\TemporaryAccessTest;
 use Tests\Feature\Users\UserManagementTest;
 use Tests\Feature\Warranty\WarrantyTest;
 
@@ -187,6 +188,9 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/temporary-access' => ['type' => 'list', 'test' => TemporaryAccessTest::class.'::test_einladung_nur_fuer_eigene_kunden_und_liste_nur_eigener_mandant'],
+            'POST api/v1/temporary-access' => ['type' => 'self', 'test' => TemporaryAccessTest::class.'::test_einladung_nur_fuer_eigene_kunden_und_liste_nur_eigener_mandant'],
+            'POST api/v1/temporary-access/{access}/revoke' => ['type' => 'probe'],
             'GET api/v1/integrations/bizzify' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_nur_eastcon_mandant_und_ohne_bizzify_nutzbar'],
             'PUT api/v1/integrations/bizzify' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_nur_eastcon_mandant_und_ohne_bizzify_nutzbar'],
             'GET api/v1/integrations/bizzify/contacts' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_kontaktabgleich_und_verknuepfung'],

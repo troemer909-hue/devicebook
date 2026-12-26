@@ -4,6 +4,7 @@ namespace Tests\Isolation;
 
 use App\Enums\OrganizationScope;
 use App\Enums\ReleaseStatus;
+use App\Enums\UserStatus;
 use App\Models\Appointment;
 use App\Models\Brand;
 use App\Models\Checklist;
@@ -46,6 +47,7 @@ use App\Models\ServiceRequest;
 use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
+use App\Models\TemporaryAccess;
 use App\Models\Tenant;
 use App\Models\Training;
 use App\Models\TrainingParticipant;
@@ -225,6 +227,12 @@ final class IsolationFixtures
                 $a = Appointment::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'service_request_id' => $r->id, 'device_id' => $r->device_id, 'starts_at' => '2027-03-01 09:00:00', 'ends_at' => '2027-03-01 10:00:00', 'status' => 'proposed', 'note' => 'Fixture-Marker-'.uniqid()]);
 
                 return ['id' => $a->id, 'marker' => $a->note];
+            },
+            'access' => function ($tenant, $org) {
+                $u = User::factory()->create(['tenant_id' => $tenant->id, 'organization_scope' => OrganizationScope::Assigned, 'status' => UserStatus::Active]);
+                $a = TemporaryAccess::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'user_id' => $u->id, 'purpose' => 'Fixture-Marker-'.uniqid(), 'expires_at' => now()->addDays(10)]);
+
+                return ['id' => $a->id, 'marker' => $a->purpose];
             },
             'warranty' => function ($tenant, $org) {
                 $w = self::warranty($tenant, $org);
@@ -478,6 +486,7 @@ final class IsolationFixtures
             'POST api/v1/warranties/{warranty}/extensions' => ['new_ends_on' => '2030-01-01', 'reason' => 'Probe'],
             'POST api/v1/warranties/{warranty}/claims' => ['reported_on' => '2026-06-01', 'description' => 'Probe-Fall'],
             'PATCH api/v1/warranty-claims/{warrantyClaim}' => ['status' => 'accepted'],
+            'POST api/v1/temporary-access/{access}/revoke' => ['reason' => 'Probe'],
             'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],

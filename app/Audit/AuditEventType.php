@@ -57,6 +57,8 @@ enum AuditEventType: string
     case IntegrationLinked = 'integration.linked';
     case IntegrationUnlinked = 'integration.unlinked';
     case IntegrationImported = 'integration.imported';
+    case TemporaryAccessInvited = 'temporary_access.invited';
+    case TemporaryAccessRevoked = 'temporary_access.revoked';
     case ExportCreated = 'export.created';
     case ExportDownloaded = 'export.downloaded';
     case StatusChanged = 'status.changed';

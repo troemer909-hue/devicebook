@@ -52,6 +52,7 @@ return [
                 'technician' => ['view', 'view_all'],
                 'employee' => ['view', 'view_all'],
                 'read_only' => ['view', 'view_all'],
+                'external_inspector' => ['view', 'view_all'],
             ],
         ],
         // Geräte (Geräteakte, DB-047): Anlegen/Ändern; „decommission“ = außer Betrieb nehmen
@@ -65,6 +66,7 @@ return [
                 'technician' => ['view', 'manage'],
                 'employee' => ['view'],
                 'read_only' => ['view'],
+                'external_inspector' => ['view'],
             ],
         ],
         // Messmittel (DB-068): gehören dem Servicebetrieb; Kunden haben keinen Zugriff
@@ -87,6 +89,7 @@ return [
                 'site_manager' => ['view'],
                 'employee' => ['view'],
                 'read_only' => ['view'],
+                'external_inspector' => ['view'],
             ],
         ],
         // Service Desk (DB-080): erfassen = create; antworten/stornieren = reply (auch Kunden); Zuweisen, Abschluss, Wiedereröffnung = manage; Arbeiten dokumentieren und bearbeiten = work
@@ -133,6 +136,7 @@ return [
                 'technician' => ['view', 'manage'],
                 'employee' => ['view'],
                 'read_only' => ['view'],
+                'external_inspector' => ['view'],
             ],
         ],
         'roles' => [

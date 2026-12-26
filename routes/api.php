@@ -46,6 +46,7 @@ use App\Http\Controllers\Api\V1\ServiceRequestController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
+use App\Http\Controllers\Api\V1\TemporaryAccessController;
 use App\Http\Controllers\Api\V1\TranslationController;
 use App\Http\Controllers\Api\V1\TypeMigrationController;
 use App\Http\Controllers\Api\V1\UserController;
@@ -150,6 +151,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
         Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
+        // Zeitlich begrenzter Zugang externer Prüfer (DB-099)
+        Route::get('/temporary-access', [TemporaryAccessController::class, 'index'])->middleware('can:users.view');
+        Route::post('/temporary-access', [TemporaryAccessController::class, 'store'])->middleware('can:users.manage');
+        Route::post('/temporary-access/{access}/revoke', [TemporaryAccessController::class, 'revoke'])->middleware('can:users.manage');
         // Bizzify nur für den Eastcon-Mandanten (DB-097/098); andere Mandanten erhalten 404
         Route::get('/integrations/bizzify', [BizzifyController::class, 'status'])->middleware('can:settings.view');
         Route::put('/integrations/bizzify', [BizzifyController::class, 'setEnabled'])->middleware('can:settings.manage');

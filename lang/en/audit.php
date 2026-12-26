@@ -55,6 +55,8 @@ return [
         'integration_linked' => 'Integration linked',
         'integration_unlinked' => 'Integration unlinked',
         'integration_imported' => 'Imported from integration',
+        'temporary_access_invited' => 'Temporary access invited',
+        'temporary_access_revoked' => 'Temporary access revoked',
         'export_created' => 'Export created',
         'status_changed' => 'Status changed',
         'record_locked' => 'Record locked',

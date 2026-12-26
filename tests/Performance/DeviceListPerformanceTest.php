@@ -4,6 +4,7 @@ namespace Tests\Performance;
 
 use App\Enums\OrganizationScope;
 use App\Models\Organization;
+use App\Models\Role;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -93,7 +94,7 @@ class DeviceListPerformanceTest extends TestCase
     {
         $this->actingAsSystem();
         $u = User::factory()->create(['tenant_id' => $tenant->id, 'organization_scope' => OrganizationScope::All]);
-        $u->roles()->attach(\App\Models\Role::query()->where('key', 'tenant_admin')->firstOrFail()->id);
+        $u->roles()->attach(Role::query()->where('key', 'tenant_admin')->firstOrFail()->id);
         $this->context()->leaveSystem();
         $this->context()->clear();
 

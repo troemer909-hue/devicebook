@@ -64,7 +64,7 @@ class MaintenanceController extends Controller
     {
         $this->authorize('view', $maintenanceTask);
 
-        return new MaintenanceTaskResource($maintenanceTask);
+        return (new MaintenanceTaskResource($maintenanceTask))->withChecklist();
     }
 
     public function schedule(MaintenanceTaskRequest $request, MaintenanceTask $maintenanceTask, MaintenanceManager $maintenance): MaintenanceTaskResource

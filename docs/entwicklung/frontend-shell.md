@@ -76,3 +76,12 @@
 
 ## Checklisten-Editor (DB-065)
 `/katalog/checklisten` (Liste, Anlage mit Art und Gerätetyp) und `/katalog/checklisten/:id` (Editor) im Katalog-Reiter „Checklisten“. Der Editor wechselt zwischen den Versionen; nur ein Entwurf ist bearbeitbar (Reihenfolge ↑/↓, Pflicht, Einheit, Soll/Bereich, Quelle), eine freigegebene Version ist schreibgeschützt, Änderungen laufen über „Neue Version ableiten“. „Vorschau“ rendert die Punkte mit `ChecklistPreview`, der Komponente, die auch die Durchführung (#71) nutzt; so entspricht die Vorschau der Durchführung. Serverfehler (422) erscheinen am betroffenen Punkt. Aktionen erfordern `catalog.manage`.
+
+## Wartung und Prüfung durchführen (DB-071)
+
+- Seite `/aufgaben/:id` (`TaskRunPage.vue`, Recht `maintenance.view`; Durchführen mit `maintenance.perform`). Die Aufgabe liefert die Punkte der **festgeschriebenen Checklistenversion** mit (`checklist_items`), auch ohne Katalogrecht.
+- Ablauf: ein Schritt je Checklistenpunkt (Ja/Nein mit großen Schaltflächen, Messwert mit Einheit, Sollbereich und Quelle sowie sofortiger Abweichungsanzeige, Text, Foto), Pflichtpunkte sperren „Weiter“, am Ende eine Zusammenfassung (fehlende Pflichtpunkte, Abweichungen) mit Datum, Bemerkung und Abschluss. Prüfungen zusätzlich: Ergebnis, Mängel (mit optionaler Folgeaufgabe) und – mit `devices.manage` – „Gerät sperren“; sie gehen über `/inspection-tasks/{id}/complete`.
+- Fotos werden als Dokument (`photo`) am Gerät abgelegt; das Ergebnis speichert die Dokument-ID. Dafür braucht der Nutzer `documents.manage`, sonst erscheint ein Hinweis.
+- **Lokaler Entwurfsspeicher** (`composables/draft.ts`, localStorage, Schlüssel `devicebook.draft.task.<id>`): jede Eingabe wird sofort gesichert; nach Verbindungsabbruch oder Neuladen wird der Entwurf wiederhergestellt (mit Option „verwerfen“) und erst nach erfolgreichem Abschluss gelöscht. Fotos werden nicht lokal vorgehalten; ein Verbindungsabbruch während des Hochladens erfordert eine Wiederholung.
+- Bedienung auf Smartphones: Schaltflächen mit mindestens 48–56 px Höhe, eine Spalte, Kamera-Aufnahme direkt über das Dateifeld.
+- Noch offen: die Einstiegsliste (Aufgaben, Kalender) folgt mit DB-076; bis dahin wird die Seite über den Aufgabenlink aufgerufen.

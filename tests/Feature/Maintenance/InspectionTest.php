@@ -198,6 +198,8 @@ class InspectionTest extends TestCase
         $tech = $this->user($this->a, SystemRole::Technician);
         $old = $this->api($lead, 'POST', '/api/v1/instruments', ['name' => 'Prüfgerät alt'])->json('data.id');
         $this->api($lead, 'POST', "/api/v1/instruments/$old/calibrations", ['calibrated_on' => now()->subYears(3)->toDateString(), 'result' => 'passed'])->assertCreated();
+        $items = $this->api($tech, 'GET', "/api/v1/maintenance-tasks/$t")->assertOk()->json('data.checklist_items');
+        $this->assertSame(['ableit'], array_column($items, 'key'), 'die Aufgabe liefert die Punkte der festgeschriebenen Version auch ohne Katalogrecht');
         $r = $this->api($tech, 'POST', "/api/v1/inspection-tasks/$t/complete", ['completed_on' => now()->toDateString(), 'result' => 'failed', 'results' => ['ableit' => 4.2], 'instrument_ids' => [$old],
             'findings' => [['severity' => 'major', 'description' => 'Ableitstrom zu hoch']]])->assertOk()->assertJsonPath('data.has_deviations', true)->assertJsonPath('data.instrument_warnings', 1);
         $m = $r->json('data.measurements.0');

@@ -22,6 +22,8 @@ export const routes: RouteRecordRaw[] = [
     { path: '/q/:token', name: 'qr', component: () => import('../pages/devices/QrResolvePage.vue') },
     { path: '/geraete/import', name: 'device-import', component: () => import('../pages/devices/ImportPage.vue'), meta: { permission: 'devices.import' } },
     { path: '/geraete/:id', name: 'device', component: () => import('../pages/devices/DevicePage.vue'), meta: { permission: 'devices.view' } },
+    // Wartung/Prüfung durchführen (DB-071); die Listen und der Kalender folgen mit DB-076
+    { path: '/aufgaben/:id', name: 'task', component: () => import('../pages/maintenance/TaskRunPage.vue'), meta: { permission: 'maintenance.view' } },
     { path: '/katalog', name: 'catalog', component: () => import('../pages/catalog/ModelsPage.vue'), meta: { permission: 'catalog.view' } },
     { path: '/katalog/modelle/:id', name: 'catalog-model', component: () => import('../pages/catalog/ModelDetailPage.vue'), meta: { permission: 'catalog.view' } },
     { path: '/katalog/hersteller', name: 'catalog-manufacturers', component: () => import('../pages/catalog/ManufacturersPage.vue'), meta: { permission: 'catalog.view' } },

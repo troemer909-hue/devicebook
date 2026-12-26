@@ -42,7 +42,7 @@ class NotificationDispatcher
                 if ($channel === 'in_app') {
                     UserNotification::query()->create(['tenant_id' => $user->tenant_id, 'user_id' => $user->id, 'event' => $event, 'category' => $category, 'dedupe_key' => $dedupeKey, 'params' => $params, 'link' => $link]);
                 } else {
-                    $this->email->send($user, $event, $category, $params, $pref?->frequency ?? 'immediate');
+                    $this->email->send($user, $event, $category, $params, $pref?->frequency ?? 'immediate', $link);
                 }
                 $sent[] = $channel;
             } catch (\Throwable $e) {

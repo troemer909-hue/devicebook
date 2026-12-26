@@ -37,3 +37,6 @@ Schedule::command('deadlines:evaluate')->hourly()->withoutOverlapping();
 
 // Benachrichtigungen (DB-088): Fristerinnerungen nach der stündlichen Bewertung; Dubletten schließt der eindeutige Schlüssel aus
 Schedule::command('notifications:deadlines')->hourlyAt(20)->withoutOverlapping();
+
+// Tägliche Zusammenfassung (DB-089)
+Schedule::command('notifications:digest')->dailyAt('07:10');

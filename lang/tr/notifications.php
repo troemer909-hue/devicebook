@@ -40,4 +40,22 @@ return [
         'completed' => 'Tamamlandı',
         'cancelled' => 'İptal edildi',
     ],
+    'mail' => [
+        'subject' => [
+            'deadline_soon' => 'Bir süre yaklaşıyor',
+            'deadline_overdue' => 'Bir süre geçti',
+            'service_created' => 'Yeni servis talebi',
+            'service_status' => 'Servis talebinin durumu değişti',
+            'service_assigned' => 'Servis talebi atandı',
+            'service_reply' => 'Servis talebinde yeni mesaj',
+            'appointment_proposed' => 'Randevu önerildi',
+            'appointment_rescheduled' => 'Randevu ertelendi',
+            'appointment_confirmed' => 'Randevu onaylandı',
+            'appointment_cancelled' => 'Randevu iptal edildi',
+        ],
+        'digest_subject' => 'Günlük özetiniz',
+        'digest_intro' => 'Son özetten bu yana :count olay oldu:',
+        'open' => 'DeviceBook\'te aç',
+        'settings_hint' => 'Kanalları ve sıklığı (hemen veya günlük) istediğiniz zaman buradan değiştirebilirsiniz: :url',
+    ],
 ];

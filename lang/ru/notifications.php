@@ -40,4 +40,22 @@ return [
         'completed' => 'Завершена',
         'cancelled' => 'Отменена',
     ],
+    'mail' => [
+        'subject' => [
+            'deadline_soon' => 'Приближается срок',
+            'deadline_overdue' => 'Срок просрочен',
+            'service_created' => 'Новая сервисная заявка',
+            'service_status' => 'Изменился статус сервисной заявки',
+            'service_assigned' => 'Сервисная заявка назначена',
+            'service_reply' => 'Новое сообщение по сервисной заявке',
+            'appointment_proposed' => 'Предложена встреча',
+            'appointment_rescheduled' => 'Встреча перенесена',
+            'appointment_confirmed' => 'Встреча подтверждена',
+            'appointment_cancelled' => 'Встреча отменена',
+        ],
+        'digest_subject' => 'Ваша ежедневная сводка',
+        'digest_intro' => 'С прошлой сводки произошло событий: :count.',
+        'open' => 'Открыть в DeviceBook',
+        'settings_hint' => 'Каналы и периодичность (сразу или раз в день) можно изменить здесь: :url',
+    ],
 ];

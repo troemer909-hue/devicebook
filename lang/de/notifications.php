@@ -40,4 +40,22 @@ return [
         'completed' => 'Abgeschlossen',
         'cancelled' => 'Storniert',
     ],
+    'mail' => [
+        'subject' => [
+            'deadline_soon' => 'Eine Frist läuft bald ab',
+            'deadline_overdue' => 'Eine Frist ist überfällig',
+            'service_created' => 'Neue Serviceanfrage',
+            'service_status' => 'Neuer Status einer Serviceanfrage',
+            'service_assigned' => 'Serviceanfrage zugewiesen',
+            'service_reply' => 'Neue Nachricht zu einer Serviceanfrage',
+            'appointment_proposed' => 'Terminvorschlag',
+            'appointment_rescheduled' => 'Termin verschoben',
+            'appointment_confirmed' => 'Termin bestätigt',
+            'appointment_cancelled' => 'Termin abgesagt',
+        ],
+        'digest_subject' => 'Ihre tägliche Zusammenfassung',
+        'digest_intro' => 'Seit der letzten Zusammenfassung gab es :count Ereignisse:',
+        'open' => 'In DeviceBook öffnen',
+        'settings_hint' => 'Kanäle und Häufigkeit (sofort oder täglich) können Sie jederzeit hier ändern: :url',
+    ],
 ];

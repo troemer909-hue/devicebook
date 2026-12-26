@@ -15,6 +15,7 @@ use App\Models\DocumentVersion;
 use App\Models\DueDate;
 use App\Models\DueDateChange;
 use App\Models\InstrumentUsage;
+use App\Models\NotificationDigestItem;
 use App\Models\NotificationLog;
 use App\Models\NotificationPreference;
 use App\Models\ResultVersion;
@@ -64,6 +65,7 @@ class PolicyCoverageTest extends TestCase
         UserNotification::class, // nur eigene Zeilen: jede Abfrage ist an user_id des Aufrufers gebunden
         NotificationPreference::class,
         NotificationLog::class,
+        NotificationDigestItem::class,
         WarrantyExtension::class, // Verlängerungen, Zugriff nur über die Garantie (WarrantyPolicy)
         WorkOrder::class, // Zugriff nur über die Serviceanfrage
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)

@@ -40,4 +40,22 @@ return [
         'completed' => 'Completed',
         'cancelled' => 'Cancelled',
     ],
+    'mail' => [
+        'subject' => [
+            'deadline_soon' => 'A deadline is approaching',
+            'deadline_overdue' => 'A deadline is overdue',
+            'service_created' => 'New service request',
+            'service_status' => 'Service request status changed',
+            'service_assigned' => 'Service request assigned',
+            'service_reply' => 'New message on a service request',
+            'appointment_proposed' => 'Appointment proposed',
+            'appointment_rescheduled' => 'Appointment rescheduled',
+            'appointment_confirmed' => 'Appointment confirmed',
+            'appointment_cancelled' => 'Appointment cancelled',
+        ],
+        'digest_subject' => 'Your daily summary',
+        'digest_intro' => 'Since the last summary there were :count events:',
+        'open' => 'Open in DeviceBook',
+        'settings_hint' => 'You can change channels and frequency (immediate or daily) at any time here: :url',
+    ],
 ];

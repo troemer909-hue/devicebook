@@ -5,6 +5,8 @@ namespace Tests\Feature\Mail;
 use App\Models\MailLog;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Notifications\DigestMail;
+use App\Notifications\EventMail;
 use App\Notifications\InvitationNotification;
 use App\Notifications\PasswordResetNotification;
 use App\Notifications\SupportAccessRequested;
@@ -61,7 +63,7 @@ class MailTemplatesTest extends TestCase
 
     public function test_alle_vorlagen_sind_erfasst(): void
     {
-        $this->assertEqualsCanonicalizing([InvitationNotification::class, PasswordResetNotification::class, SupportAccessRequested::class], $this->templates());
+        $this->assertEqualsCanonicalizing([DigestMail::class, EventMail::class, InvitationNotification::class, PasswordResetNotification::class, SupportAccessRequested::class], $this->templates());
     }
 
     public function test_jede_vorlage_erscheint_in_der_sprache_des_empfaengers(): void

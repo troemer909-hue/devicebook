@@ -17,6 +17,8 @@ use App\Models\UserNotification;
 use App\Models\UserOrganization;
 use App\Notifications\Center\DeadlineNotifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mime\Email;
 use Tests\Concerns\InteractsWithTenancy;
 use Tests\Isolation\IsolationFixtures;
 use Tests\TestCase;
@@ -230,5 +232,53 @@ class NotificationTest extends TestCase
         $this->req($lead, 'PUT', '/api/v1/notification-preferences', ['preferences' => [['category' => 'service', 'channel' => 'in_app', 'enabled' => true]]])->assertOk();
         $this->req($customer, 'POST', '/api/v1/service-requests', ['device_id' => $this->dev['a1']->id, 'title' => 'B'])->assertCreated();
         $this->assertCount(1, $this->mine($lead)['data']);
+    }
+
+    /** @return array<int, Email> */
+    private function sentMails(): array
+    {
+        return array_map(fn ($m) => $m->getOriginalMessage(), Mail::mailer('array')->getSymfonyTransport()->messages()->all());
+    }
+
+    public function test_e_mail_je_sprache_ohne_personenbezug_im_betreff_und_abschaltbar(): void
+    {
+        $lead = $this->user($this->a, SystemRole::ServiceLead);
+        $customer = $this->user($this->a, SystemRole::CustomerAdmin, ['a1']);
+        $this->actingAsSystem();
+        $lead->forceFill(['locale' => 'tr'])->save();
+        $this->context()->leaveSystem();
+        $this->context()->clear();
+        $this->req($customer, 'POST', '/api/v1/service-requests', ['device_id' => $this->dev['a1']->id, 'title' => 'Geheimer Gerätetitel'])->assertCreated();
+        $mails = $this->sentMails();
+        $this->assertCount(1, $mails);
+        $this->assertSame($lead->email, $mails[0]->getTo()[0]->getAddress());
+        $this->assertSame('Yeni servis talebi', $mails[0]->getSubject(), 'Betreff in der Sprache des Empfängers');
+        $this->assertStringNotContainsString('SR-', $mails[0]->getSubject());
+        $this->assertStringContainsString('Yeni servis talebi SR-', $mails[0]->getHtmlBody(), 'Einzelheiten stehen im Text');
+        $this->assertStringContainsString('/einstellungen/benachrichtigungen', $mails[0]->getHtmlBody(), 'Hinweis auf Einstellungen/Abmeldung');
+        $this->assertStringNotContainsString('Geheimer Gerätetitel', $mails[0]->getHtmlBody(), 'keine Freitexte');
+
+        // E-Mail abgeschaltet: In-App bleibt, keine weitere Mail
+        $this->req($lead, 'PUT', '/api/v1/notification-preferences', ['preferences' => [['category' => 'service', 'channel' => 'email', 'enabled' => false]]])->assertOk();
+        $this->req($customer, 'POST', '/api/v1/service-requests', ['device_id' => $this->dev['a1']->id, 'title' => 'Zweiter'])->assertCreated();
+        $this->assertCount(1, $this->sentMails());
+        $this->assertCount(2, $this->mine($lead)['data']);
+    }
+
+    public function test_taegliche_zusammenfassung_buendelt_ereignisse(): void
+    {
+        $lead = $this->user($this->a, SystemRole::ServiceLead);
+        $customer = $this->user($this->a, SystemRole::CustomerAdmin, ['a1']);
+        $this->req($lead, 'PUT', '/api/v1/notification-preferences', ['preferences' => [['category' => 'service', 'channel' => 'email', 'enabled' => true, 'frequency' => 'daily']]])->assertOk();
+        $this->req($customer, 'POST', '/api/v1/service-requests', ['device_id' => $this->dev['a1']->id, 'title' => 'A'])->assertCreated();
+        $this->req($customer, 'POST', '/api/v1/service-requests', ['device_id' => $this->dev['a1']->id, 'title' => 'B'])->assertCreated();
+        $this->assertCount(0, $this->sentMails(), 'nichts sofort');
+        $this->artisan('notifications:digest')->assertSuccessful();
+        $mails = $this->sentMails();
+        $this->assertCount(1, $mails);
+        $this->assertSame('Ihre tägliche Zusammenfassung', $mails[0]->getSubject());
+        $this->assertSame(2, substr_count($mails[0]->getHtmlBody(), 'Neue Serviceanfrage SR-'));
+        $this->artisan('notifications:digest')->assertSuccessful();
+        $this->assertCount(1, $this->sentMails(), 'ein zweiter Lauf versendet nichts erneut');
     }
 }

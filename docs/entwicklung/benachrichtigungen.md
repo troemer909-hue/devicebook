@@ -7,3 +7,9 @@
 - **Datensparsamkeit:** gespeichert werden nur Kennungen und Zustände (`params`), nie Freitexte; der Anzeigetext entsteht beim Abruf in der Sprache des Benutzers (`lang/*/notifications.php`).
 - **API (nur eigene Daten):** `GET /notifications?unread=1&limit`, `POST /notifications/read {ids}` (fremde Kennung → 404, nichts wird geändert), `POST /notifications/read-all`, `GET|PUT /notification-preferences`.
 - Offen: E-Mail-Kanal ist bis DB-089 ohne Wirkung (Schalter und Häufigkeit sind gespeichert); keine Benachrichtigung bei Rechteänderung/Garantiefall; Empfängerkreis nach Standortverantwortung ist über die Geräte-Sichtbarkeit abgebildet, nicht über eigene Abonnements.
+
+## E-Mail-Vorlagen (DB-089)
+- `EventMail` (ein Ereignis) und `DigestMail` (tägliche Zusammenfassung) sind `TemplatedMail`: Queue, Sprache des Empfängers, Protokoll in `mail_log`. Der Vorlagentest `MailTemplatesTest` prüft sie in allen vier Sprachen (Betreff verschieden, Fußzeile, keine Textschlüssel).
+- **Betreff ohne Personenbezug:** nur die Art des Ereignisses („Eine Frist läuft bald ab“); Gerätenamen, Referenzen und Freitexte stehen nie im Betreff, Freitexte auch nicht im Text.
+- **Abmelden/Häufigkeit:** jede Mail enthält einen Link auf `/einstellungen/benachrichtigungen`. Je Kategorie lässt sich E-Mail abschalten oder auf „täglich“ stellen (`frequency=daily`); wartende Einträge liegen in `notification_digest_items` und gehen mit `notifications:digest` (täglich 07:10) in einer Nachricht raus und werden gelöscht.
+- Offen: ein Abmeldelink ohne Anmeldung (One-Click) gibt es nicht; der Link führt in die angemeldete Einstellungsseite (DB-090). Rechtliche Hinweise in der Fußzeile sind nicht geprüft.

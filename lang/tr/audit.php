@@ -58,6 +58,7 @@ return [
         'training_anonymized' => 'Eğitim anonimleştirildi',
         'training_participants_changed' => 'Eğitim katılımcıları değişti',
         'maintenance_completed' => 'Bakım gerçekleştirildi',
+        'report_generated' => 'Rapor oluşturuldu',
         'inspection_completed' => 'Muayene tamamlandı',
         'inspection_amended' => 'Muayene sonucu düzeltildi',
         'finding_resolved' => 'Bulgu giderildi',

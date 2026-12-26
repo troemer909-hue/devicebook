@@ -58,6 +58,7 @@ return [
         'training_anonymized' => 'Training anonymised',
         'training_participants_changed' => 'Training participants changed',
         'maintenance_completed' => 'Maintenance completed',
+        'report_generated' => 'Report generated',
         'inspection_completed' => 'Inspection completed',
         'inspection_amended' => 'Inspection result amended',
         'finding_resolved' => 'Finding resolved',

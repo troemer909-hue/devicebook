@@ -58,6 +58,7 @@ return [
         'training_anonymized' => 'Инструктаж анонимизирован',
         'training_participants_changed' => 'Участники инструктажа изменены',
         'maintenance_completed' => 'Обслуживание выполнено',
+        'report_generated' => 'Протокол создан',
         'inspection_completed' => 'Проверка завершена',
         'inspection_amended' => 'Результат проверки исправлен',
         'finding_resolved' => 'Замечание устранено',

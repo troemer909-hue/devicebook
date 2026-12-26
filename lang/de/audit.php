@@ -58,6 +58,7 @@ return [
         'training_anonymized' => 'Einweisung anonymisiert',
         'training_participants_changed' => 'Teilnehmer einer Einweisung geändert',
         'maintenance_completed' => 'Wartung durchgeführt',
+        'report_generated' => 'Protokoll erzeugt',
         'inspection_completed' => 'Prüfung abgeschlossen',
         'inspection_amended' => 'Prüfergebnis korrigiert',
         'finding_resolved' => 'Mangel erledigt',

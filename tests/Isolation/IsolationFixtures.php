@@ -38,6 +38,7 @@ use App\Models\ModelDocument;
 use App\Models\ModelRevision;
 use App\Models\ModelVariant;
 use App\Models\Organization;
+use App\Models\Report;
 use App\Models\ResultVersion;
 use App\Models\Site;
 use App\Models\SiteRoom;
@@ -194,6 +195,12 @@ final class IsolationFixtures
             // Installation und Einweisung am Gerät des Kunden A1; marker = Notiz bzw. Thema
             'inspectionTask' => fn ($tenant, $org) => self::inspectionTask($tenant, $org, false),
             'reviewedTask' => fn ($tenant, $org) => self::inspectionTask($tenant, $org, true),
+            'report' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $r = Report::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'report_type' => 'device_sheet', 'subject_id' => $device->id, 'locale' => 'de', 'status' => 'failed', 'error' => 'Fixture-Marker-'.uniqid()]);
+
+                return ['id' => $r->id, 'marker' => $r->error];
+            },
             'finding' => function ($tenant, $org) {
                 $t = self::inspectionTask($tenant, $org, true);
                 $f = Finding::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => MaintenanceTask::query()->findOrFail($t['id'])->device_id, 'maintenance_task_id' => $t['id'], 'severity' => 'minor', 'description' => 'Fixture-Mangel '.uniqid(), 'status' => 'open']);
@@ -397,6 +404,7 @@ final class IsolationFixtures
             'PUT api/v1/imports/{importRun}/mapping' => ['mapping' => ['name' => 'Bezeichnung']],
             'POST api/v1/imports/{importRun}/run' => ['dry_run' => true],
             'PATCH api/v1/documents/{deviceDocument}' => ['title' => 'Umbenannt '.uniqid()],
+            'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],
             'POST api/v1/devices/{device}/block', 'POST api/v1/device-components/{link}/detach', 'POST api/v1/devices/{device}/qr-tokens/reissue', 'POST api/v1/qr-tokens/{qrToken}/deactivate' => ['reason' => 'Fixture-Grund'],
             'POST api/v1/devices/{device}/components' => ['child_device_id' => self::spare($org)],
             'POST api/v1/device-components/{link}/swap' => ['child_device_id' => self::spare($org), 'reason' => 'Fixture-Tausch'],

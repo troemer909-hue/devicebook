@@ -36,6 +36,7 @@ use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupportAccessController;
 use App\Http\Controllers\Api\V1\Platform\TenantController;
 use App\Http\Controllers\Api\V1\ProfileController;
+use App\Http\Controllers\Api\V1\ReportController;
 use App\Http\Controllers\Api\V1\ResponsibilityController;
 use App\Http\Controllers\Api\V1\SiteController;
 use App\Http\Controllers\Api\V1\SiteRoomController;
@@ -125,6 +126,10 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // PDF-Protokolle (DB-073); Auslieferung des PDF über das Dokumentenzentrum
+        Route::get('/devices/{device}/reports', [ReportController::class, 'index'])->middleware('can:maintenance.view');
+        Route::post('/devices/{device}/reports', [ReportController::class, 'store'])->middleware('can:maintenance.perform');
+        Route::get('/reports/{report}', [ReportController::class, 'show'])->middleware('can:maintenance.view');
         // Prüfungen (DB-069): Rechte wie die Wartung (maintenance.*)
         Route::get('/inspection-types', [InspectionController::class, 'types'])->middleware('can:maintenance.view');
         Route::post('/inspection-types', [InspectionController::class, 'storeType'])->middleware('can:maintenance.manage');

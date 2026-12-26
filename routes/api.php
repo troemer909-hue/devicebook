@@ -159,6 +159,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'plans'])->middleware('can:maintenance.view');
         Route::post('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'storePlan'])->middleware('can:maintenance.manage');
         Route::patch('/maintenance-plans/{maintenancePlan}', [MaintenanceController::class, 'updatePlan'])->middleware('can:maintenance.manage');
+        Route::get('/calendar', [MaintenanceController::class, 'calendar'])->middleware('can:maintenance.view');
         Route::get('/maintenance-tasks', [MaintenanceController::class, 'tasks'])->middleware('can:maintenance.view');
         Route::get('/maintenance-tasks/{maintenanceTask}', [MaintenanceController::class, 'task'])->middleware('can:maintenance.view');
         Route::patch('/maintenance-tasks/{maintenanceTask}', [MaintenanceController::class, 'schedule'])->middleware('can:maintenance.manage');

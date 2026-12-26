@@ -1000,5 +1000,41 @@
     "addFinding": "Add finding",
     "removeFinding": "Remove",
     "blockDevice": "Block the device"
+  },
+  "calendar": {
+    "title": "Maintenance and inspection calendar",
+    "subtitle": "Open maintenance and inspections by appointment, otherwise by due date",
+    "viewLabel": "View",
+    "view": {
+      "month": "Month",
+      "week": "Week",
+      "list": "List"
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "today": "Today",
+    "allOpen": "All open tasks",
+    "customer": "Customer",
+    "site": "Site",
+    "technician": "Technician",
+    "allCustomers": "All customers",
+    "allSites": "All sites",
+    "allTechnicians": "All technicians",
+    "ownOnly": "You only see the tasks assigned to you.",
+    "deadlineNote": "An appointment does not move a deadline: the due date stays unchanged.",
+    "loadFailed": "The calendar could not be loaded.",
+    "empty": "No tasks in the selected period",
+    "noDate": "no date",
+    "kind": {
+      "maintenance": "Maintenance",
+      "inspection": "Inspection"
+    },
+    "move": "Reschedule",
+    "moveFor": "Reschedule: {title}",
+    "moveTitle": "Reschedule appointment",
+    "newDate": "New appointment",
+    "moveNote": "Changing the appointment does not move the deadline. Due date stays: {due}.",
+    "moveInvalid": "The appointment is invalid.",
+    "moved": "Appointment changed"
   }
 }

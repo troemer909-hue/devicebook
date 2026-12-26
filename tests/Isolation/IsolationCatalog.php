@@ -19,6 +19,7 @@ use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
 use Tests\Feature\Imports\ImportTest;
+use Tests\Feature\Maintenance\CalendarTest;
 use Tests\Feature\Maintenance\InspectionTest;
 use Tests\Feature\Maintenance\InstrumentTest;
 use Tests\Feature\Maintenance\MaintenanceTest;
@@ -170,6 +171,7 @@ final class IsolationCatalog
             'POST api/v1/catalog/model-revisions/{revision}/documents' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
+            'GET api/v1/calendar' => ['type' => 'list', 'test' => CalendarTest::class.'::test_kunden_und_mandantentrennung'],
             'GET api/v1/dashboard' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],
             'GET api/v1/dashboard/deadlines' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],
             'GET api/v1/dashboard/appointments' => ['type' => 'list', 'test' => DashboardTest::class.'::test_termine_techniker_sehen_nur_zugewiesene'],

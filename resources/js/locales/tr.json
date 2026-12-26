@@ -1000,5 +1000,41 @@
     "addFinding": "Bulgu ekle",
     "removeFinding": "Kaldır",
     "blockDevice": "Cihazı engelle"
+  },
+  "calendar": {
+    "title": "Bakım ve muayene takvimi",
+    "subtitle": "Açık bakım ve muayeneler randevuya, yoksa vade tarihine göre",
+    "viewLabel": "Görünüm",
+    "view": {
+      "month": "Ay",
+      "week": "Hafta",
+      "list": "Liste"
+    },
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "today": "Bugün",
+    "allOpen": "Tüm açık görevler",
+    "customer": "Müşteri",
+    "site": "Konum",
+    "technician": "Teknisyen",
+    "allCustomers": "Tüm müşteriler",
+    "allSites": "Tüm konumlar",
+    "allTechnicians": "Tüm teknisyenler",
+    "ownOnly": "Yalnızca size atanan görevleri görürsünüz.",
+    "deadlineNote": "Bir randevu süreyi kaydırmaz: vade tarihi değişmez.",
+    "loadFailed": "Takvim yüklenemedi.",
+    "empty": "Seçilen dönemde görev yok",
+    "noDate": "tarihsiz",
+    "kind": {
+      "maintenance": "Bakım",
+      "inspection": "Muayene"
+    },
+    "move": "Randevuyu değiştir",
+    "moveFor": "Randevuyu değiştir: {title}",
+    "moveTitle": "Randevuyu değiştir",
+    "newDate": "Yeni randevu",
+    "moveNote": "Randevuyu değiştirmek süreyi kaydırmaz. Vade tarihi kalır: {due}.",
+    "moveInvalid": "Randevu geçersiz.",
+    "moved": "Randevu değiştirildi"
   }
 }

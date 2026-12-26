@@ -13,3 +13,10 @@
 - **Freigeben:** weiterhin nur mit Recht `devices.release` (Mandantenadministration, Serviceleitung) und Pflichtbegründung. Wurde wegen einer Prüfung gesperrt, braucht die Freigabe zusätzlich `inspection_task_id`: eine abgeschlossene Prüfung **desselben Geräts**, die nicht vor der Sperre liegt und nicht durchgefallen ist. Der Nachweis wird im Freigabe-Ereignis festgehalten. **Kein automatischer Freigabeschluss:** auch eine bestandene Prüfung hebt die Sperre nie von selbst auf.
 - Manuelle Sperren (ohne Prüfungsbezug) lassen sich weiterhin mit Begründung allein aufheben.
 - Die Qualifikation wird über die Rolle abgebildet; ein eigenes Qualifikationsmerkmal je Person (z. B. Elektrofachkraft) ist noch nicht modelliert und braucht eine fachliche Vorgabe.
+
+## Kalender (DB-076)
+
+- `GET /calendar?from&to&organization_id&site_id&assignee_id` liefert offene Wartungs- und Prüfaufgaben nach geplantem Termin, sonst nach Fälligkeit (`date`). Wer Aufgaben nicht verwalten darf (Techniker), sieht nur die ihm zugewiesenen; der Technikerfilter öffnet keine fremden Aufgaben. Sichtbar sind nur Geräte im Bereich des Benutzers (Mandant, Organisation, Standort). Höchstens 500 Einträge.
+- Oberfläche `/wartungen` (`CalendarPage.vue`): Monats-, Wochen- und Listenansicht, Filter Kunde/Standort/Techniker, Einträge verlinken zur Aufgabe (`/aufgaben/:id`). Alles per Tastatur bedienbar (Schaltflächen, Links, Dialog mit Escape).
+- Termin ändern per Dialog mit Datumsfeld (statt Ziehen) und dem Hinweis, dass die Frist unverändert bleibt; gespeichert wird nur `planned_for` über `PATCH /maintenance-tasks/{id}` (Recht `maintenance.manage`).
+- Offen: Ziehen und Ablegen, Tagesansicht, Technikerliste nur aus den geladenen Einträgen (keine Benutzerliste), keine Prüfung im echten Browser.

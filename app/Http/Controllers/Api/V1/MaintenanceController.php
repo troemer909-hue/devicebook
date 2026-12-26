@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Maintenance\CalendarRequest;
 use App\Http\Requests\Maintenance\MaintenanceCompleteRequest;
 use App\Http\Requests\Maintenance\MaintenancePlanRequest;
 use App\Http\Requests\Maintenance\MaintenanceTaskRequest;
 use App\Http\Resources\MaintenancePlanResource;
 use App\Http\Resources\MaintenanceTaskResource;
+use App\Maintenance\CalendarQuery;
 use App\Maintenance\MaintenanceManager;
 use App\Models\Device;
 use App\Models\MaintenancePlan;
@@ -58,6 +60,13 @@ class MaintenanceController extends Controller
         }
 
         return MaintenanceTaskResource::collection($q->limit(500)->get());
+    }
+
+    public function calendar(CalendarRequest $request, CalendarQuery $calendar): JsonResponse
+    {
+        $this->authorize('viewAny', MaintenanceTask::class);
+
+        return response()->json(['data' => $calendar->items($request->user(), $request->validated())]);
     }
 
     public function task(MaintenanceTask $maintenanceTask): MaintenanceTaskResource

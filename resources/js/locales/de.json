@@ -1000,5 +1000,41 @@
     "addFinding": "Mangel hinzufügen",
     "removeFinding": "Entfernen",
     "blockDevice": "Gerät sperren"
+  },
+  "calendar": {
+    "title": "Wartungs- und Prüfkalender",
+    "subtitle": "Offene Wartungen und Prüfungen nach Termin, sonst nach Fälligkeit",
+    "viewLabel": "Ansicht",
+    "view": {
+      "month": "Monat",
+      "week": "Woche",
+      "list": "Liste"
+    },
+    "prev": "Zurück",
+    "next": "Weiter",
+    "today": "Heute",
+    "allOpen": "Alle offenen Aufgaben",
+    "customer": "Kunde",
+    "site": "Standort",
+    "technician": "Techniker",
+    "allCustomers": "Alle Kunden",
+    "allSites": "Alle Standorte",
+    "allTechnicians": "Alle Techniker",
+    "ownOnly": "Sie sehen nur die Ihnen zugewiesenen Aufgaben.",
+    "deadlineNote": "Ein Termin verschiebt keine Frist: die Fälligkeit bleibt unverändert.",
+    "loadFailed": "Der Kalender konnte nicht geladen werden.",
+    "empty": "Keine Aufgaben im gewählten Zeitraum",
+    "noDate": "ohne Datum",
+    "kind": {
+      "maintenance": "Wartung",
+      "inspection": "Prüfung"
+    },
+    "move": "Termin ändern",
+    "moveFor": "Termin ändern: {title}",
+    "moveTitle": "Termin ändern",
+    "newDate": "Neuer Termin",
+    "moveNote": "Das Ändern des Termins verschiebt die Frist nicht. Fälligkeit bleibt: {due}.",
+    "moveInvalid": "Der Termin ist ungültig.",
+    "moved": "Termin geändert"
   }
 }

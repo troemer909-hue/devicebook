@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Exports\DeviceColumns;
 use App\Exports\ExportManager;
+use App\Exports\ReportCenter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Exports\ExportRequest;
+use App\Http\Requests\Exports\ReportCenterRequest;
 use App\Http\Resources\ExportRunResource;
 use App\Models\ExportRun;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -32,6 +35,26 @@ class ExportController extends Controller
         return (new ExportRunResource($run))->response()->setStatusCode(202);
     }
 
+    /** Verlauf der eigenen Aufträge (Serviceleitung: alle des Mandanten); ein fehlgeschlagener Auftrag bleibt mit Fehlermeldung sichtbar. */
+    public function index(Request $request): AnonymousResourceCollection
+    {
+        $this->authorize('viewAny', ExportRun::class);
+        $q = ExportRun::query()->orderByDesc('created_at')->orderByDesc('id')->limit(50);
+        if (! $request->user()->hasPermission('devices.release')) {
+            $q->where('created_by', $request->user()->id);
+        }
+
+        return ExportRunResource::collection($q->get());
+    }
+
+    public function storeReport(ReportCenterRequest $request, ReportCenter $center): JsonResponse
+    {
+        $this->authorize('create', ExportRun::class);
+        $run = $center->start($request->user(), $request->validated('type'), $request->safe()->except('type'));
+
+        return (new ExportRunResource($run))->response()->setStatusCode(202);
+    }
+
     public function show(ExportRun $exportRun): ExportRunResource
     {
         $this->authorize('view', $exportRun);
@@ -44,6 +67,8 @@ class ExportController extends Controller
         $this->authorize('view', $exportRun);
         $path = $exports->download($request->user(), $exportRun);
 
-        return Storage::disk('local')->download($path, 'geraete-'.substr($exportRun->id, 0, 8).'.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+        $zip = str_ends_with($path, '.zip');
+
+        return Storage::disk('local')->download($path, ($exportRun->kind === 'devices' ? 'geraete' : $exportRun->kind).'-'.substr($exportRun->id, 0, 8).($zip ? '.zip' : '.csv'), ['Content-Type' => $zip ? 'application/zip' : 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }
 }

@@ -18,6 +18,7 @@ use Tests\Feature\Devices\HandoverTest;
 use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
+use Tests\Feature\Exports\ReportCenterTest;
 use Tests\Feature\Imports\ImportTest;
 use Tests\Feature\Maintenance\CalendarTest;
 use Tests\Feature\Maintenance\InspectionTest;
@@ -184,6 +185,8 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/exports' => ['type' => 'list', 'test' => ReportCenterTest::class.'::test_verlauf_zeigt_nur_eigene_auftraege_und_mandanten_sind_getrennt'],
+            'POST api/v1/exports/reports' => ['type' => 'self', 'test' => ReportCenterTest::class.'::test_auswertungen_zeigen_nur_sichtbare_daten_und_laufen_als_job'],
             'GET api/v1/notifications' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],
             'POST api/v1/notifications/read-all' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],
             'POST api/v1/notifications/read' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],

@@ -220,6 +220,8 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::get('/device-handovers/{handover}', [DeviceHandoverController::class, 'show'])->middleware('can:devices.view');
         // CSV-Export von Gerätelisten (Berechtigung devices.export; Datei zeitlich begrenzt abrufbar)
         Route::get('/exports/columns', [ExportController::class, 'columns'])->middleware('can:devices.export');
+        Route::get('/exports', [ExportController::class, 'index'])->middleware('can:devices.export');
+        Route::post('/exports/reports', [ExportController::class, 'storeReport'])->middleware('can:devices.export');
         Route::post('/exports/devices', [ExportController::class, 'storeDevices'])->middleware('can:devices.export');
         Route::get('/exports/{exportRun}', [ExportController::class, 'show'])->middleware('can:devices.export');
         Route::get('/exports/{exportRun}/download', [ExportController::class, 'download'])->middleware('can:devices.export');

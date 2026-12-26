@@ -1137,7 +1137,27 @@
       "completed": "Tamamlandı",
       "closed": "Kapatıldı",
       "rejected": "Reddedildi"
-    }
+    },
+    "assignee": "Sorumlu",
+    "unassigned": "Atanmamış",
+    "assign": "Ata",
+    "assigned": "Atama kaydedildi.",
+    "addAppointment": "Randevu ekle",
+    "appointmentAdded": "Randevu eklendi.",
+    "starts": "Başlangıç",
+    "ends": "Bitiş",
+    "technician": "Teknisyen",
+    "note": "Not",
+    "linkTask": "Bakım veya denetim bağla",
+    "task": "Bakım/denetim",
+    "linked": "Bağlandı.",
+    "documentWork": "Çalışmayı belgele",
+    "performedOn": "Yapıldığı tarih",
+    "workDone": "Yapılan işler",
+    "duration": "Süre (dakika)",
+    "workDocumented": "Çalışma belgelendi.",
+    "workOrders": "Belgelenen işler",
+    "minutes": "{n} dk"
   },
   "warr": {
     "title": "Garantiler",
@@ -1217,7 +1237,9 @@
     "aiEnable": "Yapay zekâ çevirisini etkinleştir",
     "bizzify": "Bizzify",
     "bizzifyHint": "Kişi ve seri numarası eşleştirmesi; DeviceBook onsuz da çalışır.",
-    "bizzifyEnable": "Bizzify bağlantısını etkinleştir"
+    "bizzifyEnable": "Bizzify bağlantısını etkinleştir",
+    "temporary": "Harici denetçiler",
+    "temporaryLink": "Süreli erişimleri yönet"
   },
   "portal": {
     "title": "Müşteri portalı",
@@ -1229,5 +1251,29 @@
     "reports": "Raporlar",
     "noDevices": "Cihaz yok.",
     "loadFailed": "Cihazlar yüklenemedi."
+  },
+  "tmp": {
+    "title": "Harici denetçiler",
+    "subtitle": "Tek bir müşteri için süreli, salt okunur erişim.",
+    "organization": "Müşteri",
+    "name": "Ad",
+    "email": "E-posta",
+    "expires": "Erişim bitişi",
+    "purpose": "Amaç",
+    "scopeNote": "Denetçi yalnızca bu müşterinin cihazlarını, bakımlarını ve belgelerini görür, dahili içerik görmez ve hiçbir şeyi değiştiremez.",
+    "invite": "Davet et",
+    "invited": "Davet gönderildi.",
+    "inviteFailed": "Davet gönderilemedi.",
+    "loadFailed": "Erişimler yüklenemedi.",
+    "empty": "Süreli erişim yok.",
+    "until": "{date} tarihine kadar",
+    "revoke": "Hemen iptal et",
+    "revoked": "Erişim iptal edildi.",
+    "revokeReason": "Yönetici tarafından iptal edildi",
+    "states": {
+      "active": "Etkin",
+      "expired": "Süresi doldu",
+      "revoked": "İptal edildi"
+    }
   }
 }

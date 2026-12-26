@@ -39,6 +39,7 @@ export const routes: RouteRecordRaw[] = [
     { path: '/protokoll', name: 'audit', component: () => import('../pages/audit/AuditPage.vue'), meta: { permission: 'audit.view' } },
     { path: '/einstellungen', name: 'settings', component: () => import('../pages/settings/SettingsPage.vue'), meta: { permission: 'settings.view' } },
     { path: '/einstellungen/benachrichtigungen', name: 'notification-settings', component: () => import('../pages/notifications/NotificationSettingsPage.vue') },
+    { path: '/zeitzugaenge', name: 'temporary-access', component: () => import('../pages/users/TemporaryAccessPage.vue'), meta: { permission: 'users.view' } },
     { path: '/portal', name: 'portal', component: () => import('../pages/portal/PortalPage.vue'), meta: { permission: 'service.create' } },
     { path: '/service', name: 'service', component: () => import('../pages/service/ServiceListPage.vue'), meta: { permission: 'service.view' } },
     { path: '/service/neu', name: 'service-new', component: () => import('../pages/service/ServiceNewPage.vue'), meta: { permission: 'service.create' } },

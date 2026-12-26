@@ -1137,7 +1137,27 @@
       "completed": "Completed",
       "closed": "Closed",
       "rejected": "Rejected"
-    }
+    },
+    "assignee": "Assignee",
+    "unassigned": "Unassigned",
+    "assign": "Assign",
+    "assigned": "Assignment saved.",
+    "addAppointment": "Add appointment",
+    "appointmentAdded": "Appointment added.",
+    "starts": "Start",
+    "ends": "End",
+    "technician": "Technician",
+    "note": "Note",
+    "linkTask": "Link maintenance or inspection",
+    "task": "Maintenance/inspection",
+    "linked": "Linked.",
+    "documentWork": "Document work",
+    "performedOn": "Performed on",
+    "workDone": "Work performed",
+    "duration": "Duration (minutes)",
+    "workDocumented": "Work documented.",
+    "workOrders": "Documented work",
+    "minutes": "{n} min"
   },
   "warr": {
     "title": "Warranties",
@@ -1217,7 +1237,9 @@
     "aiEnable": "Enable AI translation",
     "bizzify": "Bizzify",
     "bizzifyHint": "Matching of contacts and serial numbers; DeviceBook works without it as well.",
-    "bizzifyEnable": "Enable Bizzify connection"
+    "bizzifyEnable": "Enable Bizzify connection",
+    "temporary": "External inspectors",
+    "temporaryLink": "Manage time-limited access"
   },
   "portal": {
     "title": "Customer portal",
@@ -1229,5 +1251,29 @@
     "reports": "Reports",
     "noDevices": "No devices.",
     "loadFailed": "Devices could not be loaded."
+  },
+  "tmp": {
+    "title": "External inspectors",
+    "subtitle": "Time-limited read-only access for exactly one customer.",
+    "organization": "Customer",
+    "name": "Name",
+    "email": "E-mail",
+    "expires": "Access ends on",
+    "purpose": "Purpose",
+    "scopeNote": "The inspector sees only devices, maintenance and documents of this customer, no internal content, and cannot change anything.",
+    "invite": "Invite",
+    "invited": "Invitation sent.",
+    "inviteFailed": "Invitation not possible.",
+    "loadFailed": "Access entries could not be loaded.",
+    "empty": "No time-limited access.",
+    "until": "until {date}",
+    "revoke": "Revoke now",
+    "revoked": "Access revoked.",
+    "revokeReason": "Revoked by administrator",
+    "states": {
+      "active": "Active",
+      "expired": "Expired",
+      "revoked": "Revoked"
+    }
   }
 }

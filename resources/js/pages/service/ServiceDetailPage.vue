@@ -6,6 +6,7 @@ import { api, ApiError } from '../../api/client';
 import { useAuthStore } from '../../stores/auth';
 import { useToastStore } from '../../stores/toast';
 import TranslateButton from '../../components/app/TranslateButton.vue';
+import ServiceWorkPanel from './ServiceWorkPanel.vue';
 import UiButton from '../../components/ui/UiButton.vue';
 import UiPageHeader from '../../components/ui/UiPageHeader.vue';
 import UiPill from '../../components/ui/UiPill.vue';
@@ -14,7 +15,7 @@ import UiTextarea from '../../components/ui/UiTextarea.vue';
 
 interface Message { id: string; visibility: string; body: string; author_name: string; created_at: string }
 interface Detail {
-    id: string; reference: string; title: string; description: string | null; status: string; priority: string; device_id: string; device_name: string | null; assignee_id: string | null;
+    id: string; reference: string; title: string; description: string | null; status: string; priority: string; device_id: string; device_name: string | null; organization_id: string; assignee_id: string | null;
     allowed_transitions: string[]; status_changes: { from: string | null; to: string; reason: string | null; user_name: string | null; occurred_at: string }[]; messages: Message[];
     appointments: { id: string; starts_at: string; ends_at: string | null; status: string }[]; linked_tasks: { id: string; kind: string; title: string; completed_on: string | null }[];
     attachments: { id: string; name: string | null }[]; attachment_notice: string; work_orders: { id: string; performed_on: string; work_done: string; duration_minutes: number | null }[];
@@ -57,6 +58,7 @@ onMounted(load);
             <div class="mb-4 flex flex-wrap items-center gap-2"><UiPill tone="svc" data-test="status">{{ t(`svc.statuses.${item.status}`) }}</UiPill><span>{{ t(`svc.priorities.${item.priority}`) }}</span><RouterLink v-if="auth.can('devices.view')" :to="`/geraete/${item.device_id}`">{{ t('svc.openDevice') }}</RouterLink></div>
             <p v-if="item.description" class="whitespace-pre-wrap">{{ item.description }}</p>
 
+            <ServiceWorkPanel v-if="auth.can('service.manage') || auth.can('service.work')" :request-id="item.id" :organization-id="item.organization_id" :assignee-id="item.assignee_id" @changed="load" />
             <div v-if="canReply && item.allowed_transitions.length" class="my-4 flex max-w-xl flex-col gap-2 rounded-lg border p-3" style="border-color: var(--line3)" data-test="transition">
                 <UiSelect v-model="next" :label="t('svc.moveTo')" :options="[{ value: '', label: t('common.none') }, ...item.allowed_transitions.map((s) => ({ value: s, label: t(`svc.statuses.${s}`) }))]" data-test="next" />
                 <UiTextarea v-model="reason" :label="t('svc.reason')" :rows="2" />
@@ -76,6 +78,10 @@ onMounted(load);
                 <div><UiButton variant="primary" type="submit" :disabled="!reply.trim()" data-test="send">{{ t('svc.send') }}</UiButton></div>
             </form>
 
+            <template v-if="item.work_orders.length">
+                <h2 class="text-base">{{ t('svc.workOrders') }}</h2>
+                <ul class="m-0 list-none p-0" data-test="work-orders"><li v-for="w in item.work_orders" :key="w.id">{{ w.performed_on }} · {{ w.work_done }}<span v-if="w.duration_minutes !== null"> · {{ t('svc.minutes', { n: w.duration_minutes }) }}</span></li></ul>
+            </template>
             <h2 class="text-base">{{ t('svc.history') }}</h2>
             <ol class="m-0 list-none p-0" data-test="history">
                 <li v-for="(c, i) in item.status_changes" :key="i" class="text-sm">{{ d(new Date(c.occurred_at), 'short') }} · {{ t(`svc.statuses.${c.to}`) }}<span v-if="c.user_name"> · {{ c.user_name }}</span><span v-if="c.reason"> – {{ c.reason }}</span></li>

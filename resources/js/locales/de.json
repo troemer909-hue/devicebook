@@ -1137,7 +1137,27 @@
       "completed": "Erledigt",
       "closed": "Geschlossen",
       "rejected": "Abgelehnt"
-    }
+    },
+    "assignee": "Zuständig",
+    "unassigned": "Nicht zugewiesen",
+    "assign": "Zuweisen",
+    "assigned": "Zuständigkeit gespeichert.",
+    "addAppointment": "Termin anlegen",
+    "appointmentAdded": "Termin angelegt.",
+    "starts": "Beginn",
+    "ends": "Ende",
+    "technician": "Techniker",
+    "note": "Notiz",
+    "linkTask": "Wartung oder Prüfung verknüpfen",
+    "task": "Wartung/Prüfung",
+    "linked": "Verknüpft.",
+    "documentWork": "Arbeit dokumentieren",
+    "performedOn": "Durchgeführt am",
+    "workDone": "Durchgeführte Arbeiten",
+    "duration": "Dauer (Minuten)",
+    "workDocumented": "Arbeit dokumentiert.",
+    "workOrders": "Dokumentierte Arbeiten",
+    "minutes": "{n} Min."
   },
   "warr": {
     "title": "Garantien",
@@ -1217,7 +1237,9 @@
     "aiEnable": "KI-Übersetzung aktivieren",
     "bizzify": "Bizzify",
     "bizzifyHint": "Abgleich von Kontakten und Seriennummern; DeviceBook funktioniert auch ohne.",
-    "bizzifyEnable": "Bizzify-Anbindung aktivieren"
+    "bizzifyEnable": "Bizzify-Anbindung aktivieren",
+    "temporary": "Externe Prüfer",
+    "temporaryLink": "Zeitlich begrenzte Zugänge verwalten"
   },
   "portal": {
     "title": "Kundenportal",
@@ -1229,5 +1251,29 @@
     "reports": "Berichte",
     "noDevices": "Keine Geräte vorhanden.",
     "loadFailed": "Geräte konnten nicht geladen werden."
+  },
+  "tmp": {
+    "title": "Externe Prüfer",
+    "subtitle": "Zeitlich begrenzter, lesender Zugang für genau einen Kunden.",
+    "organization": "Kunde",
+    "name": "Name",
+    "email": "E-Mail",
+    "expires": "Zugang endet am",
+    "purpose": "Zweck",
+    "scopeNote": "Der Prüfer sieht nur Geräte, Wartungen und Dokumente dieses Kunden, keine internen Inhalte, und kann nichts ändern.",
+    "invite": "Einladen",
+    "invited": "Einladung gesendet.",
+    "inviteFailed": "Einladung nicht möglich.",
+    "loadFailed": "Zugänge konnten nicht geladen werden.",
+    "empty": "Keine zeitlich begrenzten Zugänge.",
+    "until": "bis {date}",
+    "revoke": "Sofort widerrufen",
+    "revoked": "Zugang widerrufen.",
+    "revokeReason": "Widerruf durch Administrator",
+    "states": {
+      "active": "Aktiv",
+      "expired": "Abgelaufen",
+      "revoked": "Widerrufen"
+    }
   }
 }

@@ -53,6 +53,10 @@ onMounted(load);
                 <h2 class="mt-0 text-base">{{ t('set.notifications') }}</h2>
                 <RouterLink to="/einstellungen/benachrichtigungen">{{ t('set.notificationsLink') }}</RouterLink>
             </section>
+            <section v-if="auth.can('users.view')" class="rounded-lg border p-4" style="border-color: var(--line3)">
+                <h2 class="mt-0 text-base">{{ t('set.temporary') }}</h2>
+                <RouterLink to="/zeitzugaenge" data-test="temp-link">{{ t('set.temporaryLink') }}</RouterLink>
+            </section>
             <section v-if="ai" class="rounded-lg border p-4" style="border-color: var(--line3)" data-test="ai">
                 <h2 class="mt-0 text-base">{{ t('set.ai') }}</h2>
                 <p v-if="!ai.available" data-test="ai-unavailable">{{ !ai.licensed ? t('set.aiNotLicensed') : t('set.aiNotApproved') }}</p>

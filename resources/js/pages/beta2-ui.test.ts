@@ -14,6 +14,7 @@ import ServiceDetailPage from './service/ServiceDetailPage.vue';
 import WarrantiesPanel from './warranties/WarrantiesPanel.vue';
 import ReportsPage from './reports/ReportsPage.vue';
 import SettingsPage from './settings/SettingsPage.vue';
+import TemporaryAccessPage from './users/TemporaryAccessPage.vue';
 import PortalPage from './portal/PortalPage.vue';
 import { visibleNavigation } from '../navigation';
 
@@ -45,7 +46,7 @@ async function mountWith(component: object, permissions: string[], props: Record
     const pinia = createPinia();
     setActivePinia(pinia);
     useAuthStore().user = me(permissions);
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { template: '<i/>' } }] });
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/service/:id', component: { template: '<i/>' } }, { path: '/:p(.*)*', component: { template: '<i/>' } }] });
     await router.push(path);
     const w = mount(component, { props, global: { plugins: [pinia, i18n, router] }, attachTo: document.body });
     await flushPromises();
@@ -301,7 +302,7 @@ describe('Kundenportal und Navigation', () => {
 describe('PWA', () => {
     const sw = swSource;
     const manifest = JSON.parse(manifestSource) as { icons: { src: string }[] };
-    const icons = Object.keys(import.meta.glob('../../../public/icons/*.svg', { query: '?raw' }));
+    const icons = Object.keys(import.meta.glob('../../../public/icons/*', { query: '?url' }));
 
     it('der Service Worker speichert nie API-Antworten oder Seitenaufrufe', () => {
         expect(sw).toContain("startsWith('/api/')");
@@ -311,7 +312,76 @@ describe('PWA', () => {
 
     it('das Manifest ist installierbar (Name, Start, Anzeige, Symbole)', () => {
         expect(manifest).toMatchObject({ display: 'standalone', start_url: '/' });
-        expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
+        expect(manifest.icons.some((i) => i.src === '/icons/icon-512.png')).toBe(true);
         for (const i of manifest.icons) expect(icons.some((f) => f.endsWith(i.src.replace('/icons/', '/icons/')))).toBe(true);
+    });
+});
+
+describe('Service-Arbeitsbereich', () => {
+    const base = { id: 'r1', reference: 'SR-1', title: 'Defekt', description: null, status: 'in_progress', priority: 'normal', device_id: 'd1', device_name: 'Pumpe', organization_id: 'o1', assignee_id: null, allowed_transitions: [], status_changes: [], messages: [], appointments: [], linked_tasks: [], attachments: [], attachment_notice: '', work_orders: [] };
+    const handlers = () => ({
+        'GET /api/v1/service-requests/r1': () => ({ body: { data: base } }),
+        'GET /api/v1/organizations/o1/responsibles': () => ({ body: { data: [{ id: 'u9', name: 'Tina Technik' }] } }),
+        'GET /api/v1/calendar': () => ({ body: { data: [{ id: 't1', title: 'Jahreswartung', device_name: 'Pumpe' }] } }),
+        'POST /api/v1/service-requests/r1/': () => ({ body: { data: {} } }),
+    });
+
+    it('weist zu, legt Termin an, verknüpft eine Wartung und dokumentiert Arbeit', async () => {
+        const calls = stub(handlers());
+        const w = await mountWith(ServiceDetailPage, ['service.view', 'service.reply', 'service.manage', 'service.work'], {}, '/service/r1');
+        await w.find('[data-test=assignee] select').setValue('u9');
+        await w.find('[data-test=assign-form]').trigger('submit');
+        await w.find('[data-test=starts] input').setValue('2027-03-01T09:00');
+        await w.find('[data-test=ends] input').setValue('2027-03-01T10:00');
+        await w.find('[data-test=appt-form]').trigger('submit');
+        await w.find('[data-test=task] select').setValue('t1');
+        await w.find('[data-test=link-form]').trigger('submit');
+        await w.find('[data-test=performed] input').setValue('2027-03-01');
+        await w.find('[data-test=work-done] textarea').setValue('Dichtung getauscht');
+        await w.find('[data-test=work-form]').trigger('submit');
+        await flushPromises();
+        const posted = (suffix: string) => calls.find((c) => c.method === 'POST' && c.url.endsWith(suffix))?.body;
+        expect(posted('/assign')).toEqual({ assignee_id: 'u9' });
+        expect(posted('/appointments')).toMatchObject({ starts_at: '2027-03-01T09:00', ends_at: '2027-03-01T10:00' });
+        expect(posted('/linked-tasks')).toEqual({ task_id: 't1' });
+        expect(posted('/work-orders')).toEqual({ performed_on: '2027-03-01', work_done: 'Dichtung getauscht', duration_minutes: null });
+    });
+
+    it('zeigt ohne Rechte keinen Arbeitsbereich', async () => {
+        stub(handlers());
+        const w = await mountWith(ServiceDetailPage, ['service.view'], {}, '/service/r1');
+        expect(w.find('[data-test=work-panel]').exists()).toBe(false);
+    });
+});
+
+describe('Externe Prüfer', () => {
+    const row = { id: 'a1', organization_id: 'o1', name: 'Peter Prüfer', email: 'p@example.test', purpose: null, state: 'active', expires_at: '2027-03-01T10:00:00Z' };
+
+    it('lädt ein, zeigt Ablauf und widerruft sofort', async () => {
+        const calls = stub({
+            'GET /api/v1/temporary-access': () => ({ body: { data: [row] } }),
+            'GET /api/v1/organizations': () => ({ body: { data: [{ id: 'o1', name: 'Klinik' }] } }),
+            'POST /api/v1/temporary-access/a1/revoke': () => ({ body: { data: {} } }),
+            'POST /api/v1/temporary-access': () => ({ status: 201, body: { data: {} } }),
+        });
+        const w = await mountWith(TemporaryAccessPage, ['users.view', 'users.manage']);
+        expect(w.find('[data-test=row]').text()).toContain('Aktiv');
+        await w.find('[data-test=org] select').setValue('o1');
+        await w.find('[data-test=name] input').setValue('Neu Prüfer');
+        await w.find('[data-test=email] input').setValue('n@example.test');
+        await w.find('[data-test=expires] input').setValue('2027-03-01T10:00');
+        await w.find('[data-test=invite-form]').trigger('submit');
+        await flushPromises();
+        expect(calls.find((c) => c.url === '/api/v1/temporary-access' && c.method === 'POST')?.body).toMatchObject({ organization_id: 'o1', email: 'n@example.test' });
+        await w.find('[data-test=revoke]').trigger('click');
+        await flushPromises();
+        expect(calls.some((c) => c.url === '/api/v1/temporary-access/a1/revoke')).toBe(true);
+    });
+
+    it('ohne Verwaltungsrecht gibt es weder Formular noch Widerruf', async () => {
+        stub({ 'GET /api/v1/temporary-access': () => ({ body: { data: [row] } }) });
+        const w = await mountWith(TemporaryAccessPage, ['users.view']);
+        expect(w.find('[data-test=invite-form]').exists()).toBe(false);
+        expect(w.find('[data-test=revoke]').exists()).toBe(false);
     });
 });

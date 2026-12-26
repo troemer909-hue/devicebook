@@ -6,10 +6,10 @@ return [
         'max_attempts' => (int) env('LOGIN_MAX_ATTEMPTS', 5),
         'minutes' => (int) env('LOGIN_LOCKOUT_MINUTES', 15),
     ],
+    // Externe Prüfer (DB-099): längste erlaubte Laufzeit eines zeitlich begrenzten Zugangs in Tagen
+    'temporary_access_max_days' => 90,
     // Zweiter Faktor (Konzept 17.1): Standardrollen mit Pflicht; mandanteneigene Rollen setzen requires_mfa selbst.
     'mfa' => [
-        // Externe Prüfer (DB-099): längste erlaubte Laufzeit eines zeitlich begrenzten Zugangs in Tagen
-        'temporary_access_max_days' => 90,
         'required_roles' => ['system_admin', 'tenant_admin', 'customer_admin', 'service_lead', 'technician', 'external_inspector'],
         'issuer' => env('MFA_ISSUER', 'DeviceBook'),
         'pending_minutes' => 10,   // so lange darf eine angefangene Anmeldung auf den Code warten

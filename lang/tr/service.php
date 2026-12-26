@@ -9,4 +9,7 @@ return [
     'assignee_unknown' => 'Bu kişi atanamaz.',
     'reopen_only_final' => 'Yalnızca tamamlanmış veya iptal edilmiş talepler yeniden açılabilir.',
     'work_not_now' => 'Çalışmalar yalnızca “işlemde” ve “yedek parça bekliyor” durumlarında belgelenebilir.',
+    'attachment_notice' => 'Lütfen hasta veya tedavi verisi yüklemeyin. Yalnızca cihazın fotoğrafları.',
+    'attachment_not_found' => 'Ek bulunamadı.',
+    'already_reported' => 'Ek zaten bildirildi.',
 ];

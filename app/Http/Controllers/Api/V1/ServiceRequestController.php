@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Service\ServiceAssignRequest;
+use App\Http\Requests\Service\ServiceAttachmentReportRequest;
+use App\Http\Requests\Service\ServiceAttachmentRequest;
 use App\Http\Requests\Service\ServiceReopenRequest;
 use App\Http\Requests\Service\ServiceReplyRequest;
 use App\Http\Requests\Service\ServiceRequestCreateRequest;
@@ -11,7 +13,9 @@ use App\Http\Requests\Service\ServiceTransitionRequest;
 use App\Http\Requests\Service\WorkOrderRequest;
 use App\Http\Resources\ServiceRequestResource;
 use App\Models\Device;
+use App\Models\ServiceAttachment;
 use App\Models\ServiceRequest;
+use App\Service\ServiceAttachmentManager;
 use App\Service\ServiceRequestManager;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -80,6 +84,22 @@ class ServiceRequestController extends Controller
         $this->authorize('reopen', $serviceRequest);
 
         return (new ServiceRequestResource($service->reopen($request->user(), $serviceRequest, $request->validated('reason'))->load('device:id,name')))->response()->setStatusCode(201);
+    }
+
+    public function attach(ServiceAttachmentRequest $request, ServiceRequest $serviceRequest, ServiceAttachmentManager $attachments): JsonResponse
+    {
+        $this->authorize('reply', $serviceRequest);
+        $attachment = $attachments->add($request->user(), $serviceRequest, $request->file('file'), $request->validated('message_id'), $request->validated('visibility') ?? 'customer');
+
+        return response()->json(['data' => ['id' => $attachment->id, 'document_id' => $attachment->document_id]], 201);
+    }
+
+    public function reportAttachment(ServiceAttachmentReportRequest $request, ServiceAttachment $serviceAttachment, ServiceAttachmentManager $attachments): JsonResponse
+    {
+        $this->authorize('report', $serviceAttachment);
+        $a = $attachments->report($request->user(), $serviceAttachment, $request->validated('reason'));
+
+        return response()->json(['data' => ['id' => $a->id, 'reported' => $a->reported]]);
     }
 
     public function documentWork(WorkOrderRequest $request, ServiceRequest $serviceRequest, ServiceRequestManager $service): JsonResponse

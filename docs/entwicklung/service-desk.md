@@ -26,3 +26,10 @@ Abgeschlossene oder stornierte Vorgänge bleiben unverändert. Die Wiedereröffn
 - Zuordnung von Wartungs-/Prüfprotokollen, Termin im Vorgang, Abschlussbericht.
 - Einstellung `service.four_eyes` hat noch keine Oberfläche; Benachrichtigungen bei Statuswechsel fehlen.
 - Keine SLA-Fristen (Konzept: nicht in 1.0).
+
+## Nachrichten und Anhänge (DB-081)
+- Nachrichten: `POST /service-requests/{id}/reply` (Sichtbarkeit `customer`|`internal`; Kundenbenutzer immer `customer`). Die Detailansicht liefert Kunden nur kundensichtbare Nachrichten.
+- Anhänge: `POST /service-requests/{id}/attachments` (Multipart, optional `message_id`, `visibility`). Die Datei geht durch das Dokumentenzentrum (Inhaltsprüfung, Virenscan, Fassungen) am Gerät und wird zusätzlich mit dem Vorgang verknüpft. Ein Anhang ist so sichtbar wie seine Nachricht; interne Anhänge blendet der Sichtbarkeitsbereich für Kundenbenutzer aus. Abruf über den bestehenden Dokumenten-Download.
+- Hinweis zu Patienten- und Behandlungsdaten: `attachment_notice` in der Detailantwort (vier Sprachen).
+- Meldefunktion: `POST /service-attachments/{id}/report` (Begründung Pflicht) sperrt die Auslieferung sofort (Status „blocked“, HTTP 423); die Datei bleibt zur Klärung erhalten, das Ereignis steht im Audit-Log.
+- Offen: keine Benachrichtigung der Serviceleitung bei einer Meldung; Aufheben der Sperre nach Klärung ist nicht vorgesehen (neue Datei hochladen).

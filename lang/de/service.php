@@ -9,4 +9,7 @@ return [
     'assignee_unknown' => 'Diese Person kann nicht zugewiesen werden.',
     'reopen_only_final' => 'Nur abgeschlossene oder stornierte Vorgänge können wiedereröffnet werden.',
     'work_not_now' => 'Arbeiten lassen sich nur in den Status „in Arbeit“ und „wartet auf Ersatzteil“ dokumentieren.',
+    'attachment_notice' => 'Bitte keine Patienten- oder Behandlungsdaten hochladen. Fotos nur vom Gerät.',
+    'attachment_not_found' => 'Der Anhang wurde nicht gefunden.',
+    'already_reported' => 'Der Anhang wurde bereits gemeldet.',
 ];

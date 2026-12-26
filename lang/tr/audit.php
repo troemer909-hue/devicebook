@@ -66,6 +66,7 @@ return [
         'service_status_changed' => 'Servis talebi durumu değişti',
         'service_assigned' => 'Servis talebi atandı',
         'service_reopened' => 'Servis talebi yeniden açıldı',
+        'service_attachment_reported' => 'Ek uygunsuz olarak bildirildi',
         'service_work_documented' => 'Çalışmalar belgelendi',
         'device_handed_over' => 'Cihaz devredildi',
         'device_qr_issued' => 'QR kodu verildi',

@@ -12,10 +12,10 @@ class ServiceAttachment extends Model
 {
     use BelongsToOrganization, BelongsToTenant, HasUuids;
 
-    protected $fillable = ['tenant_id', 'organization_id', 'service_request_id', 'service_message_id', 'document_id', 'reported'];
+    protected $fillable = ['tenant_id', 'organization_id', 'service_request_id', 'service_message_id', 'document_id', 'uploaded_by', 'reported', 'reported_reason', 'reported_by', 'reported_at'];
 
     protected function casts(): array
     {
-        return ['reported' => 'bool'];
+        return ['reported' => 'bool', 'reported_at' => 'datetime'];
     }
 }

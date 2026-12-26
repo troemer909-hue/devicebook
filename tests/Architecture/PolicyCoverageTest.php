@@ -17,7 +17,6 @@ use App\Models\DueDateChange;
 use App\Models\InstrumentUsage;
 use App\Models\ResultVersion;
 use App\Models\Role;
-use App\Models\ServiceAttachment;
 use App\Models\ServiceCounter;
 use App\Models\ServiceMessage;
 use App\Models\ServiceStatusChange;
@@ -57,7 +56,6 @@ class PolicyCoverageTest extends TestCase
         DueDateChange::class, // Ereignisse für Benachrichtigungen
         ServiceStatusChange::class, // Verlauf, Zugriff nur über die Serviceanfrage (ServiceRequestPolicy)
         ServiceMessage::class, // Zugriff nur über die Serviceanfrage; interne Nachrichten nur mit Recht content.view_internal
-        ServiceAttachment::class, // Zugriff nur über die Serviceanfrage (Anhänge folgen mit DB-081)
         ServiceCounter::class, // interner Zähler
         WorkOrder::class, // Zugriff nur über die Serviceanfrage
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)

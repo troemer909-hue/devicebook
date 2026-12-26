@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Document;
+use App\Models\ServiceAttachment;
 use App\Models\ServiceRequest;
 use App\Service\ServiceRequestManager;
 use Illuminate\Http\Request;
@@ -35,8 +37,23 @@ class ServiceRequestResource extends JsonResource
                 'status_changes' => $this->statusChanges->map(fn ($c) => ['from' => $c->from_status, 'to' => $c->to_status, 'reason' => $c->reason, 'user_name' => $c->user_name, 'occurred_at' => $c->occurred_at?->toIso8601String()])->values(),
                 // Interne Nachrichten und Arbeitsdokumentation sehen Kundenbenutzer nie
                 'messages' => $this->messages->filter(fn ($m) => $internal || $m->visibility === 'customer')->map(fn ($m) => ['id' => $m->id, 'visibility' => $m->visibility, 'body' => $m->body, 'author_name' => $m->author_name, 'created_at' => $m->created_at?->toIso8601String()])->values(),
+                'attachments' => $this->attachmentList($request),
+                'attachment_notice' => __('service.attachment_notice'),
                 'work_orders' => $internal ? $this->workOrders->map(fn ($w) => ['id' => $w->id, 'performed_on' => $w->performed_on?->toDateString(), 'work_done' => $w->work_done, 'duration_minutes' => $w->duration_minutes, 'technician_id' => $w->technician_id])->values() : [],
             ] : []),
         ];
+    }
+
+    /** Anhänge; interne Dokumente blendet der Sichtbarkeitsbereich der Dokumente für Kundenbenutzer aus. */
+    private function attachmentList(Request $request): array
+    {
+        $attachments = ServiceAttachment::query()->where('service_request_id', $this->id)->orderBy('created_at')->get();
+        $documents = Document::query()->whereIn('id', $attachments->pluck('document_id'))->with('versions')->get()->keyBy('id');
+
+        return $attachments->filter(fn ($a) => $documents->has($a->document_id))->map(function ($a) use ($documents) {
+            $version = $documents[$a->document_id]->versions->first();
+
+            return ['id' => $a->id, 'message_id' => $a->service_message_id, 'document_id' => $a->document_id, 'version_id' => $version?->id, 'name' => $version?->original_name, 'mime' => $version?->mime, 'reported' => $a->reported];
+        })->values()->all();
     }
 }

@@ -40,6 +40,7 @@ use App\Models\ModelVariant;
 use App\Models\Organization;
 use App\Models\Report;
 use App\Models\ResultVersion;
+use App\Models\ServiceAttachment;
 use App\Models\ServiceRequest;
 use App\Models\Site;
 use App\Models\SiteRoom;
@@ -51,6 +52,7 @@ use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
 use App\Tenancy\TenantContext;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -207,6 +209,13 @@ final class IsolationFixtures
                 $r = ServiceRequest::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'number' => random_int(1000, 99999999), 'title' => 'Fixture-Marker-'.uniqid(), 'status' => 'new', 'priority' => 'normal']);
 
                 return ['id' => $r->id, 'marker' => $r->title];
+            },
+            'serviceAttachment' => function ($tenant, $org) {
+                $r = ServiceRequest::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => self::device($tenant, $org)->id, 'number' => random_int(1000, 99999999), 'title' => 'Fixture-Marker-'.uniqid(), 'status' => 'new', 'priority' => 'normal']);
+                $d = Document::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'title' => 'Fixture-Anhang', 'document_type' => 'other', 'visibility' => 'customer_visible']);
+                $a = ServiceAttachment::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'service_request_id' => $r->id, 'document_id' => $d->id]);
+
+                return ['id' => $a->id, 'marker' => $r->title];
             },
             'finding' => function ($tenant, $org) {
                 $t = self::inspectionTask($tenant, $org, true);
@@ -422,6 +431,8 @@ final class IsolationFixtures
             'POST api/v1/imports/{importRun}/run' => ['dry_run' => true],
             'PATCH api/v1/documents/{deviceDocument}' => ['title' => 'Umbenannt '.uniqid()],
             'POST api/v1/service-requests/{serviceRequest}/transition' => ['status' => 'in_progress'],
+            'POST api/v1/service-attachments/{serviceAttachment}/report' => ['reason' => 'Fixture-Meldung'],
+            'POST api/v1/service-requests/{serviceRequest}/attachments' => ['__files' => ['file' => UploadedFile::fake()->image('probe.png', 20, 20)]],
             'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],

@@ -121,7 +121,7 @@ class DocumentManager
     public function download(User $user, DocumentVersion $version, bool $inline): array
     {
         if (! $version->isDeliverable()) {
-            throw new HttpException(423, __('documents.'.($version->scan_status === 'infected' ? 'blocked' : 'not_ready')));
+            throw new HttpException(423, __('documents.'.(in_array($version->scan_status, ['infected', 'blocked'], true) ? 'blocked' : 'not_ready')));
         }
         if (! Storage::disk('local')->exists($version->storage_path)) {
             throw new HttpException(410, __('documents.missing'));

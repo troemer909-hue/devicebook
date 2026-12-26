@@ -14,6 +14,9 @@ use App\Models\TenantSetting;
 use App\Models\User;
 use App\Models\UserOrganization;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\Concerns\InteractsWithTenancy;
 use Tests\Isolation\IsolationFixtures;
 use Tests\TestCase;
@@ -72,6 +75,16 @@ class ServiceRequestTest extends TestCase
         $this->context()->clear();
 
         return $this->actingAs($user->fresh(), 'web')->json($method, $uri, $body);
+    }
+
+    /** Wie req(), aber als Multipart für Uploads. */
+    private function asUser(User $u)
+    {
+        $this->flushSession();
+        $this->app['auth']->forgetGuards();
+        $this->context()->clear();
+
+        return $this->actingAs($u->fresh(), 'web');
     }
 
     private function create(User $user, string $device = 'a1', array $extra = []): string
@@ -213,5 +226,40 @@ class ServiceRequestTest extends TestCase
         $new = $this->req($lead, 'POST', "/api/v1/service-requests/$id/reopen", ['reason' => 'Fehler wieder da'])->assertCreated();
         $new->assertJsonPath('data.reopened_from_id', $id)->assertJsonPath('data.status', 'new')->assertJsonPath('data.number', 2)->assertJsonPath('data.reopen_reason', 'Fehler wieder da')->assertJsonPath('data.title', 'Handstück defekt');
         $this->req($lead, 'GET', "/api/v1/service-requests/$id")->assertJsonPath('data.status', 'completed');
+    }
+
+    public function test_anhaenge_sichtbarkeit_und_meldefunktion_sperrt_die_auslieferung(): void
+    {
+        Storage::fake('local');
+        $customer = $this->user($this->a, SystemRole::CustomerAdmin, ['a1']);
+        $lead = $this->user($this->a, SystemRole::ServiceLead);
+        $id = $this->create($customer);
+        $upload = fn (User $u, array $x = []) => $this->asUser($u->fresh(), 'web')->post("/api/v1/service-requests/$id/attachments", ['file' => UploadedFile::fake()->image('foto.png', 30, 30)] + $x, ['Accept' => 'application/json']);
+        $own = $upload($customer)->assertCreated()->json('data');
+        $internal = $upload($lead, ['visibility' => 'internal'])->assertCreated()->json('data');
+        $this->assertNotSame($own['document_id'], $internal['document_id']);
+
+        $custView = $this->req($customer, 'GET', "/api/v1/service-requests/$id")->json('data');
+        $this->assertSame([$own['id']], array_column($custView['attachments'], 'id'), 'interne Anhänge bleiben für Kunden unsichtbar');
+        $this->assertStringContainsString('keine Patienten', $custView['attachment_notice']);
+        $this->assertCount(2, $this->req($lead, 'GET', "/api/v1/service-requests/$id")->json('data.attachments'));
+
+        // Anhang an interner Nachricht erbt die Sichtbarkeit der Nachricht
+        $msg = $this->req($lead, 'POST', "/api/v1/service-requests/$id/reply", ['body' => 'Intern', 'visibility' => 'internal'])->json('data.id');
+        $this->req($customer, 'GET', "/api/v1/service-requests/$id")->assertJsonCount(1, 'data.attachments');
+        $upload($lead, ['message_id' => $msg, 'visibility' => 'customer'])->assertCreated();
+        $this->req($customer, 'GET', "/api/v1/service-requests/$id")->assertJsonCount(1, 'data.attachments');
+        $upload($customer, ['message_id' => (string) Str::uuid()])->assertUnprocessable();
+
+        // Meldefunktion
+        $this->req($customer, 'POST', "/api/v1/service-attachments/{$own['id']}/report", [])->assertUnprocessable();
+        $this->req($lead, 'POST', "/api/v1/service-attachments/{$own['id']}/report", ['reason' => 'Enthält Patientendaten'])->assertOk()->assertJsonPath('data.reported', true);
+        $this->req($lead, 'POST', "/api/v1/service-attachments/{$own['id']}/report", ['reason' => 'nochmal'])->assertUnprocessable();
+        $reported = collect($this->req($lead, 'GET', "/api/v1/service-requests/$id")->json('data.attachments'))->firstWhere('id', $own['id']);
+        $this->assertTrue($reported['reported']);
+        $this->req($customer, 'GET', "/api/v1/document-versions/{$reported['version_id']}/download")->assertStatus(423);
+        $this->req($lead, 'GET', "/api/v1/document-versions/{$reported['version_id']}/download")->assertStatus(423);
+        $this->setStatus($id, 'completed');
+        $upload($customer)->assertUnprocessable();
     }
 }

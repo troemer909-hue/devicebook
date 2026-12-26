@@ -133,6 +133,11 @@ class IsolationSuiteTest extends TestCase
             $this->context()->clear();
             $this->context()->leaveSystem();
 
+            // Upload-Routen: Dateien stehen unter „__files“ und werden als Multipart gesendet
+            if (isset($body['__files'])) {
+                return $this->actingAs($u, 'web')->call($method, $uri, [], [], $body['__files'], ['HTTP_ACCEPT' => 'application/json']);
+            }
+
             return $this->actingAs($u, 'web')->json($method, $uri, $body);
         };
 

@@ -74,7 +74,11 @@ return new class extends Migration
             $table->foreignUuid('service_request_id')->constrained('service_requests')->restrictOnDelete();
             $table->uuid('service_message_id')->nullable()->index();
             $table->uuid('document_id')->index(); // Datei liegt im Dokumentenzentrum (DB-081)
-            $table->boolean('reported')->default(false); // Meldung unzulässiger Anhänge (DB-081)
+            $table->foreignUuid('uploaded_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->boolean('reported')->default(false); // Meldung unzulässiger Anhänge (DB-081): sperrt die Auslieferung
+            $table->text('reported_reason')->nullable();
+            $table->foreignUuid('reported_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('reported_at')->nullable();
             $table->timestamps();
         });
 

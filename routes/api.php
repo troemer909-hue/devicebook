@@ -136,6 +136,8 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/service-requests/{serviceRequest}/assign', [ServiceRequestController::class, 'assign'])->middleware('can:service.manage');
         Route::post('/service-requests/{serviceRequest}/reply', [ServiceRequestController::class, 'reply'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/reopen', [ServiceRequestController::class, 'reopen'])->middleware('can:service.manage');
+        Route::post('/service-requests/{serviceRequest}/attachments', [ServiceRequestController::class, 'attach'])->middleware('can:service.reply');
+        Route::post('/service-attachments/{serviceAttachment}/report', [ServiceRequestController::class, 'reportAttachment'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
         // Dashboard (DB-077)
         Route::get('/dashboard', [DashboardController::class, 'summary'])->middleware('can:devices.view');

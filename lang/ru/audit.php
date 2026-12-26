@@ -66,6 +66,7 @@ return [
         'service_status_changed' => 'Статус сервисной заявки изменён',
         'service_assigned' => 'Сервисная заявка назначена',
         'service_reopened' => 'Сервисная заявка открыта заново',
+        'service_attachment_reported' => 'Вложение отмечено как недопустимое',
         'service_work_documented' => 'Работы задокументированы',
         'device_handed_over' => 'Устройство передано',
         'device_qr_issued' => 'QR-код выдан',

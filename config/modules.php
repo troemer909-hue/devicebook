@@ -102,6 +102,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Garantien (DB-086): verwalten = erfassen, verlängern, Garantiefälle dokumentieren
+        'warranties' => [
+            'permissions' => ['view', 'manage'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage'],
+                'service_lead' => ['view', 'manage'],
+                'technician' => ['view'],
+                'customer_admin' => ['view'],
+                'site_manager' => ['view'],
+                'employee' => ['view'],
+                'read_only' => ['view'],
+            ],
+        ],
         // Dokumentenzentrum (DB-055): Hochladen/Fassungen/Eigenschaften = manage; Sichtbarkeit zusätzlich über content.view_internal
         'documents' => [
             'permissions' => ['view', 'manage'],

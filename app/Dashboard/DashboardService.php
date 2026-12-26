@@ -7,6 +7,7 @@ use App\Models\Device;
 use App\Models\DeviceType;
 use App\Models\DueDate;
 use App\Models\MaintenanceTask;
+use App\Models\ServiceRequest;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -81,9 +82,8 @@ class DashboardService
                 'deadlines_soon' => (int) ($deadlines['soon'] ?? 0),
                 'deadlines_overdue' => (int) ($deadlines['overdue'] ?? 0),
                 'appointments' => $this->appointments($user, $filters, false)->whereBetween('planned_for', [$today, $to])->count(),
-                // Noch nicht gebaute Bereiche: die Oberfläche zeigt „noch nicht verfügbar“ statt einer falschen Null
-                'service_requests' => null,
-                'warranties_expiring' => null,
+                'service_requests' => ServiceRequest::query()->whereNotIn('status', ['completed', 'cancelled'])->whereIn('device_id', $this->devices($user, $filters)->select('devices.id'))->count(),
+                'warranties_expiring' => DueDate::query()->where('kind', 'warranty')->where('status', 'soon')->whereIn('device_id', $this->devices($user, $filters)->select('devices.id'))->count(),
             ],
             'appointment_days' => self::APPOINTMENT_DAYS,
         ];

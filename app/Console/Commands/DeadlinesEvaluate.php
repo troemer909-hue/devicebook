@@ -15,7 +15,7 @@ class DeadlinesEvaluate extends Command
     public function handle(DeadlineEvaluator $evaluator, TenantContext $context): int
     {
         $r = $context->runAsSystem('deadlines.evaluate', fn () => $evaluator->evaluateAll());
-        $this->info("Pläne: {$r['plans']}, Messmittel: {$r['instruments']}, entfernt: {$r['removed']}");
+        $this->info("Pläne: {$r['plans']}, Messmittel: {$r['instruments']}, Garantien: {$r['warranties']}, entfernt: {$r['removed']}");
 
         return self::SUCCESS;
     }

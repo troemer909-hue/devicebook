@@ -39,4 +39,6 @@ return [
     'service_reply' => 'Reply to and cancel service requests',
     'service_manage' => 'Assign and close service requests',
     'service_work' => 'Work on service requests and document work',
+    'warranties_view' => 'View warranties',
+    'warranties_manage' => 'Manage warranties',
 ];

@@ -71,6 +71,10 @@ enum AuditEventType: string
     case ServiceReopened = 'service.reopened';
     case ServiceAttachmentReported = 'service.attachment_reported';
     case ServiceAppointment = 'service.appointment';
+    case WarrantyCreated = 'warranty.created';
+    case WarrantyExtended = 'warranty.extended';
+    case WarrantyClaimRecorded = 'warranty.claim_recorded';
+    case WarrantyClaimDecided = 'warranty.claim_decided';
     case ServiceWorkDocumented = 'service.work_documented';
     case TrainingAnonymized = 'training.anonymized';
     case TrainingParticipantsChanged = 'training.participants_changed';

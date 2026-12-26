@@ -46,6 +46,7 @@ use App\Http\Controllers\Api\V1\SiteRoomController;
 use App\Http\Controllers\Api\V1\SupportAccessController;
 use App\Http\Controllers\Api\V1\TypeMigrationController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\WarrantyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('throttle:api')->group(function () {
@@ -146,6 +147,15 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
         Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
+        // Garantien (DB-086)
+        Route::get('/warranties', [WarrantyController::class, 'index'])->middleware('can:warranties.view');
+        Route::get('/devices/{device}/warranties', [WarrantyController::class, 'forDevice'])->middleware('can:warranties.view');
+        Route::post('/devices/{device}/warranties', [WarrantyController::class, 'store'])->middleware('can:warranties.manage');
+        Route::get('/warranties/{warranty}', [WarrantyController::class, 'show'])->middleware('can:warranties.view');
+        Route::patch('/warranties/{warranty}', [WarrantyController::class, 'update'])->middleware('can:warranties.manage');
+        Route::post('/warranties/{warranty}/extensions', [WarrantyController::class, 'extend'])->middleware('can:warranties.manage');
+        Route::post('/warranties/{warranty}/claims', [WarrantyController::class, 'addClaim'])->middleware('can:warranties.manage');
+        Route::patch('/warranty-claims/{warrantyClaim}', [WarrantyController::class, 'decideClaim'])->middleware('can:warranties.manage');
         // Dashboard (DB-077)
         Route::get('/dashboard', [DashboardController::class, 'summary'])->middleware('can:devices.view');
         Route::get('/dashboard/deadlines', [DashboardController::class, 'deadlines'])->middleware('can:devices.view');

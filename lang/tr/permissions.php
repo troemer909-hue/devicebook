@@ -39,4 +39,6 @@ return [
     'service_reply' => 'Servis taleplerini yanıtla ve iptal et',
     'service_manage' => 'Servis taleplerini ata ve kapat',
     'service_work' => 'Servis taleplerini işle ve çalışmaları belgele',
+    'warranties_view' => 'Garantileri görüntüle',
+    'warranties_manage' => 'Garantileri yönet',
 ];

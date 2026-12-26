@@ -39,4 +39,6 @@ return [
     'service_reply' => 'In Serviceanfragen antworten und stornieren',
     'service_manage' => 'Serviceanfragen zuweisen und abschließen',
     'service_work' => 'Serviceanfragen bearbeiten und Arbeiten dokumentieren',
+    'warranties_view' => 'Garantien ansehen',
+    'warranties_manage' => 'Garantien verwalten',
 ];

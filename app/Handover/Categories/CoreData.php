@@ -16,6 +16,9 @@ use App\Models\Installation;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenanceTask;
 use App\Models\ResultVersion;
+use App\Models\Warranty;
+use App\Models\WarrantyClaim;
+use App\Models\WarrantyExtension;
 
 /** Stammdaten, technische Werte und Statusverlauf: immer übernommen. Neue Zuordnung (Standort Pflicht); der Vorbesitzer behält seine Zuordnungshistorie. */
 class CoreData implements HandoverCategory
@@ -65,6 +68,10 @@ class CoreData implements HandoverCategory
         MaintenanceTask::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         Finding::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         ResultVersion::query()->whereIn('maintenance_task_id', MaintenanceTask::query()->where('device_id', $device->id)->select('id'))->update(['organization_id' => $ctx->to->id]);
+        // Garantien hängen am Gerät und gehen mit über (Konzept 5.2/13)
+        Warranty::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
+        WarrantyExtension::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
+        WarrantyClaim::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         DueDate::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         DueDateChange::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         DeviceQrToken::query()->where('device_id', $device->id)->where('status', 'active')->update(['status' => 'deactivated', 'deactivated_at' => now(), 'deactivated_by' => $ctx->user->id, 'deactivation_reason' => 'handover']);

@@ -52,6 +52,8 @@ use App\Models\TrainingParticipant;
 use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
+use App\Models\Warranty;
+use App\Models\WarrantyClaim;
 use App\Tenancy\TenantContext;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -224,6 +226,17 @@ final class IsolationFixtures
 
                 return ['id' => $a->id, 'marker' => $a->note];
             },
+            'warranty' => function ($tenant, $org) {
+                $w = self::warranty($tenant, $org);
+
+                return ['id' => $w->id, 'marker' => $w->provider];
+            },
+            'warrantyClaim' => function ($tenant, $org) {
+                $w = self::warranty($tenant, $org);
+                $c = WarrantyClaim::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'warranty_id' => $w->id, 'device_id' => $w->device_id, 'reported_on' => '2026-05-01', 'description' => 'Fixture-Marker-'.uniqid(), 'status' => 'open']);
+
+                return ['id' => $c->id, 'marker' => $c->description];
+            },
             'finding' => function ($tenant, $org) {
                 $t = self::inspectionTask($tenant, $org, true);
                 $f = Finding::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => MaintenanceTask::query()->findOrFail($t['id'])->device_id, 'maintenance_task_id' => $t['id'], 'severity' => 'minor', 'description' => 'Fixture-Mangel '.uniqid(), 'status' => 'open']);
@@ -345,6 +358,11 @@ final class IsolationFixtures
     }
 
     /** Für die Freigabe-Probe muss das Gerät gesperrt sein; Anbauen und Tauschen brauchen eine weitere Komponente des Kunden. */
+    private static function warranty(Tenant $tenant, Organization $org): Warranty
+    {
+        return Warranty::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => self::device($tenant, $org)->id, 'kind' => 'manufacturer', 'provider' => 'Fixture-Marker-'.uniqid(), 'starts_on' => '2026-01-01', 'ends_on' => '2027-12-31']);
+    }
+
     /** Für die Verknüpfung: eine abgeschlossene Wartung am Gerät des Vorgangs. */
     private static function doneTaskFor(string $requestId): array
     {
@@ -455,6 +473,11 @@ final class IsolationFixtures
             'POST api/v1/service-requests/{serviceRequest}/appointments' => ['starts_at' => '2027-03-02T09:00:00Z', 'ends_at' => '2027-03-02T10:00:00Z'],
             'PATCH api/v1/appointments/{appointment}' => ['starts_at' => '2027-03-03T09:00:00Z', 'ends_at' => '2027-03-03T10:00:00Z'],
             'POST api/v1/appointments/{appointment}/cancel' => ['reason' => 'Fixture-Grund'],
+            'POST api/v1/devices/{device}/warranties' => ['starts_on' => '2026-02-01', 'duration_months' => 24, 'provider' => 'Probe'],
+            'PATCH api/v1/warranties/{warranty}' => ['note' => 'Geändert '.uniqid()],
+            'POST api/v1/warranties/{warranty}/extensions' => ['new_ends_on' => '2030-01-01', 'reason' => 'Probe'],
+            'POST api/v1/warranties/{warranty}/claims' => ['reported_on' => '2026-06-01', 'description' => 'Probe-Fall'],
+            'PATCH api/v1/warranty-claims/{warrantyClaim}' => ['status' => 'accepted'],
             'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],

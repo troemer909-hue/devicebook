@@ -7,6 +7,8 @@ use App\Maintenance\MaintenanceManager;
 use App\Models\Device;
 use App\Models\MaintenancePlan;
 use App\Models\MeasuringInstrument;
+use App\Models\Warranty;
+use App\Warranty\WarrantyManager;
 
 /**
  * Bewertet alle Fristen neu (Job `deadlines:evaluate`, stündlich): Pläne und Messmittel. Stündlich, weil der Tageswechsel je Standort in dessen
@@ -15,9 +17,9 @@ use App\Models\MeasuringInstrument;
  */
 class DeadlineEvaluator
 {
-    public function __construct(private readonly MaintenanceManager $maintenance, private readonly InstrumentManager $instruments, private readonly DueDateStore $store) {}
+    public function __construct(private readonly MaintenanceManager $maintenance, private readonly InstrumentManager $instruments, private readonly DueDateStore $store, private readonly WarrantyManager $warranties) {}
 
-    /** @return array{plans: int, instruments: int, removed: int} */
+    /** @return array{plans: int, instruments: int, warranties: int, removed: int} */
     public function evaluateAll(): array
     {
         $plans = [];
@@ -32,9 +34,14 @@ class DeadlineEvaluator
             $this->instruments->syncDueDate($i);
             $instruments[] = $i->id;
         });
-        $removed = $this->store->prune('maintenance_plan', $plans) + $this->store->prune('instrument', $instruments);
+        $warranties = [];
+        Warranty::query()->with('extensions')->each(function (Warranty $w) use (&$warranties) {
+            $this->warranties->sync($w);
+            $warranties[] = $w->id;
+        });
+        $removed = $this->store->prune('maintenance_plan', $plans) + $this->store->prune('instrument', $instruments) + $this->store->prune('warranty', $warranties);
 
-        return ['plans' => count($plans), 'instruments' => count($instruments), 'removed' => $removed];
+        return ['plans' => count($plans), 'instruments' => count($instruments), 'warranties' => count($warranties), 'removed' => $removed];
     }
 
     /** Nach einem Statuswechsel des Geräts (z. B. Außerbetriebnahme) die Fristen des Geräts bereinigen. */

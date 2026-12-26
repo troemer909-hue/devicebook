@@ -32,6 +32,7 @@ use Tests\Feature\Service\AppointmentTest;
 use Tests\Feature\Service\ServiceRequestTest;
 use Tests\Feature\Sites\SiteManagementTest;
 use Tests\Feature\Users\UserManagementTest;
+use Tests\Feature\Warranty\WarrantyTest;
 
 /**
  * Isolationsnachweis je API-Route (Konzept 19, 22.4). Jede Route unter /api/ MUSS hier stehen,
@@ -182,6 +183,14 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/warranties' => ['type' => 'list', 'test' => WarrantyTest::class.'::test_kunden_sehen_nur_eigene_garantien_und_mandanten_sind_getrennt'],
+            'GET api/v1/devices/{device}/warranties' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/warranties' => ['type' => 'probe'],
+            'GET api/v1/warranties/{warranty}' => ['type' => 'probe'],
+            'PATCH api/v1/warranties/{warranty}' => ['type' => 'probe'],
+            'POST api/v1/warranties/{warranty}/extensions' => ['type' => 'probe'],
+            'POST api/v1/warranties/{warranty}/claims' => ['type' => 'probe'],
+            'PATCH api/v1/warranty-claims/{warrantyClaim}' => ['type' => 'probe'],
             'GET api/v1/appointments' => ['type' => 'list', 'test' => AppointmentTest::class.'::test_kunden_sehen_nur_eigene_termine_und_mandanten_sind_getrennt'],
             'POST api/v1/service-requests/{serviceRequest}/appointments' => ['type' => 'probe'],
             'PATCH api/v1/appointments/{appointment}' => ['type' => 'probe'],

@@ -101,7 +101,8 @@ class DashboardTest extends TestCase
         $this->assertSame(1, $c['devices_fault']);
         $this->assertSame(1, $c['deadlines_soon']);
         $this->assertSame(2, $c['deadlines_overdue']);
-        $this->assertNull($c['service_requests']);
+        $this->assertSame(0, $c['service_requests']);
+        $this->assertSame(0, $c['warranties_expiring']);
         // Listen enthalten genau so viele Einträge wie die Kennzahlen
         $this->assertCount($c['deadlines_overdue'], $this->api($lead, '/api/v1/dashboard/deadlines?deadline_status=overdue')->assertOk()->json('data'));
         $this->assertCount($c['deadlines_soon'], $this->api($lead, '/api/v1/dashboard/deadlines?deadline_status=soon')->json('data'));

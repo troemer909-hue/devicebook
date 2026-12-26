@@ -1,0 +1,9 @@
+# Garantien (DB-086, Konzept 13)
+
+- Tabellen `warranties` (Hersteller-/Händler-/sonstige Garantie am **Gerät**), `warranty_extensions` (angehängte Verlängerungen), `warranty_claims` (Garantiefälle). Komponenten sind eigene Geräte und tragen eigene Garantien.
+- API: `GET /warranties` (Übersicht, Filter `device_id`, `status[]`), `GET|POST /devices/{id}/warranties`, `GET|PATCH /warranties/{id}`, `POST /warranties/{id}/extensions`, `POST /warranties/{id}/claims`, `PATCH /warranty-claims/{id}`. Modul `warranties` (view/manage): Service verwaltet, Kunden sehen die Garantien ihrer sichtbaren Geräte.
+- **Ablauf als Frist:** Start + Laufzeit (Tage) über den reinen `DeadlineCalculator`, Vorwarnzeit je Garantie (Standard 90 Tage). Der Status (`ok|soon|overdue`) steht in `due_dates` (Art `warranty`), wird vom stündlichen Job `deadlines:evaluate` nachgeführt und löst `DeadlineStatusChanged` aus; das Dashboard zählt `warranties_expiring`. „overdue“ bedeutet hier: abgelaufen. Der Garantiestatus ist vom Betriebsstatus des Geräts getrennt.
+- **Verlängerung** nur über das wirksame Ende hinaus; sie wird angehängt, das ursprüngliche Ende bleibt sichtbar.
+- **Garantiefall:** open → accepted/rejected → closed; dokumentiert Meldung (optional mit Serviceanfrage desselben Geräts) und Entscheidung. Er begründet **keinen** automatischen Anspruch; der Hinweis wird in der API mitgeliefert (4 Sprachen).
+- **Übergabe:** Garantien, Verlängerungen und Fälle wechseln mit dem Gerät zur neuen Kundenorganisation (Kategorie „Stammdaten“, Pflicht). Test: die Garantie folgt dem Gerät, der Vorbesitzer sieht sie danach nicht mehr.
+- Offen: Nachweisdokumente zur Garantie werden über das Dokumentenzentrum (Gerät) abgelegt, eine eigene Verknüpfung je Garantie gibt es nicht; die Benachrichtigung vor Ablauf folgt mit DB-088; keine Oberfläche (DB-087).

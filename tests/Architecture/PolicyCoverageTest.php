@@ -23,6 +23,7 @@ use App\Models\ServiceStatusChange;
 use App\Models\TrainingParticipant;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
+use App\Models\WarrantyExtension;
 use App\Models\WorkOrder;
 use App\Policies\BasePolicy;
 use App\Tenancy\BelongsToTenant;
@@ -57,6 +58,7 @@ class PolicyCoverageTest extends TestCase
         ServiceStatusChange::class, // Verlauf, Zugriff nur über die Serviceanfrage (ServiceRequestPolicy)
         ServiceMessage::class, // Zugriff nur über die Serviceanfrage; interne Nachrichten nur mit Recht content.view_internal
         ServiceCounter::class, // interner Zähler
+        WarrantyExtension::class, // Verlängerungen, Zugriff nur über die Garantie (WarrantyPolicy)
         WorkOrder::class, // Zugriff nur über die Serviceanfrage
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)
         InstrumentUsage::class, // Einsätze, Zugriff über die Durchführung

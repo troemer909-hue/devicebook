@@ -11,6 +11,7 @@ use Tests\Feature\Catalog\DeadlineRuleTest;
 use Tests\Feature\Catalog\DeviceTypeTest;
 use Tests\Feature\Catalog\ModelCatalogTest;
 use Tests\Feature\Catalog\TypeMigrationTest;
+use Tests\Feature\Dashboard\DashboardTest;
 use Tests\Feature\Devices\DeviceQrTest;
 use Tests\Feature\Devices\DeviceTest;
 use Tests\Feature\Devices\HandoverTest;
@@ -169,6 +170,10 @@ final class IsolationCatalog
             'POST api/v1/catalog/model-revisions/{revision}/documents' => ['type' => 'tenant'],
             'PATCH api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
             'DELETE api/v1/catalog/model-documents/{document}' => ['type' => 'tenant'],
+            'GET api/v1/dashboard' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],
+            'GET api/v1/dashboard/deadlines' => ['type' => 'list', 'test' => DashboardTest::class.'::test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel'],
+            'GET api/v1/dashboard/appointments' => ['type' => 'list', 'test' => DashboardTest::class.'::test_termine_techniker_sehen_nur_zugewiesene'],
+            'GET api/v1/dashboard/devices' => ['type' => 'list', 'test' => DashboardTest::class.'::test_kennzahlen_stimmen_mit_den_listen_ueberein'],
             'GET api/v1/devices' => ['type' => 'list', 'test' => DeviceTest::class.'::test_liste_nur_eigener_mandant_und_kunde'],
             'POST api/v1/devices' => ['type' => 'self', 'test' => DeviceTest::class.'::test_geraet_anlegen_referenziert_typversion_und_revision'],
             'GET api/v1/devices/{device}' => ['type' => 'probe'],

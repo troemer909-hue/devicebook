@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\ChecklistController;
 use App\Http\Controllers\Api\V1\CounterReadingController;
+use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\DeadlineRequirementController;
 use App\Http\Controllers\Api\V1\DeadlineRuleVersionController;
 use App\Http\Controllers\Api\V1\DepartmentController;
@@ -126,6 +127,11 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Dashboard (DB-077)
+        Route::get('/dashboard', [DashboardController::class, 'summary'])->middleware('can:devices.view');
+        Route::get('/dashboard/deadlines', [DashboardController::class, 'deadlines'])->middleware('can:devices.view');
+        Route::get('/dashboard/appointments', [DashboardController::class, 'appointments'])->middleware('can:devices.view');
+        Route::get('/dashboard/devices', [DashboardController::class, 'devices'])->middleware('can:devices.view');
         // PDF-Protokolle (DB-073); Auslieferung des PDF über das Dokumentenzentrum
         Route::get('/devices/{device}/reports', [ReportController::class, 'index'])->middleware('can:maintenance.view');
         Route::post('/devices/{device}/reports', [ReportController::class, 'store'])->middleware('can:maintenance.perform');

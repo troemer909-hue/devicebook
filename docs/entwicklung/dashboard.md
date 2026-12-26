@@ -1,0 +1,10 @@
+# Dashboard-Kennzahlen (DB-077)
+
+- **Endpunkte** (Recht `devices.view`; Filter `site_id`, `manufacturer_id`, `device_type_id`, `category_id` (Gerätegruppe), `status`):
+  - `GET /dashboard`: Kennzahlen (`counts`): registrierte, aktive, gesperrte, gestörte, unklare Geräte; bald fällige und überfällige Wartungs-/Prüffristen; Termine der nächsten 14 Tage; für Service mit `instruments.view` zusätzlich bald fällige/überfällige Kalibrierungen. `service_requests` und `warranties_expiring` sind `null`, solange Service Desk und Garantien nicht gebaut sind (die Oberfläche zeigt „noch nicht verfügbar“ statt einer falschen Null).
+  - `GET /dashboard/deadlines?deadline_status=soon|overdue&limit=` Fristenliste (überfällige zuerst) mit Gerät und offener Aufgabe zur Navigation; `GET /dashboard/devices?status=blocked|fault|unclear` Geräteliste; `GET /dashboard/appointments?mine=1` anstehende Termine.
+- **Eine Menge für Zahl und Liste:** Kennzahlen und Listen gehen von derselben, auf Benutzer und Filter eingeschränkten Gerätemenge aus (`DashboardService::devices`); der Test vergleicht Kennzahl und Listenlänge.
+- **Rollenspezifisch:** Kundenbenutzer sehen nur Geräte ihrer Organisation (Mandanten- und Organisationsbereich), keine Messmittel-Kennzahlen und `scope = customer`. Techniker sehen bei den Terminen nur ihnen zugewiesene Aufgaben; die Leitung sieht alle (oder mit `mine=1` die eigenen).
+- **Grundlage der Fristen** ist der gespeicherte Fristenstatus (`due_dates`, DB-072), aktuell höchstens eine Stunde alt.
+- **Leistung:** Aggregation in einer Abfrage je Kennzahlgruppe. Gemessen mit 50.000 Geräten und rund 17.000 Fristen auf SQLite: gesamter Testlauf (inklusive Anlage der Daten) 2,6 s, die Antwort selbst deutlich unter 500 ms. Der Test läuft in der Regel mit 10.000 Geräten (`DASHBOARD_PERF_DEVICES`, Grenzwert `DASHBOARD_PERF_MS`). Messung auf MariaDB mit produktionsähnlicher Hardware steht aus.
+- **Offen:** Instrumente ohne Gerät und Kalibrierfristen erscheinen nur als Zähler (nicht in der Fristenliste); Serviceanfragen und Garantien folgen mit ihren Modulen.

@@ -24,6 +24,7 @@ use Tests\Feature\Maintenance\InspectionTest;
 use Tests\Feature\Maintenance\InstrumentTest;
 use Tests\Feature\Maintenance\MaintenanceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
+use Tests\Feature\Notifications\NotificationTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
 use Tests\Feature\Platform\SupportAccessTest;
@@ -183,6 +184,11 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/notifications' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],
+            'POST api/v1/notifications/read-all' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],
+            'POST api/v1/notifications/read' => ['type' => 'self', 'test' => NotificationTest::class.'::test_nur_eigene_benachrichtigungen_sichtbar_und_markierbar'],
+            'GET api/v1/notification-preferences' => ['type' => 'self', 'test' => NotificationTest::class.'::test_einstellungen_je_kanal_und_kategorie'],
+            'PUT api/v1/notification-preferences' => ['type' => 'self', 'test' => NotificationTest::class.'::test_einstellungen_je_kanal_und_kategorie'],
             'GET api/v1/warranties' => ['type' => 'list', 'test' => WarrantyTest::class.'::test_kunden_sehen_nur_eigene_garantien_und_mandanten_sind_getrennt'],
             'GET api/v1/devices/{device}/warranties' => ['type' => 'probe'],
             'POST api/v1/devices/{device}/warranties' => ['type' => 'probe'],

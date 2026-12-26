@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
+use App\Events\ServiceRequestChanged;
 use App\Models\Device;
 use App\Models\MaintenanceTask;
 use App\Models\ServiceCounter;
@@ -82,7 +83,7 @@ class ServiceRequestManager
     /** Fortlaufende Nummer je Mandant aus dem eigenen Zähler (gesperrt, solange die Transaktion läuft). */
     private function insert(User $user, Device $device, array $attrs): ServiceRequest
     {
-        return DB::transaction(function () use ($user, $device, $attrs) {
+        $created = DB::transaction(function () use ($user, $device, $attrs) {
             ServiceCounter::query()->firstOrCreate(['tenant_id' => $device->tenant_id], ['last_number' => 0]);
             $counter = ServiceCounter::query()->where('tenant_id', $device->tenant_id)->lockForUpdate()->firstOrFail();
             $number = $counter->last_number + 1;
@@ -96,6 +97,9 @@ class ServiceRequestManager
 
             return $request->refresh();
         });
+        ServiceRequestChanged::dispatch($created->tenant_id, $created->id, 'created', $user->id, $created->id, 'new');
+
+        return $created;
     }
 
     public function transition(User $user, ServiceRequest $request, string $to, ?string $reason): ServiceRequest
@@ -112,7 +116,7 @@ class ServiceRequestManager
             throw ValidationException::withMessages(['reason' => __('service.reason_required')]);
         }
 
-        return DB::transaction(function () use ($user, $request, $from, $to, $reason) {
+        $updated = DB::transaction(function () use ($user, $request, $from, $to, $reason) {
             $request->forceFill([
                 'status' => $to,
                 'review_requested_by' => $to === 'review' ? $user->id : ($from === 'review' ? null : $request->review_requested_by),
@@ -123,6 +127,9 @@ class ServiceRequestManager
 
             return $request->refresh();
         });
+        ServiceRequestChanged::dispatch($updated->tenant_id, $updated->id, 'status', $user->id, $updated->id.':'.$from.'>'.$to.':'.now()->format('Uu'), $to);
+
+        return $updated;
     }
 
     public function assign(User $user, ServiceRequest $request, ?string $assigneeId): ServiceRequest
@@ -138,6 +145,9 @@ class ServiceRequestManager
         }
         $request->forceFill(['assignee_id' => $assigneeId])->save();
         $this->audit->record(AuditEventType::ServiceAssigned, $request, ['assignee_id' => $assigneeId], $user);
+        if ($assigneeId !== null) {
+            ServiceRequestChanged::dispatch($request->tenant_id, $request->id, 'assigned', $user->id, $assigneeId.':'.now()->format('Uu'));
+        }
 
         return $request->refresh();
     }
@@ -155,7 +165,7 @@ class ServiceRequestManager
             $visibility = 'customer';
         }
 
-        return DB::transaction(function () use ($user, $request, $body, $visibility, $customer) {
+        $message = DB::transaction(function () use ($user, $request, $body, $visibility, $customer) {
             $message = ServiceMessage::query()->create([
                 'tenant_id' => $request->tenant_id, 'organization_id' => $request->organization_id, 'service_request_id' => $request->id, 'visibility' => $visibility,
                 'body' => $body, 'author_id' => $user->id, 'author_name' => $user->name, 'content_language' => $user->locale ?? 'de',
@@ -168,6 +178,9 @@ class ServiceRequestManager
 
             return $message;
         });
+        ServiceRequestChanged::dispatch($request->tenant_id, $request->id, 'reply', $user->id, $message->id, null, $message->visibility);
+
+        return $message;
     }
 
     /** Wiedereröffnung ist ein neuer Vorgang mit Verweis auf den abgeschlossenen oder stornierten (Konzept 12.2). */

@@ -34,3 +34,6 @@ Schedule::command('maintenance:generate')->dailyAt('03:30');
 
 // Fristenstatus (DB-072): stündlich neu bewerten, damit der Tageswechsel in der Zeitzone jedes Standorts greift (idempotent)
 Schedule::command('deadlines:evaluate')->hourly()->withoutOverlapping();
+
+// Benachrichtigungen (DB-088): Fristerinnerungen nach der stündlichen Bewertung; Dubletten schließt der eindeutige Schlüssel aus
+Schedule::command('notifications:deadlines')->hourlyAt(20)->withoutOverlapping();

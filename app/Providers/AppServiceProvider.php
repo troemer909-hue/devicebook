@@ -11,6 +11,8 @@ use App\Documents\Scan\ClamAvScanner;
 use App\Documents\Scan\SignatureScanner;
 use App\Documents\Scan\VirusScanner;
 use App\Events\CounterReadingRecorded;
+use App\Events\ServiceAppointmentChanged;
+use App\Events\ServiceRequestChanged;
 use App\Maintenance\MaintenanceManager;
 use App\Models\Appointment;
 use App\Models\Brand;
@@ -62,6 +64,7 @@ use App\Models\WarrantyClaim;
 use App\Modules\LicenseService;
 use App\Modules\ModuleManager;
 use App\Modules\ModuleRegistry;
+use App\Notifications\Center\ServiceNotifier;
 use App\Policies\AppointmentPolicy;
 use App\Policies\AuditEventPolicy;
 use App\Policies\BrandPolicy;
@@ -199,6 +202,21 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(MaintenanceTask::class, MaintenanceTaskPolicy::class);
         // Ein neuer Zählerstand stößt die Fristneuberechnung der Wartungsaufgaben an (DB-066)
         Event::listen(CounterReadingRecorded::class, fn (CounterReadingRecorded $e) => app(MaintenanceManager::class)->generateAll($e->reading->device_id));
+        // Benachrichtigungen (DB-088): Service-Ereignisse und Termine; ein Fehler dort bricht den Auslöser nie ab
+        Event::listen(ServiceRequestChanged::class, function (ServiceRequestChanged $e) {
+            try {
+                app(ServiceNotifier::class)->request($e);
+            } catch (\Throwable $x) {
+                report($x);
+            }
+        });
+        Event::listen(ServiceAppointmentChanged::class, function (ServiceAppointmentChanged $e) {
+            try {
+                app(ServiceNotifier::class)->appointment($e);
+            } catch (\Throwable $x) {
+                report($x);
+            }
+        });
         Gate::policy(CounterReading::class, CounterReadingPolicy::class);
         Gate::policy(ChecklistVersion::class, ChecklistVersionPolicy::class);
         Gate::policy(Installation::class, InstallationPolicy::class);

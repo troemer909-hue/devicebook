@@ -15,12 +15,15 @@ use App\Models\DocumentVersion;
 use App\Models\DueDate;
 use App\Models\DueDateChange;
 use App\Models\InstrumentUsage;
+use App\Models\NotificationLog;
+use App\Models\NotificationPreference;
 use App\Models\ResultVersion;
 use App\Models\Role;
 use App\Models\ServiceCounter;
 use App\Models\ServiceMessage;
 use App\Models\ServiceStatusChange;
 use App\Models\TrainingParticipant;
+use App\Models\UserNotification;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
 use App\Models\WarrantyExtension;
@@ -58,6 +61,9 @@ class PolicyCoverageTest extends TestCase
         ServiceStatusChange::class, // Verlauf, Zugriff nur über die Serviceanfrage (ServiceRequestPolicy)
         ServiceMessage::class, // Zugriff nur über die Serviceanfrage; interne Nachrichten nur mit Recht content.view_internal
         ServiceCounter::class, // interner Zähler
+        UserNotification::class, // nur eigene Zeilen: jede Abfrage ist an user_id des Aufrufers gebunden
+        NotificationPreference::class,
+        NotificationLog::class,
         WarrantyExtension::class, // Verlängerungen, Zugriff nur über die Garantie (WarrantyPolicy)
         WorkOrder::class, // Zugriff nur über die Serviceanfrage
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)

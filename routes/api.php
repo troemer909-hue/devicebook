@@ -34,6 +34,7 @@ use App\Http\Controllers\Api\V1\ModelDocumentController;
 use App\Http\Controllers\Api\V1\ModelRevisionController;
 use App\Http\Controllers\Api\V1\ModelVariantController;
 use App\Http\Controllers\Api\V1\ModuleController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\OrganizationController;
 use App\Http\Controllers\Api\V1\Platform\SupportAccessController as PlatformSupportAccessController;
 use App\Http\Controllers\Api\V1\Platform\TenantController;
@@ -147,6 +148,12 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
         Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
+        // Eigene Benachrichtigungen (DB-088)
+        Route::get('/notifications', [NotificationController::class, 'index'])->middleware('access:authenticated');
+        Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->middleware('access:authenticated');
+        Route::post('/notifications/read', [NotificationController::class, 'read'])->middleware('access:authenticated');
+        Route::get('/notification-preferences', [NotificationController::class, 'preferences'])->middleware('access:authenticated');
+        Route::put('/notification-preferences', [NotificationController::class, 'savePreferences'])->middleware('access:authenticated');
         // Garantien (DB-086)
         Route::get('/warranties', [WarrantyController::class, 'index'])->middleware('can:warranties.view');
         Route::get('/devices/{device}/warranties', [WarrantyController::class, 'forDevice'])->middleware('can:warranties.view');

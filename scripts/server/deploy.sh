@@ -14,7 +14,15 @@ HOST_NAME="${DEVICEBOOK_HOST:-devicebook.eastcon-aesthetic.de}"
 HEALTH_URL="${DEVICEBOOK_HEALTH_URL:-https://$HOST_NAME/up}"
 # PHP-Programm für die Kommandozeile (bei Plesk z. B. /opt/plesk/php/8.3/bin/php) und Composer
 PHP="${DEVICEBOOK_PHP:-php}"
-COMPOSER="${DEVICEBOOK_COMPOSER:-$PHP $(command -v composer)}"   # Composer mit demselben PHP wie die Anwendung ausführen
+# Composer immer mit demselben PHP wie die Anwendung ausführen. Plesk liefert "composer" als Shell-Wrapper (mit anderem PHP) – dann die phar-Datei direkt nehmen.
+if [ -n "${DEVICEBOOK_COMPOSER:-}" ]; then
+  COMPOSER="$DEVICEBOOK_COMPOSER"
+elif [ -f /opt/psa/var/modules/composer/composer.phar ]; then
+  COMPOSER="$PHP /opt/psa/var/modules/composer/composer.phar"
+else
+  COMPOSER_PATH="$(command -v composer || true)"
+  if [ -n "$COMPOSER_PATH" ] && head -c 2 "$COMPOSER_PATH" | grep -q '^#!'; then COMPOSER="$COMPOSER_PATH"; else COMPOSER="$PHP $COMPOSER_PATH"; fi
+fi
 # Dienste nach dem Umschalten neu laden; leer lassen, wenn der Deploy-Benutzer das nicht darf (dann genügt queue:restart)
 RELOAD_CMD="${DEVICEBOOK_RELOAD_CMD-sudo systemctl reload php8.3-fpm}"
 WORKER_CMD="${DEVICEBOOK_WORKER_CMD-sudo systemctl restart devicebook-worker}"
@@ -50,6 +58,7 @@ rm -rf "$REL/.git"
 echo "== Abhängigkeiten und Oberfläche bauen"
 cd "$REL"
 $COMPOSER install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+[ -f "$REL/vendor/autoload.php" ] || { echo "Composer hat vendor/ nicht angelegt – Abbruch." >&2; exit 1; }
 npm ci --no-audit --no-fund
 npm run build
 rm -rf node_modules

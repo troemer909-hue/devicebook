@@ -25,4 +25,8 @@ return [
     'passed_without_findings' => 'Eine bestandene Prüfung hat keine Mängel.',
     'findings_required' => 'Bei diesem Ergebnis ist mindestens ein Mangel anzugeben.',
     'follow_up_title' => 'Mängelbeseitigung: :text',
+    'block_reason' => 'Gesperrt nach Prüfung „:title“: :result',
+    'result_passed' => 'bestanden',
+    'result_passed_with_findings' => 'bestanden mit Mängeln',
+    'result_failed' => 'nicht bestanden',
 ];

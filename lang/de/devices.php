@@ -36,4 +36,6 @@ return [
     'labels_reissue_reason' => 'Etikett neu gedruckt',
     'labels_no_file' => 'Für diesen Auftrag gibt es keine Datei.',
     'labels_expired' => 'Der Download ist abgelaufen. Bitte die Etiketten neu erzeugen.',
+    'release_needs_inspection' => 'Das Gerät wurde nach einer Prüfung gesperrt. Die Freigabe braucht als Nachweis eine spätere, nicht durchgefallene Prüfung dieses Geräts.',
+    'release_inspection_invalid' => 'Die genannte Prüfung gehört nicht zu diesem Gerät, ist nicht abgeschlossen, liegt vor der Sperre oder ist durchgefallen.',
 ];

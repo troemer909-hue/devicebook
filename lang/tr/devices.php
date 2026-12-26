@@ -36,4 +36,6 @@ return [
     'labels_reissue_reason' => 'Etiket yeniden yazdırıldı',
     'labels_no_file' => 'Bu iş için dosya yok.',
     'labels_expired' => 'İndirme süresi doldu. Lütfen etiketleri yeniden oluşturun.',
+    'release_needs_inspection' => 'Cihaz bir muayeneden sonra engellendi. Engelin kaldırılması için bu cihazın daha sonraki, başarısız olmayan bir muayenesi kanıt olarak gerekir.',
+    'release_inspection_invalid' => 'Belirtilen muayene bu cihaza ait değil, tamamlanmadı, engellemeden önce yapıldı veya başarısız oldu.',
 ];

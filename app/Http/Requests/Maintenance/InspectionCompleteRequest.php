@@ -10,6 +10,7 @@ class InspectionCompleteRequest extends MaintenanceCompleteRequest
     {
         return parent::rules() + [
             'result' => ['required', Rule::in(['passed', 'passed_with_findings', 'failed'])],
+            'block_device' => ['nullable', 'boolean'],
             'findings' => ['nullable', 'array', 'max:50'],
             'findings.*.severity' => ['required', Rule::in(['minor', 'major', 'critical'])],
             'findings.*.description' => ['required', 'string', 'max:2000'],

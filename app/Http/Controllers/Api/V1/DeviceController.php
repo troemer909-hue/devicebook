@@ -73,7 +73,7 @@ class DeviceController extends Controller
     {
         $this->authorize('release', $device);
 
-        return $this->full($statuses->release($request->user(), $device, $request->validated('reason')));
+        return $this->full($statuses->release($request->user(), $device, $request->validated('reason'), $request->validated('inspection_task_id')));
     }
 
     private function full(Device $device): DeviceResource

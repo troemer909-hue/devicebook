@@ -36,4 +36,6 @@ return [
     'labels_reissue_reason' => 'Label reprinted',
     'labels_no_file' => 'There is no file for this job.',
     'labels_expired' => 'The download has expired. Please generate the labels again.',
+    'release_needs_inspection' => 'The device was blocked after an inspection. Releasing it needs a later inspection of this device that was not failed as evidence.',
+    'release_inspection_invalid' => 'The inspection given does not belong to this device, is not completed, took place before the block or was failed.',
 ];

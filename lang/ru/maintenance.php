@@ -25,4 +25,8 @@ return [
     'passed_without_findings' => 'У пройденной проверки не бывает замечаний.',
     'findings_required' => 'Для этого результата нужно указать хотя бы одно замечание.',
     'follow_up_title' => 'Устранение замечания: :text',
+    'block_reason' => 'Заблокировано после проверки «:title»: :result',
+    'result_passed' => 'пройдена',
+    'result_passed_with_findings' => 'пройдена с замечаниями',
+    'result_failed' => 'не пройдена',
 ];

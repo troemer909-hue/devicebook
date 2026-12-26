@@ -25,4 +25,8 @@ return [
     'passed_without_findings' => 'A passed inspection has no findings.',
     'findings_required' => 'This result requires at least one finding.',
     'follow_up_title' => 'Rectify finding: :text',
+    'block_reason' => 'Blocked after inspection ":title": :result',
+    'result_passed' => 'passed',
+    'result_passed_with_findings' => 'passed with findings',
+    'result_failed' => 'failed',
 ];

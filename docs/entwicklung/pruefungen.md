@@ -6,3 +6,10 @@
 - **Unveränderlich:** Beim Abschluss entsteht Ergebnisfassung 1 (`result_versions`). Eine Korrektur (`POST /inspection-tasks/{id}/amend`, Begründung Pflicht) ist eine **neue Fassung**; frühere Fassungen und bereits erfasste Mängel bleiben bestehen (Modellschutz gegen Ändern und Löschen). Der Verlauf ist unter `GET /inspection-tasks/{id}/versions` abrufbar.
 - **Mängel** (`findings`, Schwere `minor|major|critical`): Beschreibung und Schwere sind unveränderlich, `POST /findings/{id}/resolve` ergänzt die Erledigung mit Datum und Maßnahme. Ein Mangel kann optional eine **Folgeaufgabe** erzeugen (`follow_up`, Fälligkeit optional): eine eigenständige Wartungsaufgabe ohne Plan, die wie jede andere durchgeführt wird.
 - Prüfungen sperren nichts: Sperrung und Freigabe nach einer Prüfung folgen mit DB-070. Das PDF-Prüfprotokoll folgt mit DB-075.
+
+## Sperrung und Freigabe nach Prüfung (DB-070)
+
+- **Sperren:** Beim Abschluss einer Prüfung kann `block_device: true` mitgegeben werden. Das Gerät wird dann über den `DeviceStatusManager` gesperrt (Begründung automatisch aus Prüfung und Ergebnis, Herkunft `source_type = inspection_task`, `source_id` im Statusereignis und im Audit). Es gibt **keine automatische Sperre**: bei „nicht bestanden“ liefert die Aufgabe nur `block_recommended` (solange das Gerät aktiv ist).
+- **Freigeben:** weiterhin nur mit Recht `devices.release` (Mandantenadministration, Serviceleitung) und Pflichtbegründung. Wurde wegen einer Prüfung gesperrt, braucht die Freigabe zusätzlich `inspection_task_id`: eine abgeschlossene Prüfung **desselben Geräts**, die nicht vor der Sperre liegt und nicht durchgefallen ist. Der Nachweis wird im Freigabe-Ereignis festgehalten. **Kein automatischer Freigabeschluss:** auch eine bestandene Prüfung hebt die Sperre nie von selbst auf.
+- Manuelle Sperren (ohne Prüfungsbezug) lassen sich weiterhin mit Begründung allein aufheben.
+- Die Qualifikation wird über die Rolle abgebildet; ein eigenes Qualifikationsmerkmal je Person (z. B. Elektrofachkraft) ist noch nicht modelliert und braucht eine fachliche Vorgabe.

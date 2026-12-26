@@ -220,4 +220,45 @@ class InspectionTest extends TestCase
         // Wartungsaufgaben laufen nicht über die Prüfroute
         $this->api($lead, 'POST', '/api/v1/inspection-tasks/'.(string) Str::uuid().'/complete', ['completed_on' => now()->toDateString(), 'result' => 'passed'])->assertNotFound();
     }
+
+    public function test_sperrung_nach_pruefung_und_freigabe_nur_mit_nachweis_und_berechtigter_rolle(): void
+    {
+        [$t, $d, $lead] = $this->startInspection();
+        $tech = $this->user($this->a, SystemRole::Technician);
+        $today = now()->toDateString();
+        // durchgefallen: Sperre wird dokumentiert mit Herkunft (Prüfung)
+        $r = $this->api($tech, 'POST', "/api/v1/inspection-tasks/$t/complete", ['completed_on' => $today, 'result' => 'failed', 'block_device' => true, 'findings' => [['severity' => 'critical', 'description' => 'Isolationsfehler']]])->assertOk();
+        $this->assertSame('blocked', $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.operating_status'));
+        $ev = $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.status_events.0');
+        $this->assertSame('inspection_task', $ev['source_type']);
+        $this->assertSame($t, $ev['source_id']);
+        // Freigabe: nur berechtigte Rolle, Begründung Pflicht, Nachweis Pflicht; kein automatisches Freigeben
+        $this->assertSame('blocked', $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.operating_status'), 'keine automatische Freigabe');
+        $this->api($tech, 'POST', "/api/v1/devices/$d/release", ['reason' => 'ok', 'inspection_task_id' => $t])->assertForbidden();
+        $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['inspection_task_id' => $t])->assertUnprocessable()->assertJsonValidationErrors(['reason']);
+        $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['reason' => 'Mangel behoben'])->assertUnprocessable()->assertJsonValidationErrors(['inspection_task_id']);
+        $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['reason' => 'Mangel behoben', 'inspection_task_id' => $t])->assertUnprocessable()->assertJsonValidationErrors(['inspection_task_id']);
+        // neue, bestandene Prüfung als Nachweis
+        $next = $this->api($lead, 'GET', '/api/v1/inspection-tasks?status=open')->json('data.0.id');
+        $this->api($tech, 'POST', "/api/v1/inspection-tasks/$next/complete", ['completed_on' => $today, 'result' => 'passed'])->assertOk();
+        $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['reason' => 'Nachprüfung bestanden', 'inspection_task_id' => $next])->assertOk()->assertJsonPath('data.operating_status', 'active');
+        $events = $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.status_events');
+        $this->assertSame($next, end($events)['source_id'], 'die Freigabe nennt die Nachweis-Prüfung');
+        $this->assertDatabaseHas('audit_events', ['event_type' => 'status.changed', 'subject_id' => $d]);
+    }
+
+    public function test_manuelle_sperre_bleibt_ohne_pruefnachweis_freigebbar(): void
+    {
+        [$t, $d, $lead] = $this->startInspection();
+        $this->api($lead, 'POST', "/api/v1/devices/$d/block", ['reason' => 'Verdacht'])->assertOk();
+        $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['reason' => 'Verdacht ausgeräumt'])->assertOk()->assertJsonPath('data.operating_status', 'active');
+    }
+
+    public function test_sperrempfehlung_bei_durchgefallener_pruefung_ohne_automatische_sperre(): void
+    {
+        [$t, $d, $lead] = $this->startInspection();
+        $tech = $this->user($this->a, SystemRole::Technician);
+        $this->api($tech, 'POST', "/api/v1/inspection-tasks/$t/complete", ['completed_on' => now()->toDateString(), 'result' => 'failed', 'findings' => [['severity' => 'major', 'description' => 'x']]])->assertOk();
+        $this->assertSame('active', $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.operating_status'), 'ohne Auftrag wird nicht gesperrt');
+    }
 }

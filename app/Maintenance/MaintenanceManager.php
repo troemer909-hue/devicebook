@@ -3,6 +3,7 @@
 namespace App\Maintenance;
 
 use App\Actions\Devices\CounterManager;
+use App\Actions\Devices\DeviceStatusManager;
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
 use App\Deadlines\DeadlineCalculator;
@@ -37,7 +38,7 @@ class MaintenanceManager
 {
     public const KINDS = ['maintenance', 'calibration', 'other'];
 
-    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit, private readonly InstrumentManager $instruments) {}
+    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit, private readonly InstrumentManager $instruments, private readonly DeviceStatusManager $statuses) {}
 
     /** @param  array<string, mixed>  $data */
     public function createPlan(User $user, Device $device, array $data, string $kind = 'maintenance'): MaintenancePlan
@@ -199,6 +200,9 @@ class MaintenanceManager
                 ResultVersion::query()->create(['tenant_id' => $task->tenant_id, 'organization_id' => $task->organization_id, 'maintenance_task_id' => $task->id, 'version' => 1, 'result' => $data['result'],
                     'results' => $results ?: null, 'measurements' => $measurements ?: null, 'findings' => $snapshot ?: null, 'created_by' => $user->id]);
             }
+            if ($inspection && ! empty($data['block_device'])) {
+                $this->blockAfterInspection($user, $device, $task, (string) $data['result']);
+            }
             $this->audit->record($inspection ? AuditEventType::InspectionCompleted : AuditEventType::MaintenanceCompleted, $task, ['plan' => $plan?->id, 'deviations' => $deviations, 'result' => $data['result'] ?? null], $user);
             if ($plan) {
                 $this->generate($plan->refresh());
@@ -206,6 +210,16 @@ class MaintenanceManager
 
             return $task->refresh();
         });
+    }
+
+    /** Gerät wegen einer Prüfung sperren (dokumentiert mit Herkunft); ein bereits gesperrtes Gerät bleibt gesperrt. */
+    private function blockAfterInspection(User $user, Device $device, MaintenanceTask $task, string $result): void
+    {
+        $device->refresh();
+        if ($device->operating_status->value === 'blocked') {
+            return;
+        }
+        $this->statuses->block($user, $device, __('maintenance.block_reason', ['title' => $task->title, 'result' => __("maintenance.result_$result")]), ['type' => 'inspection_task', 'id' => $task->id]);
     }
 
     /**

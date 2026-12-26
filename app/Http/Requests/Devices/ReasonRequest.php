@@ -14,6 +14,6 @@ class ReasonRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['reason' => ['required', 'string', 'max:1000']];
+        return ['reason' => ['required', 'string', 'max:1000'], 'inspection_task_id' => ['nullable', 'uuid']];
     }
 }

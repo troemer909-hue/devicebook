@@ -13,7 +13,7 @@ class DeviceStatusEvent extends Model
 {
     use BelongsToOrganization, BelongsToTenant, HasUuids;
 
-    protected $fillable = ['tenant_id', 'organization_id', 'device_id', 'status', 'previous_status', 'reason', 'user_id', 'user_name', 'occurred_at'];
+    protected $fillable = ['tenant_id', 'organization_id', 'device_id', 'status', 'previous_status', 'reason', 'source_type', 'source_id', 'user_id', 'user_name', 'occurred_at'];
 
     protected function casts(): array
     {

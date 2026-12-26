@@ -44,7 +44,7 @@ class DeviceResource extends JsonResource
                 'site_id' => $a->site_id, 'room_id' => $a->room_id, 'department_id' => $a->department_id, 'valid_from' => $a->valid_from->toIso8601String(), 'valid_until' => $a->valid_until?->toIso8601String(),
             ])),
             'status_events' => $this->whenLoaded('statusEvents', fn () => $this->statusEvents->map(fn ($e) => [
-                'status' => $e->status->value, 'previous_status' => $e->previous_status?->value, 'reason' => $e->reason, 'user_name' => $e->user_name, 'occurred_at' => $e->occurred_at->toIso8601String(),
+                'status' => $e->status->value, 'previous_status' => $e->previous_status?->value, 'reason' => $e->reason, 'source_type' => $e->source_type, 'source_id' => $e->source_id, 'user_name' => $e->user_name, 'occurred_at' => $e->occurred_at->toIso8601String(),
             ])),
             'created_at' => $this->created_at?->toIso8601String(),
         ];

@@ -25,4 +25,8 @@ return [
     'passed_without_findings' => 'Geçen bir muayenenin bulgusu olmaz.',
     'findings_required' => 'Bu sonuç için en az bir bulgu girilmelidir.',
     'follow_up_title' => 'Bulguyu gider: :text',
+    'block_reason' => 'Muayeneden sonra engellendi “:title”: :result',
+    'result_passed' => 'geçti',
+    'result_passed_with_findings' => 'bulgularla geçti',
+    'result_failed' => 'kaldı',
 ];

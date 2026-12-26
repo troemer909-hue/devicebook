@@ -29,4 +29,7 @@ return [
     'devices_export' => 'Экспорт устройств',
     'devices_handover' => 'Передавать устройства другим клиентам',
     'devices_release' => 'Снять блокировку устройства',
+    'maintenance_view' => 'Просмотр обслуживания',
+    'maintenance_manage' => 'Планирование обслуживания',
+    'maintenance_perform' => 'Выполнение обслуживания',
 ];

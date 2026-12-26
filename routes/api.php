@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ImportController;
 use App\Http\Controllers\Api\V1\LabelController;
+use App\Http\Controllers\Api\V1\MaintenanceController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
 use App\Http\Controllers\Api\V1\MfaController;
 use App\Http\Controllers\Api\V1\ModelController;
@@ -122,6 +123,15 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Wartungspläne und -aufgaben (DB-067)
+        Route::get('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'plans'])->middleware('can:maintenance.view');
+        Route::post('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'storePlan'])->middleware('can:maintenance.manage');
+        Route::patch('/maintenance-plans/{maintenancePlan}', [MaintenanceController::class, 'updatePlan'])->middleware('can:maintenance.manage');
+        Route::get('/maintenance-tasks', [MaintenanceController::class, 'tasks'])->middleware('can:maintenance.view');
+        Route::get('/maintenance-tasks/{maintenanceTask}', [MaintenanceController::class, 'task'])->middleware('can:maintenance.view');
+        Route::patch('/maintenance-tasks/{maintenanceTask}', [MaintenanceController::class, 'schedule'])->middleware('can:maintenance.manage');
+        Route::post('/maintenance-tasks/{maintenanceTask}/complete', [MaintenanceController::class, 'complete'])->middleware('can:maintenance.perform');
+        Route::post('/maintenance-tasks/{maintenanceTask}/cancel', [MaintenanceController::class, 'cancel'])->middleware('can:maintenance.manage');
         // Zählerstände (DB-066)
         Route::get('/devices/{device}/counter-readings', [CounterReadingController::class, 'index'])->middleware('can:devices.view');
         Route::get('/devices/{device}/counters', [CounterReadingController::class, 'current'])->middleware('can:devices.view');

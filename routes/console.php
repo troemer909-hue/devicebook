@@ -28,3 +28,6 @@ Schedule::command('exports:purge')->hourly();
 
 // Einweisungen (DB-063): Personenbezogenes nach Ablauf der Frist anonymisieren
 Schedule::command('trainings:anonymize')->daily();
+
+// Wartung (DB-067): Aufgaben aus den Fristregeln erzeugen und Fälligkeiten nachführen
+Schedule::command('maintenance:generate')->dailyAt('03:30');

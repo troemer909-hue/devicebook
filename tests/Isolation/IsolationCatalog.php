@@ -18,6 +18,7 @@ use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
 use Tests\Feature\Imports\ImportTest;
+use Tests\Feature\Maintenance\MaintenanceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
 use Tests\Feature\Organizations\OrganizationManagementTest;
@@ -188,6 +189,14 @@ final class IsolationCatalog
             'POST api/v1/devices/{device}/handover' => ['type' => 'probe'],
             'GET api/v1/device-handovers/{handover}' => ['type' => 'probe'],
             'GET api/v1/device-handovers' => ['type' => 'list', 'test' => HandoverTest::class.'::test_vorbesitzer_verliert_zugriff_und_behaelt_archivkopie'],
+            'GET api/v1/devices/{device}/maintenance-plans' => ['type' => 'probe'],
+            'POST api/v1/devices/{device}/maintenance-plans' => ['type' => 'probe'],
+            'PATCH api/v1/maintenance-plans/{maintenancePlan}' => ['type' => 'probe'],
+            'GET api/v1/maintenance-tasks' => ['type' => 'list', 'test' => MaintenanceTest::class.'::test_liste_filter_und_sichtbarkeit'],
+            'GET api/v1/maintenance-tasks/{maintenanceTask}' => ['type' => 'probe'],
+            'PATCH api/v1/maintenance-tasks/{maintenanceTask}' => ['type' => 'probe'],
+            'POST api/v1/maintenance-tasks/{maintenanceTask}/complete' => ['type' => 'probe'],
+            'POST api/v1/maintenance-tasks/{maintenanceTask}/cancel' => ['type' => 'probe'],
             'GET api/v1/devices/{device}/counter-readings' => ['type' => 'probe'],
             'GET api/v1/devices/{device}/counters' => ['type' => 'probe'],
             'POST api/v1/devices/{device}/counter-readings' => ['type' => 'probe'],

@@ -29,4 +29,7 @@ return [
     'devices_export' => 'Cihazları dışa aktar',
     'devices_handover' => 'Cihazları başka müşterilere devret',
     'devices_release' => 'Cihaz engelini kaldır',
+    'maintenance_view' => 'Bakımı görüntüle',
+    'maintenance_manage' => 'Bakımı planla',
+    'maintenance_perform' => 'Bakımı gerçekleştir',
 ];

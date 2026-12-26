@@ -29,4 +29,7 @@ return [
     'devices_export' => 'Export devices',
     'devices_handover' => 'Hand over devices to other customers',
     'devices_release' => 'Release device lock',
+    'maintenance_view' => 'View maintenance',
+    'maintenance_manage' => 'Plan maintenance',
+    'maintenance_perform' => 'Perform maintenance',
 ];

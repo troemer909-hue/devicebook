@@ -28,6 +28,8 @@ use App\Models\FieldGroup;
 use App\Models\ImportRun;
 use App\Models\Installation;
 use App\Models\LabelBatch;
+use App\Models\MaintenancePlan;
+use App\Models\MaintenanceTask;
 use App\Models\Manufacturer;
 use App\Models\ModelDocument;
 use App\Models\ModelRevision;
@@ -186,6 +188,20 @@ final class IsolationFixtures
                 return ['id' => $h->id, 'marker' => $h->performed_by_name];
             },
             // Installation und Einweisung am Gerät des Kunden A1; marker = Notiz bzw. Thema
+            'maintenancePlan' => function ($tenant, $org) {
+                $plan = self::maintenancePlan($tenant, $org);
+
+                return ['id' => $plan->id, 'marker' => $plan->notes];
+            },
+            'maintenanceTask' => function ($tenant, $org) {
+                $plan = self::maintenancePlan($tenant, $org);
+                $t = MaintenanceTask::query()->create([
+                    'tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $plan->device_id, 'maintenance_plan_id' => $plan->id, 'title' => 'Fixture-Wartung '.uniqid(),
+                    'status' => 'open', 'open_key' => $plan->id, 'due_on' => '2026-06-01',
+                ]);
+
+                return ['id' => $t->id, 'marker' => $t->title];
+            },
             'installation' => function ($tenant, $org) {
                 $device = self::device($tenant, $org);
                 $i = Installation::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'installed_on' => '2025-01-10', 'notes' => 'Fixture-Installation '.uniqid()]);
@@ -289,6 +305,11 @@ final class IsolationFixtures
         return ['reason' => 'Fixture-Freigabe'];
     }
 
+    private static function planRequirementId(string $deviceId): string
+    {
+        return app(TenantContext::class)->runAsSystem('isolation.fixture', fn () => self::deviceRequirement(Device::query()->findOrFail($deviceId))->id);
+    }
+
     /** Zielkunde mit Standort im selben Mandanten für die Übergabeprobe. */
     private static function handoverTarget(Organization $org): array
     {
@@ -328,6 +349,10 @@ final class IsolationFixtures
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
+            'POST api/v1/devices/{device}/maintenance-plans' => ['deadline_requirement_id' => self::planRequirementId($ids['device'])],
+            'PATCH api/v1/maintenance-plans/{maintenancePlan}' => ['notes' => 'Geändert '.uniqid()],
+            'PATCH api/v1/maintenance-tasks/{maintenanceTask}' => ['planned_for' => '2026-05-01'],
+            'POST api/v1/maintenance-tasks/{maintenanceTask}/complete' => ['completed_on' => '2026-05-02'],
             'POST api/v1/devices/{device}/counter-readings' => ['counter_key' => 'betriebsstunden', 'value' => 10, 'read_on' => '2025-03-01'],
             'PATCH api/v1/installations/{installation}' => ['notes' => 'Geändert '.uniqid()],
             'POST api/v1/devices/{device}/trainings' => ['trained_on' => '2025-02-02', 'topic' => 'Probe', 'participants' => [['name' => 'Probe Person']]],
@@ -393,6 +418,28 @@ final class IsolationFixtures
             'document' => ['id' => $doc->id, 'marker' => $doc->title],
             default => ['id' => $model->id, 'marker' => $model->name],
         };
+    }
+
+    /** Wartungsplan an einem Fixture-Gerät mit freigegebener Regel (ohne Aufgabe). */
+    private static function maintenancePlan(Tenant $tenant, Organization $org): MaintenancePlan
+    {
+        $device = self::device($tenant, $org);
+        $req = self::deviceRequirement($device);
+
+        return MaintenancePlan::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'deadline_requirement_id' => $req->id, 'notes' => 'Fixture-Plan '.uniqid()]);
+    }
+
+    /** Wartungsanforderung mit freigegebener Zeitregel zum Typ des Geräts. */
+    public static function deviceRequirement(Device $device): DeadlineRequirement
+    {
+        $req = DeadlineRequirement::query()->create(['tenant_id' => $device->tenant_id, 'device_type_id' => $device->device_type_id, 'kind' => 'maintenance', 'name' => 'Fixture-Wartung '.uniqid()]);
+        $v = DeadlineRuleVersion::query()->create([
+            'tenant_id' => $device->tenant_id, 'deadline_requirement_id' => $req->id, 'version' => 1, 'interval_type' => 'time', 'time_value' => 12, 'time_unit' => 'months',
+            'source_kind' => 'manufacturer', 'source_text' => 'Fixture-Quelle',
+        ]);
+        $v->forceFill(['status' => ReleaseStatus::Approved])->save();
+
+        return $req;
     }
 
     /** Checkliste mit Version 1: freigegeben (für „Version ableiten“) oder als Entwurf (für Freigabe, Änderung, Löschen). */

@@ -57,6 +57,7 @@ return [
         'device_component_swapped' => 'Bileşen değiştirildi',
         'training_anonymized' => 'Eğitim anonimleştirildi',
         'training_participants_changed' => 'Eğitim katılımcıları değişti',
+        'maintenance_completed' => 'Bakım gerçekleştirildi',
         'device_handed_over' => 'Cihaz devredildi',
         'device_qr_issued' => 'QR kodu verildi',
         'device_qr_deactivated' => 'QR kodu devre dışı bırakıldı',

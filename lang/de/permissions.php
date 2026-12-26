@@ -29,4 +29,7 @@ return [
     'devices_export' => 'Geräte exportieren',
     'devices_handover' => 'Geräte an andere Kunden übergeben',
     'devices_release' => 'Gerätesperre aufheben',
+    'maintenance_view' => 'Wartung ansehen',
+    'maintenance_manage' => 'Wartung planen',
+    'maintenance_perform' => 'Wartung durchführen',
 ];

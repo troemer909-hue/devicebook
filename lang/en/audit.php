@@ -57,6 +57,7 @@ return [
         'device_component_swapped' => 'Component swapped',
         'training_anonymized' => 'Training anonymised',
         'training_participants_changed' => 'Training participants changed',
+        'maintenance_completed' => 'Maintenance completed',
         'device_handed_over' => 'Device handed over',
         'device_qr_issued' => 'QR code issued',
         'device_qr_deactivated' => 'QR code deactivated',

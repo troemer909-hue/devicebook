@@ -57,6 +57,7 @@ return [
         'device_component_swapped' => 'Компонент заменён',
         'training_anonymized' => 'Инструктаж анонимизирован',
         'training_participants_changed' => 'Участники инструктажа изменены',
+        'maintenance_completed' => 'Обслуживание выполнено',
         'device_handed_over' => 'Устройство передано',
         'device_qr_issued' => 'QR-код выдан',
         'device_qr_deactivated' => 'QR-код деактивирован',

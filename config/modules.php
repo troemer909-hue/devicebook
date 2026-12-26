@@ -67,6 +67,19 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Wartung (DB-067): Pläne und Termine pflegen = manage; Durchführung dokumentieren = perform
+        'maintenance' => [
+            'permissions' => ['view', 'manage', 'perform'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage', 'perform'],
+                'service_lead' => ['view', 'manage', 'perform'],
+                'technician' => ['view', 'perform'],
+                'customer_admin' => ['view'],
+                'site_manager' => ['view'],
+                'employee' => ['view'],
+                'read_only' => ['view'],
+            ],
+        ],
         // Dokumentenzentrum (DB-055): Hochladen/Fassungen/Eigenschaften = manage; Sichtbarkeit zusätzlich über content.view_internal
         'documents' => [
             'permissions' => ['view', 'manage'],

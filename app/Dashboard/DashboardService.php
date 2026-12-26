@@ -162,6 +162,6 @@ class DashboardService
     {
         return $this->devices($user, array_merge($filters, ['status' => $status]))->whereNull('decommissioned_on')->with('site:id,name')->orderBy('name')->orderBy('id')->limit($limit)
             ->get(['id', 'name', 'site_id', 'operating_status', 'serial_number'])
-            ->map(fn (Device $d) => ['id' => $d->id, 'name' => $d->name, 'serial_number' => $d->serial_number, 'site_name' => $d->site?->name, 'operating_status' => $d->operating_status->value]);
+            ->map(fn (Device $d) => ['id' => $d->id, 'name' => $d->name, 'serial_number' => $d->serial_number, 'site_name' => $d->site?->name, 'status' => $d->operating_status->value]);
     }
 }

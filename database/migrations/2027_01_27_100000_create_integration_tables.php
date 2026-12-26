@@ -32,7 +32,7 @@ return new class extends Migration
             $table->foreignUuid('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
             $table->unique(['system', 'entity_type', 'entity_id']);
-            $table->unique(['tenant_id', 'system', 'entity_type', 'external_id']);
+            $table->unique(['tenant_id', 'system', 'entity_type', 'external_id'], 'external_refs_external_unique');
         });
 
         // Protokoll der Aufrufe: nie Inhalte, nur Vorgang, Ergebnis und gekürzte Fehlerart

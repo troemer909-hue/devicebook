@@ -15,6 +15,7 @@ import UiPill from '../../components/ui/UiPill.vue';
 import UiSelect from '../../components/ui/UiSelect.vue';
 import UiTabs from '../../components/ui/UiTabs.vue';
 import DeviceDocuments from './DeviceDocuments.vue';
+import DeviceHandoverDialog from './DeviceHandoverDialog.vue';
 import { operatingTone } from './status';
 
 interface Device {
@@ -48,6 +49,8 @@ const err = (f: string) => errors.value[f]?.[0];
 const editable = computed(() => auth.can('devices.manage') && !device.value?.decommissioned_on);
 const canRelease = computed(() => auth.can('devices.release') && !device.value?.decommissioned_on);
 const blocked = computed(() => device.value?.operating_status === 'blocked');
+const canHandover = computed(() => auth.can('devices.handover') && !device.value?.decommissioned_on);
+const handingOver = ref(false);
 const canDecommission = computed(() => auth.can('devices.decommission') && !device.value?.decommissioned_on);
 
 const TABS = ['overview', 'master', 'technical', 'components', 'documents', 'history', 'installation'];
@@ -215,6 +218,7 @@ const shown = (f: FieldDef) => {
                     <UiButton v-if="editable && !blocked" data-test="status-set" @click="openStatus('set')">{{ t('devices.changeStatus') }}</UiButton>
                     <UiButton v-if="editable && !blocked" data-test="block" @click="openStatus('block')">{{ t('devices.block') }}</UiButton>
                     <UiButton v-if="canRelease && blocked" data-test="release" @click="openStatus('release')">{{ t('devices.release') }}</UiButton>
+                    <UiButton v-if="canHandover" data-test="handover" @click="handingOver = true">{{ t('handover.open') }}</UiButton>
                     <UiButton v-if="canDecommission" data-test="decommission" @click="decommissioning = true">{{ t('devices.decommission') }}</UiButton>
                 </template>
             </UiPageHeader>
@@ -328,6 +332,8 @@ const shown = (f: FieldDef) => {
                     <UiButton variant="primary" :disabled="(linkMode !== 'detach' && !linkForm.child_device_id) || (linkMode !== 'attach' && !linkForm.reason.trim())" data-test="link-confirm" @click="submitLink">{{ t('common.save') }}</UiButton>
                 </template>
             </UiDialog>
+
+            <DeviceHandoverDialog v-if="canHandover" :open="handingOver" :device-id="device.id" :device-name="device.name" :organization-id="device.organization_id" @close="handingOver = false" @done="handingOver = false; router.push({ name: 'devices' })" />
 
             <UiDialog :open="decommissioning" :title="t('devices.decommission')" @close="decommissioning = false">
                 <div class="flex flex-col gap-4">

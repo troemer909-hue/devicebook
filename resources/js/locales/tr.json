@@ -39,7 +39,9 @@
     "create": "Oluştur",
     "retry": "Tekrar dene",
     "saved": "Kaydedildi.",
-    "none": "–"
+    "none": "–",
+    "back": "Geri",
+    "next": "İleri"
   },
   "design": {
     "title": "Tasarım sistemi",
@@ -774,5 +776,54 @@
       "commissioned_on": "Devreye alma",
       "site": "Konum (ad)"
     }
+  },
+  "handover": {
+    "open": "Devret",
+    "title": "Cihazı devret: {name}",
+    "failed": "Devir verileri yüklenemedi veya devir başarısız oldu.",
+    "step": "Adım {n} / {total}",
+    "steps": {
+      "target": "Hedef müşteri ve yeni konum",
+      "scope": "Devir kapsamı",
+      "confirm": "Özet"
+    },
+    "target": "Hedef müşteri",
+    "choose": "Lütfen seçin",
+    "date": "Devir tarihi",
+    "reason": "Neden",
+    "reasons": {
+      "sale": "Satış",
+      "move": "Taşınma",
+      "other": "Diğer"
+    },
+    "site": "Yeni konum",
+    "room": "Oda",
+    "department": "Bölüm",
+    "siteRequired": "Yeni konum zorunludur. Sorumlular hedef müşterinin konumu üzerinden belirlenir.",
+    "scopeIntro": "Varsayılan: teknik geçmiş ve garantiler devredilir; ticari ve kişisel veriler devredilmez.",
+    "categories": {
+      "core": "Ana veriler, teknik değerler ve durum geçmişi",
+      "components": "Bileşenler",
+      "manufacturer_documents": "Üretici belgeleri ve uygunluk kanıtları",
+      "service_documents": "Bakım, muayene ve servis raporları ve kanıtları",
+      "commercial": "Ticari veriler (satın alma tarihi, faturalar, irsaliyeler)",
+      "personal": "Kişisel veriler ve müşteri notları"
+    },
+    "openItems": "Açık işlemler",
+    "openItemsAction": "Açık işlemlerin ele alınması",
+    "openBlock": "Devri engelle, önce kapat",
+    "openTransfer": "Açık işlemleri de devret",
+    "blockers": {},
+    "note": "Devir notu (isteğe bağlı)",
+    "carried": "Devredilen",
+    "warningTitle": "Devredilmeyenler ve geri alınamaz",
+    "warnAccess": "Önceki müşteri erişimi kaybeder ve salt okunur bir arşiv kopyası tutar.",
+    "warnQr": "Eski QR kod geçersiz olur; yeni bir etiket basılmalıdır.",
+    "warnIrreversible": "Devir geri alınamaz; düzeltme yeni bir devirdir.",
+    "confirm": "Kapsamı kontrol ettim ve cihazı devretmek istiyorum.",
+    "submit": "Cihazı devret",
+    "doneTitle": "Cihaz devredildi",
+    "doneText": "Cihaz artık “{target}” müşterisine ait.",
+    "doneQr": "Lütfen yeni bir etiket basın (Etiketler, “Yeniden düzenle”). Eski QR kod devre dışı."
   }
 }

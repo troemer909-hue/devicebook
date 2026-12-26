@@ -39,7 +39,9 @@
     "create": "Create",
     "retry": "Try again",
     "saved": "Saved.",
-    "none": "–"
+    "none": "–",
+    "back": "Back",
+    "next": "Next"
   },
   "design": {
     "title": "Design system",
@@ -774,5 +776,54 @@
       "commissioned_on": "Commissioning",
       "site": "Site (name)"
     }
+  },
+  "handover": {
+    "open": "Hand over",
+    "title": "Hand over device: {name}",
+    "failed": "The handover data could not be loaded or the handover failed.",
+    "step": "Step {n} of {total}",
+    "steps": {
+      "target": "Target customer and new site",
+      "scope": "Scope of transfer",
+      "confirm": "Summary"
+    },
+    "target": "Target customer",
+    "choose": "Please choose",
+    "date": "Handover date",
+    "reason": "Reason",
+    "reasons": {
+      "sale": "Sale",
+      "move": "Relocation",
+      "other": "Other"
+    },
+    "site": "New site",
+    "room": "Room",
+    "department": "Department",
+    "siteRequired": "The new site is required. Responsible persons are managed through the target customer’s site.",
+    "scopeIntro": "Default: technical history and warranties are transferred; commercial and personal data are not.",
+    "categories": {
+      "core": "Master data, technical values and status history",
+      "components": "Components",
+      "manufacturer_documents": "Manufacturer documents and conformity records",
+      "service_documents": "Reports and records on maintenance, inspection and service",
+      "commercial": "Commercial (purchase date, invoices, delivery notes)",
+      "personal": "Personal data and customer notes"
+    },
+    "openItems": "Open items",
+    "openItemsAction": "Handling of open items",
+    "openBlock": "Block the handover, close them first",
+    "openTransfer": "Hand over open items as well",
+    "blockers": {},
+    "note": "Handover note (optional)",
+    "carried": "Transferred",
+    "warningTitle": "Not transferred and cannot be undone",
+    "warnAccess": "The previous customer loses access and keeps a read-only archive copy.",
+    "warnQr": "The old QR code becomes invalid; a new label must be printed.",
+    "warnIrreversible": "The handover cannot be undone; a correction is a new handover.",
+    "confirm": "I have reviewed the scope and want to hand over the device.",
+    "submit": "Hand over device",
+    "doneTitle": "Device handed over",
+    "doneText": "The device now belongs to “{target}”.",
+    "doneQr": "Please print a new label (Labels, “Reissue”). The old QR code is deactivated."
   }
 }

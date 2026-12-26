@@ -67,3 +67,9 @@
   3. **Probelauf:** legt nichts an; Fortschrittsbalken (Abfrage alle 1,5 s), Ergebnis, Fehlerliste (erste 50) und Fehlerbericht als CSV.
   4. **Import:** erst nach Bestätigung des Probelaufs; Ergebnis, Abbruch jederzeit möglich (bereits angelegte Geräte bleiben), danach nur noch „Zur Geräteliste“.
 - Die Zuordnung bleibt serverseitig am Lauf; nach einem Neuladen der Seite beginnt der Assistent neu (Fortsetzen offener Läufe folgt mit der Importübersicht).
+
+## Übergabe-Assistent (DB-062)
+
+- Schaltfläche „Übergeben“ im Kopf der Geräteakte, nur mit Recht `devices.handover` (Serviceorganisation) und nicht bei außer Betrieb genommenen Geräten. `DeviceHandoverDialog.vue` führt in drei Schritten: Zielkunde, Datum, Grund und neuer Standort (Pflicht, Raum/Abteilung optional) → Umfang je Datenkategorie (Voreinstellung vom Server, Pflichtkategorie gesperrt; offene Vorgänge blockieren oder werden mit übergeben) → Zusammenfassung mit deutlicher Warnung (was nicht übernommen wird, Verlust des Zugriffs, neuer QR-Code, nicht rückgängig zu machen) und Bestätigung.
+- Fehler des Servers (422) führen zum betroffenen Schritt zurück. Nach Erfolg Hinweis auf das neue Etikett; danach zurück zur Geräteliste.
+- Texte: Gruppe `handover` in de/en/ru/tr; Namen offener Vorgänge (`handover.blockers.<schlüssel>`) tragen die Module nach, die einen `HandoverBlocker` registrieren.

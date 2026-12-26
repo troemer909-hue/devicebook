@@ -199,6 +199,15 @@ describe('Geräteakte', () => {
         expect(w.find('[data-test=save-master]').exists()).toBe(false);
     });
 
+    it('zeigt die Übergabe nur der Serviceorganisation und nicht bei außer Betrieb genommenen Geräten', async () => {
+        stub({ ...base, 'GET /api/v1/devices/d1': device() });
+        expect((await mountPage(DevicePage, [...MANAGE], '/geraete/d1')).w.find('[data-test=handover]').exists()).toBe(false);
+        stub({ ...base, 'GET /api/v1/devices/d1': device() });
+        expect((await mountPage(DevicePage, [...MANAGE, 'devices.handover'], '/geraete/d1')).w.find('[data-test=handover]').exists()).toBe(true);
+        stub({ ...base, 'GET /api/v1/devices/d1': device({ decommissioned_on: '2026-01-01', operating_status: 'out_of_service' }) });
+        expect((await mountPage(DevicePage, [...MANAGE, 'devices.handover'], '/geraete/d1')).w.find('[data-test=handover]').exists()).toBe(false);
+    });
+
     it('zeigt einen Fehlerzustand mit Rückweg', async () => {
         vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));
         const { w } = await mountPage(DevicePage, VIEW, '/geraete/d1');

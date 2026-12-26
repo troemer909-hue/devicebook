@@ -39,7 +39,9 @@
     "create": "Anlegen",
     "retry": "Erneut versuchen",
     "saved": "Gespeichert.",
-    "none": "–"
+    "none": "–",
+    "back": "Zurück",
+    "next": "Weiter"
   },
   "design": {
     "title": "Design-System",
@@ -774,5 +776,54 @@
       "commissioned_on": "Inbetriebnahme",
       "site": "Standort (Name)"
     }
+  },
+  "handover": {
+    "open": "Übergeben",
+    "title": "Gerät übergeben: {name}",
+    "failed": "Die Übergabedaten konnten nicht geladen werden oder die Übergabe ist fehlgeschlagen.",
+    "step": "Schritt {n} von {total}",
+    "steps": {
+      "target": "Zielkunde und neuer Standort",
+      "scope": "Umfang der Übernahme",
+      "confirm": "Zusammenfassung"
+    },
+    "target": "Zielkunde",
+    "choose": "Bitte wählen",
+    "date": "Übergabedatum",
+    "reason": "Grund",
+    "reasons": {
+      "sale": "Verkauf",
+      "move": "Umzug",
+      "other": "Sonstiges"
+    },
+    "site": "Neuer Standort",
+    "room": "Raum",
+    "department": "Abteilung",
+    "siteRequired": "Der neue Standort ist Pflicht. Verantwortliche werden über den Standort des Zielkunden geregelt.",
+    "scopeIntro": "Voreinstellung: technische Historie und Garantien werden übernommen, Kaufmännisches und Personenbezogenes nicht.",
+    "categories": {
+      "core": "Stammdaten, technische Werte und Statusverlauf",
+      "components": "Komponenten",
+      "manufacturer_documents": "Herstellerdokumente und Konformitätsnachweise",
+      "service_documents": "Berichte und Nachweise zu Wartung, Prüfung und Service",
+      "commercial": "Kaufmännisches (Kaufdatum, Rechnungen, Lieferscheine)",
+      "personal": "Personenbezogene Daten und Kundennotizen"
+    },
+    "openItems": "Offene Vorgänge",
+    "openItemsAction": "Umgang mit offenen Vorgängen",
+    "openBlock": "Übergabe blockieren, erst abschließen",
+    "openTransfer": "Offene Vorgänge mit übergeben",
+    "blockers": {},
+    "note": "Notiz zur Übergabe (optional)",
+    "carried": "Wird übernommen",
+    "warningTitle": "Nicht übernommen und nicht rückgängig zu machen",
+    "warnAccess": "Der bisherige Kunde verliert den Zugriff und behält eine schreibgeschützte Archivkopie.",
+    "warnQr": "Der alte QR-Code wird ungültig; ein neues Etikett muss gedruckt werden.",
+    "warnIrreversible": "Die Übergabe kann nicht rückgängig gemacht werden; eine Korrektur ist eine neue Übergabe.",
+    "confirm": "Ich habe den Umfang geprüft und möchte das Gerät übergeben.",
+    "submit": "Gerät übergeben",
+    "doneTitle": "Gerät übergeben",
+    "doneText": "Das Gerät gehört jetzt zu „{target}“.",
+    "doneQr": "Bitte ein neues Etikett drucken (Etiketten, „Neu ausstellen“). Der alte QR-Code ist deaktiviert."
   }
 }

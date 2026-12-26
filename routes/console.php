@@ -31,3 +31,6 @@ Schedule::command('trainings:anonymize')->daily();
 
 // Wartung (DB-067): Aufgaben aus den Fristregeln erzeugen und Fälligkeiten nachführen
 Schedule::command('maintenance:generate')->dailyAt('03:30');
+
+// Fristenstatus (DB-072): stündlich neu bewerten, damit der Tageswechsel in der Zeitzone jedes Standorts greift (idempotent)
+Schedule::command('deadlines:evaluate')->hourly()->withoutOverlapping();

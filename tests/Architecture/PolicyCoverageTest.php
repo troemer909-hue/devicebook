@@ -12,6 +12,8 @@ use App\Models\DeviceQrToken;
 use App\Models\DeviceStatusEvent;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
+use App\Models\DueDate;
+use App\Models\DueDateChange;
 use App\Models\InstrumentUsage;
 use App\Models\ResultVersion;
 use App\Models\Role;
@@ -46,6 +48,8 @@ class PolicyCoverageTest extends TestCase
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        DueDate::class, // gespeicherter Fristenstatus, keine eigene API (DB-072); Anzeige über Plan und Dashboard
+        DueDateChange::class, // Ereignisse für Benachrichtigungen
         ResultVersion::class, // Fassungen, Zugriff über die Prüfaufgabe (MaintenanceTaskPolicy)
         InstrumentUsage::class, // Einsätze, Zugriff über die Durchführung
         Calibration::class, // Zugriff über das Messmittel (MeasuringInstrumentPolicy)

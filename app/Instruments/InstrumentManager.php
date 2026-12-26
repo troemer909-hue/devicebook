@@ -6,12 +6,15 @@ use App\Deadlines\DeadlineCalculator;
 use App\Deadlines\DeadlineInput;
 use App\Deadlines\DeadlineStatus;
 use App\Deadlines\RuleSpec;
+use App\DueDates\DueDateStore;
 use App\Models\Calibration;
 use App\Models\Device;
 use App\Models\InstrumentUsage;
 use App\Models\MeasuringInstrument;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use DateTimeImmutable;
+use DateTimeZone;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -21,14 +24,17 @@ use Illuminate\Validation\ValidationException;
  */
 class InstrumentManager
 {
-    public function __construct(private readonly DeadlineCalculator $calculator) {}
+    public function __construct(private readonly DeadlineCalculator $calculator, private readonly DueDateStore $dueDates) {}
 
     /** @param  array<string, mixed>  $data */
     public function create(User $user, array $data): MeasuringInstrument
     {
         $this->assertDevice($data['device_id'] ?? null);
 
-        return MeasuringInstrument::query()->create($data + ['calibration_interval_months' => 12, 'warn_days' => 30, 'content_language' => $user->locale->value])->refresh();
+        $instrument = MeasuringInstrument::query()->create($data + ['calibration_interval_months' => 12, 'warn_days' => 30, 'content_language' => $user->locale->value])->refresh();
+        $this->syncDueDate($instrument);
+
+        return $instrument;
     }
 
     /** @param  array<string, mixed>  $data */
@@ -38,8 +44,9 @@ class InstrumentManager
             $this->assertDevice($data['device_id']);
         }
         $instrument->update($data);
+        $this->syncDueDate($instrument->refresh());
 
-        return $instrument->refresh();
+        return $instrument;
     }
 
     public function retire(MeasuringInstrument $instrument, string $on): MeasuringInstrument
@@ -48,8 +55,9 @@ class InstrumentManager
             throw ValidationException::withMessages(['id' => __('instruments.already_retired')]);
         }
         $instrument->update(['retired_on' => $on]);
+        $this->syncDueDate($instrument->refresh());
 
-        return $instrument->refresh();
+        return $instrument;
     }
 
     /**
@@ -68,8 +76,11 @@ class InstrumentManager
             throw ValidationException::withMessages(['valid_until' => __('instruments.valid_until_before')]);
         }
 
-        return Calibration::query()->create(['tenant_id' => $instrument->tenant_id, 'measuring_instrument_id' => $instrument->id, 'calibrated_on' => $on, 'valid_until' => $until, 'created_by' => $user->id]
+        $calibration = Calibration::query()->create(['tenant_id' => $instrument->tenant_id, 'measuring_instrument_id' => $instrument->id, 'calibrated_on' => $on, 'valid_until' => $until, 'created_by' => $user->id]
             + array_intersect_key($data, array_flip(['result', 'certificate_number', 'laboratory', 'document_id', 'note'])) + ['content_language' => $user->locale->value]);
+        $this->syncDueDate($instrument);
+
+        return $calibration;
     }
 
     /** Aktuell maßgebliche Kalibrierung (jüngste nach Kalibrierdatum). */
@@ -97,6 +108,22 @@ class InstrumentManager
         $status = $failed || $days < 0 ? DeadlineStatus::Overdue : ($days <= $instrument->warn_days ? DeadlineStatus::Soon : DeadlineStatus::Ok);
 
         return ['status' => $status->value, 'valid_until' => $until, 'days_remaining' => $days, 'reason' => $failed ? 'failed' : ($days < 0 ? 'expired' : null), 'calibration_id' => $cal->id];
+    }
+
+    /** Gespeicherten Fristenstatus (due_dates) der Kalibrierung nachführen; ausgemusterte Messmittel haben keine Frist mehr. */
+    public function syncDueDate(MeasuringInstrument $instrument): void
+    {
+        if ($instrument->isRetired()) {
+            $this->dueDates->forget('instrument', $instrument->id);
+
+            return;
+        }
+        $device = $instrument->device_id ? Device::query()->with('site')->find($instrument->device_id) : null;
+        $tz = $device?->site?->timezone ?: 'Europe/Berlin';
+        $s = $this->status($instrument, CarbonImmutable::now(new DateTimeZone($tz))->format('Y-m-d'));
+        $this->dueDates->record('instrument', $instrument, 'calibration', $device?->id, $device?->organization_id, $tz, [
+            'status' => $s['status'], 'due_on' => $s['valid_until'], 'days_remaining' => $s['days_remaining'], 'reason' => $s['reason'],
+        ]);
     }
 
     /**

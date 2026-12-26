@@ -11,6 +11,7 @@ use App\Deadlines\DeadlineInput;
 use App\Deadlines\DeadlineResult;
 use App\Deadlines\DeadlineStatus;
 use App\Deadlines\RuleSpec;
+use App\DueDates\DueDateStore;
 use App\Enums\ReleaseStatus;
 use App\Instruments\InstrumentManager;
 use App\Models\Checklist;
@@ -24,7 +25,7 @@ use App\Models\MaintenancePlan;
 use App\Models\MaintenanceTask;
 use App\Models\ResultVersion;
 use App\Models\User;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 use DateTimeZone;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -38,7 +39,7 @@ class MaintenanceManager
 {
     public const KINDS = ['maintenance', 'calibration', 'other'];
 
-    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit, private readonly InstrumentManager $instruments, private readonly DeviceStatusManager $statuses) {}
+    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit, private readonly InstrumentManager $instruments, private readonly DeviceStatusManager $statuses, private readonly DueDateStore $dueDates) {}
 
     /** @param  array<string, mixed>  $data */
     public function createPlan(User $user, Device $device, array $data, string $kind = 'maintenance'): MaintenancePlan
@@ -98,6 +99,7 @@ class MaintenanceManager
      */
     public function generate(MaintenancePlan $plan): ?MaintenanceTask
     {
+        $this->syncDueDate($plan);
         $open = MaintenanceTask::query()->where('maintenance_plan_id', $plan->id)->where('status', 'open')->first();
         $device = $plan->device;
         if (! $plan->active || $device->isDecommissioned()) {
@@ -122,6 +124,21 @@ class MaintenanceManager
         return MaintenanceTask::query()->create($values + [
             'tenant_id' => $plan->tenant_id, 'organization_id' => $plan->organization_id, 'device_id' => $plan->device_id, 'maintenance_plan_id' => $plan->id, 'status' => 'open',
             'open_key' => $plan->id, 'assignee_id' => $plan->assignee_id, 'content_language' => $plan->content_language->value,
+        ]);
+    }
+
+    /** Gespeicherten Fristenstatus (due_dates) des Plans nachführen; bei inaktivem Plan oder außer Betrieb genommenem Gerät entfällt er. */
+    public function syncDueDate(MaintenancePlan $plan): void
+    {
+        $device = $plan->device;
+        if (! $plan->active || $device->isDecommissioned()) {
+            $this->dueDates->forget('maintenance_plan', $plan->id);
+
+            return;
+        }
+        $r = $this->evaluate($plan);
+        $this->dueDates->record('maintenance_plan', $plan, $plan->kind, $device->id, $plan->organization_id, $device->site?->timezone ?: 'Europe/Berlin', [
+            'status' => $r->status->value, 'due_on' => $r->dueDate, 'due_counter' => $r->dueCounter, 'days_remaining' => $r->daysRemaining, 'reason' => $r->reason,
         ]);
     }
 
@@ -341,7 +358,7 @@ class MaintenanceManager
         $current = $key ? collect($this->counters->current($device))->firstWhere('counter_key', $key)?->value : null;
 
         return new DeadlineInput(
-            now: new DateTimeImmutable('now', new DateTimeZone($tz)), timezone: $tz, lastDoneDate: $plan->last_done_on?->toDateString(), lastDoneCounter: $plan->last_done_counter,
+            now: CarbonImmutable::now(new DateTimeZone($tz)), timezone: $tz, lastDoneDate: $plan->last_done_on?->toDateString(), lastDoneCounter: $plan->last_done_counter,
             gridAnchorDate: $plan->last_due_on?->toDateString(), commissioningDate: $device->commissioned_on?->toDateString(), commissioningCounter: $key && $device->commissioned_on ? 0.0 : null,
             currentCounter: $current, plannedDate: $plannedFor ?? MaintenanceTask::query()->where('maintenance_plan_id', $plan->id)->where('status', 'open')->value('planned_for')?->toDateString(),
         );

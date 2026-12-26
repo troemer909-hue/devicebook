@@ -50,7 +50,7 @@ STATUS=0
 for spec in e2e/specs/*.spec.cjs; do
   E2E_BASE="http://127.0.0.1:$PORT" node "$spec" || STATUS=1
   # Kundenbenutzer anlegen, sobald „E2E Kunde Gamma“ mit Gerät existiert
-  case "$spec" in *stammdaten-und-service*) php artisan tinker --execute="$(tail -n +2 e2e/support/seed-customer.php)" >/dev/null ;; esac
+  case "$spec" in *stammdaten-und-service*) php artisan tinker --execute="$(tail -n +2 e2e/support/seed-customer.tinker)" >/dev/null ;; esac
 done
 [ "${CREATED_ENV:-0}" = 1 ] && rm -f .env
 exit $STATUS

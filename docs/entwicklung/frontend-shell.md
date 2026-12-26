@@ -85,3 +85,11 @@
 - **Lokaler Entwurfsspeicher** (`composables/draft.ts`, localStorage, Schlüssel `devicebook.draft.task.<id>`): jede Eingabe wird sofort gesichert; nach Verbindungsabbruch oder Neuladen wird der Entwurf wiederhergestellt (mit Option „verwerfen“) und erst nach erfolgreichem Abschluss gelöscht. Fotos werden nicht lokal vorgehalten; ein Verbindungsabbruch während des Hochladens erfordert eine Wiederholung.
 - Bedienung auf Smartphones: Schaltflächen mit mindestens 48–56 px Höhe, eine Spalte, Kamera-Aufnahme direkt über das Dateifeld.
 - Noch offen: die Einstiegsliste (Aufgaben, Kalender) folgt mit DB-076; bis dahin wird die Seite über den Aufgabenlink aufgerufen.
+
+## Dashboard (DB-078)
+
+- Startseite `/` (`DashboardPage.vue`) auf Basis von `GET /dashboard`, `/dashboard/deadlines`, `/dashboard/appointments`, `/dashboard/devices` (siehe `dashboard.md`): Kennzahlenkacheln (aktive Geräte, überfällige und bald fällige Fristen, gesperrte Geräte, Störungen, Termine, bei Service zusätzlich Messmittel), Fristenliste, Termine, gesperrte Geräte, Störungen.
+- Filter nach Standort, Hersteller, Gerätetyp und Gerätestatus wirken auf Kacheln und Listen gleichermaßen (gleiche Abfrageparameter). Katalogfilter bleiben für Kundenbenutzer leer, wenn ihnen das Katalogrecht fehlt.
+- Navigation: Fristenzeilen führen zur offenen Aufgabe (`/aufgaben/:id`), sonst zur Geräteakte; Termine zur Aufgabe, Geräte zur Geräteakte.
+- Serviceanfragen und auslaufende Garantien zeigen „Noch nicht verfügbar“, bis diese Module gebaut sind. Leer-, Lade- und Fehlerzustand (mit erneutem Versuch) sind umgesetzt; die Kacheln brechen auf Smartphones auf zwei Spalten um. Hell/Dunkel über die Design-Tokens; in vier Sprachen (Test).
+- Noch offen: Kacheln sind nicht verlinkt (gefilterte Geräteliste folgt, sobald die Geräteliste Filter aus der Adresse liest); keine Prüfung im echten Browser.

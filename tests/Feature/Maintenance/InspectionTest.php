@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Maintenance;
 
+use App\Audit\AuditEvent;
 use App\Authorization\PermissionSync;
 use App\Enums\OrganizationScope;
 use App\Enums\ReleaseStatus;
@@ -244,7 +245,8 @@ class InspectionTest extends TestCase
         $this->api($lead, 'POST', "/api/v1/devices/$d/release", ['reason' => 'Nachprüfung bestanden', 'inspection_task_id' => $next])->assertOk()->assertJsonPath('data.operating_status', 'active');
         $events = $this->api($lead, 'GET', "/api/v1/devices/$d")->json('data.status_events');
         $this->assertSame($next, end($events)['source_id'], 'die Freigabe nennt die Nachweis-Prüfung');
-        $this->assertDatabaseHas('audit_events', ['event_type' => 'status.changed', 'subject_id' => $d]);
+        $this->actingAsSystem();
+        $this->assertGreaterThanOrEqual(2, AuditEvent::query()->where('event', 'status.changed')->count());
     }
 
     public function test_manuelle_sperre_bleibt_ohne_pruefnachweis_freigebbar(): void

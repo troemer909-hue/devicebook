@@ -716,7 +716,10 @@
     "manualLabel": "Etiketteki kod veya bağlantı",
     "manualHint": "Bağlantı …/q/ ile başlar ve 43 karakter içerir.",
     "open": "Aç",
-    "import": "İçe aktar"
+    "import": "İçe aktar",
+    "allDeadlines": "Tüm süreler",
+    "deadlineSoon": "Yakında dolacak",
+    "deadlineOverdue": "Gecikmiş"
   },
   "documents": {
     "upload": "Belge yükle",

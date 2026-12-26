@@ -92,4 +92,4 @@
 - Filter nach Standort, Hersteller, Gerätetyp und Gerätestatus wirken auf Kacheln und Listen gleichermaßen (gleiche Abfrageparameter). Katalogfilter bleiben für Kundenbenutzer leer, wenn ihnen das Katalogrecht fehlt.
 - Navigation: Fristenzeilen führen zur offenen Aufgabe (`/aufgaben/:id`), sonst zur Geräteakte; Termine zur Aufgabe, Geräte zur Geräteakte.
 - Serviceanfragen und auslaufende Garantien zeigen „Noch nicht verfügbar“, bis diese Module gebaut sind. Leer-, Lade- und Fehlerzustand (mit erneutem Versuch) sind umgesetzt; die Kacheln brechen auf Smartphones auf zwei Spalten um. Hell/Dunkel über die Design-Tokens; in vier Sprachen (Test).
-- Noch offen: Kacheln sind nicht verlinkt (gefilterte Geräteliste folgt, sobald die Geräteliste Filter aus der Adresse liest); keine Prüfung im echten Browser.
+- Kacheln verlinken auf die gefilterte Geräteliste (`/geraete?operating_status=…&deadline_status=…`, Standort/Hersteller/Typ des Dashboards werden übernommen) bzw. den Kalender; die Geräteliste liest ihre Filter aus der Adresse und kennt jetzt den Filter `deadline_status` (gleiche Fristenbasis wie das Dashboard). Offen: keine Prüfung im echten Browser.

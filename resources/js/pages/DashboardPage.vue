@@ -77,16 +77,23 @@ watch(() => ({ ...filter }), () => { void load(); });
 
 const opts = (all: string, rows: Named[]) => [{ value: '', label: all }, ...rows.map((r) => ({ value: r.id, label: r.name }))];
 const statusOptions = computed(() => [{ value: '', label: t('dashboard.allStatuses') }, ...OPERATING_STATUSES.map((s) => ({ value: s, label: t(`devices.status.${s}`) }))]);
+/** Link auf die gefilterte Geräteliste; Standort, Hersteller und Typ des Dashboards werden übernommen, der Kachelstatus überschreibt den Statusfilter. */
+function devices(extra: Record<string, string>) {
+    const q: Record<string, string> = {};
+    for (const k of ['site_id', 'manufacturer_id', 'device_type_id'] as const) if (filter[k]) q[k] = filter[k];
+    if (filter.status) q.operating_status = filter.status;
+    return { name: 'devices', query: { ...q, ...extra } };
+}
 const tiles = computed(() => {
     const c = summary.value?.counts;
     if (!c) return [];
     return [
-        { key: 'active', value: c.devices_active, tone: 'ok' as const, hint: t('dashboard.ofRegistered', { n: c.devices_registered }) },
-        { key: 'overdue', value: c.deadlines_overdue, tone: 'over' as const },
-        { key: 'soon', value: c.deadlines_soon, tone: 'soon' as const },
-        { key: 'blocked', value: c.devices_blocked, tone: 'lock' as const },
-        { key: 'fault', value: c.devices_fault, tone: 'over' as const },
-        { key: 'appointments', value: c.appointments, tone: 'svc' as const, hint: t('dashboard.nextDays', { n: summary.value?.appointment_days ?? 14 }) },
+        { key: 'active', to: devices({ operating_status: 'active' }), value: c.devices_active, tone: 'ok' as const, hint: t('dashboard.ofRegistered', { n: c.devices_registered }) },
+        { key: 'overdue', to: devices({ deadline_status: 'overdue' }), value: c.deadlines_overdue, tone: 'over' as const },
+        { key: 'soon', to: devices({ deadline_status: 'soon' }), value: c.deadlines_soon, tone: 'soon' as const },
+        { key: 'blocked', to: devices({ operating_status: 'blocked' }), value: c.devices_blocked, tone: 'lock' as const },
+        { key: 'fault', to: devices({ operating_status: 'fault' }), value: c.devices_fault, tone: 'over' as const },
+        { key: 'appointments', to: { name: 'calendar' }, value: c.appointments, tone: 'svc' as const, hint: t('dashboard.nextDays', { n: summary.value?.appointment_days ?? 14 }) },
         { key: 'serviceRequests', value: c.service_requests, tone: 'na' as const },
         { key: 'warranties', value: c.warranties_expiring, tone: 'na' as const },
         ...(c.instruments_overdue !== undefined ? [{ key: 'instruments', value: (c.instruments_overdue ?? 0) + (c.instruments_soon ?? 0), tone: 'soon' as const, hint: t('dashboard.instrumentsOverdue', { n: c.instruments_overdue ?? 0 }) }] : []),
@@ -116,7 +123,10 @@ function reset() { Object.assign(filter, { site_id: '', manufacturer_id: '', dev
         <template v-else-if="summary">
             <div class="grid grid-cols-2 gap-3 md:grid-cols-4" data-test="tiles">
                 <UiCard v-for="tile in tiles" :key="tile.key" :data-test="`tile-${tile.key}`">
-                    <p class="m-0 text-sm text-[var(--muted)]">{{ t(`dashboard.tiles.${tile.key}`) }}</p>
+                    <p class="m-0 text-sm text-[var(--muted)]">
+                        <RouterLink v-if="tile.to" :to="tile.to" class="underline" data-test="tile-link">{{ t(`dashboard.tiles.${tile.key}`) }}</RouterLink>
+                        <template v-else>{{ t(`dashboard.tiles.${tile.key}`) }}</template>
+                    </p>
                     <p v-if="tile.value !== null" class="m-0 mt-1 text-3xl font-bold" data-test="tile-value"><UiPill :tone="tile.tone">{{ tile.value }}</UiPill></p>
                     <p v-else class="m-0 mt-1 text-sm" data-test="tile-na">{{ t('dashboard.notAvailable') }}</p>
                     <p v-if="tile.hint" class="m-0 text-xs text-[var(--muted)]">{{ tile.hint }}</p>

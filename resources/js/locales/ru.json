@@ -716,7 +716,10 @@
     "manualLabel": "Код или ссылка с этикетки",
     "manualHint": "Ссылка начинается с …/q/ и содержит 43 символа.",
     "open": "Открыть",
-    "import": "Импорт"
+    "import": "Импорт",
+    "allDeadlines": "Все сроки",
+    "deadlineSoon": "Скоро срок",
+    "deadlineOverdue": "Просрочено"
   },
   "documents": {
     "upload": "Загрузить документ",

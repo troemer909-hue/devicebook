@@ -126,6 +126,20 @@ class DashboardTest extends TestCase
         $this->api($lead, '/api/v1/dashboard?status=kaputt')->assertUnprocessable();
     }
 
+    public function test_geraeteliste_filtert_nach_fristenstatus_wie_das_dashboard(): void
+    {
+        $over = $this->device($this->a, $this->org['a1'], 'active', ['overdue' => 'maintenance']);
+        $this->device($this->a, $this->org['a1'], 'active', ['soon' => 'inspection']);
+        $this->device($this->a, $this->org['a1'], 'active');
+        $lead = $this->user($this->a, SystemRole::ServiceLead);
+        $c = $this->api($lead, '/api/v1/dashboard')->json('data.counts');
+        $list = $this->api($lead, '/api/v1/devices?deadline_status=overdue')->assertOk();
+        $this->assertSame($c['deadlines_overdue'], $list->json('meta.total'));
+        $this->assertSame($over->id, $list->json('data.0.id'));
+        $this->assertSame($c['deadlines_soon'], $this->api($lead, '/api/v1/devices?deadline_status=soon')->json('meta.total'));
+        $this->assertSame(3, $this->api($lead, '/api/v1/devices?deadline_status=unsinn')->json('meta.total'), 'unbekannte Werte filtern nicht');
+    }
+
     public function test_rollenspezifische_sicht_kunde_sieht_nur_eigene_organisation_und_keine_messmittel(): void
     {
         $this->device($this->a, $this->org['a1'], 'active', ['overdue' => 'maintenance']);

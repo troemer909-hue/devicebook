@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { api, ApiError } from '../../api/client';
 import { useAuthStore } from '../../stores/auth';
 import { useToastStore } from '../../stores/toast';
@@ -27,6 +27,7 @@ const { t } = useI18n();
 const auth = useAuthStore();
 const toast = useToastStore();
 const router = useRouter();
+const route = useRoute();
 
 const rows = ref<Row[]>([]);
 const meta = ref<Meta>({ current_page: 1, last_page: 1, total: 0 });
@@ -36,7 +37,13 @@ const types = ref<Named[]>([]);
 const organizations = ref<Named[]>([]);
 const loading = ref(true);
 const failed = ref(false);
-const filter = reactive({ q: '', site_id: '', manufacturer_id: '', operating_status: '', device_type_id: '' });
+const FILTER_KEYS = ['q', 'site_id', 'manufacturer_id', 'operating_status', 'device_type_id', 'deadline_status'] as const;
+const filter = reactive({ q: '', site_id: '', manufacturer_id: '', operating_status: '', device_type_id: '', deadline_status: '' });
+// Vorbelegung aus der Adresse (z. B. Kacheln des Dashboards)
+for (const k of FILTER_KEYS) {
+    const v = route.query[k];
+    if (typeof v === 'string') filter[k] = v;
+}
 const sort = reactive<{ key: string; dir: 'asc' | 'desc' }>({ key: 'name', dir: 'asc' });
 const page = ref(1);
 const canManage = computed(() => auth.can('devices.manage'));
@@ -167,6 +174,7 @@ async function create() {
             <UiSelect v-model="filter.manufacturer_id" :label="t('devices.manufacturer')" :options="[{ value: '', label: t('devices.allManufacturers') }, ...manufacturers.map((s) => ({ value: s.id, label: s.name }))]" data-test="manufacturer-filter" />
             <UiSelect v-model="filter.device_type_id" :label="t('devices.deviceType')" :options="[{ value: '', label: t('devices.allTypes') }, ...types.map((s) => ({ value: s.id, label: s.name }))]" data-test="type-filter" />
             <UiSelect v-model="filter.operating_status" :label="t('devices.operatingStatus')" :options="statusOptions" data-test="status-filter" />
+            <UiSelect v-model="filter.deadline_status" :label="t('devices.deadlineStatus')" :options="[{ value: '', label: t('devices.allDeadlines') }, { value: 'soon', label: t('devices.deadlineSoon') }, { value: 'overdue', label: t('devices.deadlineOverdue') }]" data-test="deadline-filter" />
             <UiSelect v-model="savedChoice" :label="t('devices.savedFilters')" :options="[{ value: '', label: t('devices.noSavedFilter') }, ...saved.map((f) => ({ value: f.name, label: f.name }))]" data-test="saved-filter" />
             <UiButton data-test="save-filter" @click="savingFilter = true">{{ t('devices.saveFilter') }}</UiButton>
             <UiButton v-if="savedChoice" data-test="remove-filter" @click="removeFilter">{{ t('devices.removeFilter') }}</UiButton>

@@ -94,6 +94,17 @@ describe('Geräteliste', () => {
         expect(last()).toContain('page=2');
     });
 
+    it('übernimmt Filter aus der Adresse (z. B. von den Dashboard-Kacheln)', async () => {
+        const calls = stub({ ...base, 'GET /api/v1/devices*': rows });
+        const { w } = await mountPage(DevicesPage, VIEW, '/geraete?operating_status=blocked&deadline_status=overdue&site_id=s1');
+        const first = calls.filter((c) => c.url.startsWith('/api/v1/devices?'))[0].url;
+        expect(first).toContain('operating_status=blocked');
+        expect(first).toContain('deadline_status=overdue');
+        expect(first).toContain('site_id=s1');
+        expect((w.find('[data-test=status-filter] select').element as HTMLSelectElement).value).toBe('blocked');
+        expect((w.find('[data-test=deadline-filter] select').element as HTMLSelectElement).value).toBe('overdue');
+    });
+
     it('speichert Filter lokal und wendet sie wieder an', async () => {
         const calls = stub({ ...base, 'GET /api/v1/devices*': rows });
         const { w } = await mountPage(DevicesPage, VIEW, '/geraete');

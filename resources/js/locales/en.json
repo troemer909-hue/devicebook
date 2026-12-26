@@ -716,7 +716,10 @@
     "manualLabel": "Code or link from the label",
     "manualHint": "The link starts with …/q/ followed by 43 characters.",
     "open": "Open",
-    "import": "Import"
+    "import": "Import",
+    "allDeadlines": "All deadlines",
+    "deadlineSoon": "Due soon",
+    "deadlineOverdue": "Overdue"
   },
   "documents": {
     "upload": "Upload document",

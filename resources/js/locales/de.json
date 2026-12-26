@@ -716,7 +716,10 @@
     "manualLabel": "Code oder Link vom Etikett",
     "manualHint": "Der Link beginnt mit …/q/ gefolgt von 43 Zeichen.",
     "open": "Öffnen",
-    "import": "Importieren"
+    "import": "Importieren",
+    "allDeadlines": "Alle Fristen",
+    "deadlineSoon": "Bald fällig",
+    "deadlineOverdue": "Überfällig"
   },
   "documents": {
     "upload": "Dokument hochladen",

@@ -36,7 +36,7 @@ async function mountPage(permissions = ['devices.view']) {
     setActivePinia(pinia);
     useAuthStore().user = me(permissions);
     const router = createRouter({ history: createMemoryHistory(), routes: [
-        { path: '/', name: 'dashboard', component: { template: '<i/>' } }, { path: '/geraete/:id', name: 'device', component: { template: '<i/>' } }, { path: '/aufgaben/:id', name: 'task', component: { template: '<i/>' } },
+        { path: '/', name: 'dashboard', component: { template: '<i/>' } }, { path: '/geraete/:id', name: 'device', component: { template: '<i/>' } }, { path: '/aufgaben/:id', name: 'task', component: { template: '<i/>' } }, { path: '/geraete', name: 'devices', component: { template: '<i/>' } }, { path: '/wartungen', name: 'calendar', component: { template: '<i/>' } },
     ] });
     await router.push('/');
     const w = mount(DashboardPage, { global: { plugins: [pinia, i18n, router] }, attachTo: document.body });
@@ -85,6 +85,20 @@ describe('Dashboard', () => {
         await w.find('[data-test=reset]').trigger('click');
         await flushPromises();
         expect(calls[calls.length - 1].includes('site_id')).toBe(false);
+    });
+
+    it('Kacheln verlinken auf die gefilterte Geräteliste bzw. den Kalender und übernehmen Dashboard-Filter', async () => {
+        stub();
+        const { w, router } = await mountPage();
+        const href = (k: string) => w.find(`[data-test=tile-${k}] a`).attributes('href');
+        expect(href('blocked')).toBe('/geraete?operating_status=blocked');
+        expect(href('overdue')).toBe('/geraete?deadline_status=overdue');
+        expect(href('appointments')).toBe('/wartungen');
+        expect(w.find('[data-test=tile-serviceRequests] a').exists()).toBe(false);
+        await set('[data-test=filter-site] select', 's1');
+        await set('[data-test=filter-status] select', 'fault');
+        expect(href('soon')).toBe('/geraete?site_id=s1&operating_status=fault&deadline_status=soon');
+        expect(router).toBeTruthy();
     });
 
     it('Kundensicht: Messmittel-Kachel nur für Service; Katalog-Filter ohne Recht bleiben leer', async () => {

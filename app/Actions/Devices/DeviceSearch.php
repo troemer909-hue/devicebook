@@ -6,6 +6,7 @@ use App\Exports\VisibleFieldKeys;
 use App\Models\Device;
 use App\Models\DeviceFieldIndex;
 use App\Models\DeviceTypeVersion;
+use App\Models\DueDate;
 use App\Models\FieldDefinition;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -34,6 +35,10 @@ class DeviceSearch
             if (! empty($f[$column])) {
                 $query->whereIn($column, (array) $f[$column]);
             }
+        }
+        if (in_array($f['deadline_status'] ?? null, ['soon', 'overdue'], true)) {
+            // Gleiche Fristenbasis wie das Dashboard (DB-077): gespeicherter Fristenstatus von Wartung und Prüfung
+            $query->whereIn('id', DueDate::query()->whereIn('kind', ['maintenance', 'inspection'])->where('status', $f['deadline_status'])->select('device_id'));
         }
         if (isset($f['incomplete'])) {
             $query->where('incomplete', filter_var($f['incomplete'], FILTER_VALIDATE_BOOLEAN));

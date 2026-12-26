@@ -1,7 +1,9 @@
 <?php
 
+use App\Monitoring\HealthChecks;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('inspire', function () {
@@ -50,3 +52,7 @@ Schedule::command('access:expire-temporary')->everyMinute();
 
 // Aufbewahrung (DB-101): Betriebsdaten nach Fristen löschen, täglich nachts
 Schedule::command('retention:run')->dailyAt('03:30');
+
+// Betrieb (DB-105): Herzschlag des Schedulers und Prüfung mit Alarm
+Schedule::call(fn () => Cache::forever(HealthChecks::HEARTBEAT_KEY, time()))->name('monitoring.heartbeat')->everyMinute();
+Schedule::command('monitor:check --alert')->everyFiveMinutes();

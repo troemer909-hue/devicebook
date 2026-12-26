@@ -32,4 +32,6 @@ return [
     'maintenance_view' => 'Bakımı görüntüle',
     'maintenance_manage' => 'Bakımı planla',
     'maintenance_perform' => 'Bakımı gerçekleştir',
+    'instruments_view' => 'Ölçüm cihazlarını görüntüle',
+    'instruments_manage' => 'Ölçüm cihazlarını yönet',
 ];

@@ -67,6 +67,15 @@ return [
                 'read_only' => ['view'],
             ],
         ],
+        // Messmittel (DB-068): gehören dem Servicebetrieb; Kunden haben keinen Zugriff
+        'instruments' => [
+            'permissions' => ['view', 'manage'],
+            'roles' => [
+                'tenant_admin' => ['view', 'manage'],
+                'service_lead' => ['view', 'manage'],
+                'technician' => ['view'],
+            ],
+        ],
         // Wartung (DB-067): Pläne und Termine pflegen = manage; Durchführung dokumentieren = perform
         'maintenance' => [
             'permissions' => ['view', 'manage', 'perform'],

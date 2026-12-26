@@ -31,6 +31,7 @@ use App\Models\LabelBatch;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenanceTask;
 use App\Models\Manufacturer;
+use App\Models\MeasuringInstrument;
 use App\Models\ModelDocument;
 use App\Models\ModelRevision;
 use App\Models\ModelVariant;
@@ -188,6 +189,11 @@ final class IsolationFixtures
                 return ['id' => $h->id, 'marker' => $h->performed_by_name];
             },
             // Installation und Einweisung am Gerät des Kunden A1; marker = Notiz bzw. Thema
+            'instrument' => function ($tenant) {
+                $i = MeasuringInstrument::query()->create(['tenant_id' => $tenant->id, 'name' => 'Fixture-Messmittel '.uniqid(), 'calibration_interval_months' => 12]);
+
+                return ['id' => $i->id, 'marker' => $i->name];
+            },
             'maintenancePlan' => function ($tenant, $org) {
                 $plan = self::maintenancePlan($tenant, $org);
 
@@ -350,6 +356,8 @@ final class IsolationFixtures
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
             'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
             'POST api/v1/devices/{device}/maintenance-plans' => ['deadline_requirement_id' => self::planRequirementId($ids['device'])],
+            'PATCH api/v1/instruments/{instrument}' => ['notes' => 'Geändert '.uniqid()],
+            'POST api/v1/instruments/{instrument}/calibrations' => ['calibrated_on' => '2026-01-10', 'result' => 'passed'],
             'PATCH api/v1/maintenance-plans/{maintenancePlan}' => ['notes' => 'Geändert '.uniqid()],
             'PATCH api/v1/maintenance-tasks/{maintenanceTask}' => ['planned_for' => '2026-05-01'],
             'POST api/v1/maintenance-tasks/{maintenanceTask}/complete' => ['completed_on' => '2026-05-02'],

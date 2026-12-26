@@ -32,4 +32,6 @@ return [
     'maintenance_view' => 'View maintenance',
     'maintenance_manage' => 'Plan maintenance',
     'maintenance_perform' => 'Perform maintenance',
+    'instruments_view' => 'View measuring instruments',
+    'instruments_manage' => 'Manage measuring instruments',
 ];

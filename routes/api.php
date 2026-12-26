@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\FieldDefinitionController;
 use App\Http\Controllers\Api\V1\FieldGroupController;
 use App\Http\Controllers\Api\V1\ImportController;
+use App\Http\Controllers\Api\V1\InstrumentController;
 use App\Http\Controllers\Api\V1\LabelController;
 use App\Http\Controllers\Api\V1\MaintenanceController;
 use App\Http\Controllers\Api\V1\ManufacturerController;
@@ -123,6 +124,14 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Messmittel und Kalibrierung (DB-068)
+        Route::get('/instruments', [InstrumentController::class, 'index'])->middleware('can:instruments.view');
+        Route::post('/instruments', [InstrumentController::class, 'store'])->middleware('can:instruments.manage');
+        Route::get('/instruments/{instrument}', [InstrumentController::class, 'show'])->middleware('can:instruments.view');
+        Route::patch('/instruments/{instrument}', [InstrumentController::class, 'update'])->middleware('can:instruments.manage');
+        Route::post('/instruments/{instrument}/retire', [InstrumentController::class, 'retire'])->middleware('can:instruments.manage');
+        Route::get('/instruments/{instrument}/calibrations', [InstrumentController::class, 'calibrations'])->middleware('can:instruments.view');
+        Route::post('/instruments/{instrument}/calibrations', [InstrumentController::class, 'calibrate'])->middleware('can:instruments.manage');
         // Wartungspläne und -aufgaben (DB-067)
         Route::get('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'plans'])->middleware('can:maintenance.view');
         Route::post('/devices/{device}/maintenance-plans', [MaintenanceController::class, 'storePlan'])->middleware('can:maintenance.manage');

@@ -32,4 +32,6 @@ return [
     'maintenance_view' => 'Wartung ansehen',
     'maintenance_manage' => 'Wartung planen',
     'maintenance_perform' => 'Wartung durchführen',
+    'instruments_view' => 'Messmittel ansehen',
+    'instruments_manage' => 'Messmittel verwalten',
 ];

@@ -11,6 +11,7 @@ use App\Deadlines\DeadlineResult;
 use App\Deadlines\DeadlineStatus;
 use App\Deadlines\RuleSpec;
 use App\Enums\ReleaseStatus;
+use App\Instruments\InstrumentManager;
 use App\Models\Checklist;
 use App\Models\ChecklistVersion;
 use App\Models\DeadlineRequirement;
@@ -33,7 +34,7 @@ class MaintenanceManager
 {
     public const KINDS = ['maintenance', 'calibration', 'other'];
 
-    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit) {}
+    public function __construct(private readonly DeadlineCalculator $calculator, private readonly CounterManager $counters, private readonly AuditLogger $audit, private readonly InstrumentManager $instruments) {}
 
     /** @param  array<string, mixed>  $data */
     public function createPlan(User $user, Device $device, array $data): MaintenancePlan
@@ -182,6 +183,7 @@ class MaintenanceManager
                 'has_deviations' => $deviations, 'note' => $data['note'] ?? null,
             ]);
             $plan->update(['last_done_on' => $done, 'last_done_counter' => $counter, 'last_due_on' => $task->due_on?->toDateString()]);
+            $this->instruments->recordUsage($device, 'maintenance_task', $task->id, $done, (array) ($data['instrument_ids'] ?? []));
             $this->audit->record(AuditEventType::MaintenanceCompleted, $task, ['plan' => $plan->id, 'deviations' => $deviations], $user);
             $this->generate($plan->refresh());
 

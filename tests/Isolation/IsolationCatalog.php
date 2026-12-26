@@ -18,6 +18,7 @@ use Tests\Feature\Devices\LabelTest;
 use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
 use Tests\Feature\Imports\ImportTest;
+use Tests\Feature\Maintenance\InstrumentTest;
 use Tests\Feature\Maintenance\MaintenanceTest;
 use Tests\Feature\Modules\ModuleManagementTest;
 use Tests\Feature\Organizations\OrganizationListTest;
@@ -189,6 +190,13 @@ final class IsolationCatalog
             'POST api/v1/devices/{device}/handover' => ['type' => 'probe'],
             'GET api/v1/device-handovers/{handover}' => ['type' => 'probe'],
             'GET api/v1/device-handovers' => ['type' => 'list', 'test' => HandoverTest::class.'::test_vorbesitzer_verliert_zugriff_und_behaelt_archivkopie'],
+            'GET api/v1/instruments' => ['type' => 'list', 'test' => InstrumentTest::class.'::test_liste_und_mandantentrennung'],
+            'POST api/v1/instruments' => ['type' => 'self', 'test' => InstrumentTest::class.'::test_anlegen_und_aendern'],
+            'GET api/v1/instruments/{instrument}' => ['type' => 'probe'],
+            'PATCH api/v1/instruments/{instrument}' => ['type' => 'probe'],
+            'POST api/v1/instruments/{instrument}/retire' => ['type' => 'probe'],
+            'GET api/v1/instruments/{instrument}/calibrations' => ['type' => 'probe'],
+            'POST api/v1/instruments/{instrument}/calibrations' => ['type' => 'probe'],
             'GET api/v1/devices/{device}/maintenance-plans' => ['type' => 'probe'],
             'POST api/v1/devices/{device}/maintenance-plans' => ['type' => 'probe'],
             'PATCH api/v1/maintenance-plans/{maintenancePlan}' => ['type' => 'probe'],

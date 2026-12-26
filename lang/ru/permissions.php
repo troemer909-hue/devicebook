@@ -32,4 +32,6 @@ return [
     'maintenance_view' => 'Просмотр обслуживания',
     'maintenance_manage' => 'Планирование обслуживания',
     'maintenance_perform' => 'Выполнение обслуживания',
+    'instruments_view' => 'Просмотр средств измерений',
+    'instruments_manage' => 'Управление средствами измерений',
 ];

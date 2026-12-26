@@ -37,6 +37,7 @@ use App\Models\License;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenanceTask;
 use App\Models\Manufacturer;
+use App\Models\MeasuringInstrument;
 use App\Models\ModelDocument;
 use App\Models\ModelRevision;
 use App\Models\ModelVariant;
@@ -78,6 +79,7 @@ use App\Policies\LicensePolicy;
 use App\Policies\MaintenancePlanPolicy;
 use App\Policies\MaintenanceTaskPolicy;
 use App\Policies\ManufacturerPolicy;
+use App\Policies\MeasuringInstrumentPolicy;
 use App\Policies\ModelDocumentPolicy;
 use App\Policies\ModelRevisionPolicy;
 use App\Policies\ModelVariantPolicy;
@@ -168,6 +170,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(ImportRun::class, ImportPolicy::class);
         Gate::policy(ExportRun::class, ExportPolicy::class);
         Gate::policy(Checklist::class, ChecklistPolicy::class);
+        Gate::policy(MeasuringInstrument::class, MeasuringInstrumentPolicy::class);
         Gate::policy(MaintenancePlan::class, MaintenancePlanPolicy::class);
         Gate::policy(MaintenanceTask::class, MaintenanceTaskPolicy::class);
         // Ein neuer Zählerstand stößt die Fristneuberechnung der Wartungsaufgaben an (DB-066)

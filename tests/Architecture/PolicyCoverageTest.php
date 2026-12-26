@@ -3,6 +3,7 @@
 namespace Tests\Architecture;
 
 use App\Models\ArchivedFieldValue;
+use App\Models\Calibration;
 use App\Models\ChecklistItem;
 use App\Models\DeviceAssignment;
 use App\Models\DeviceComponentLink;
@@ -11,6 +12,7 @@ use App\Models\DeviceQrToken;
 use App\Models\DeviceStatusEvent;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
+use App\Models\InstrumentUsage;
 use App\Models\Role;
 use App\Models\TrainingParticipant;
 use App\Models\UserOrganization;
@@ -43,6 +45,8 @@ class PolicyCoverageTest extends TestCase
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        InstrumentUsage::class, // Einsätze, Zugriff über die Durchführung
+        Calibration::class, // Zugriff über das Messmittel (MeasuringInstrumentPolicy)
         ChecklistItem::class, // Punkte, Zugriff nur über die Version (ChecklistVersionPolicy)
         TrainingParticipant::class, // personenbezogen, Zugriff nur über die Einweisung (TrainingPolicy)
         DocumentLink::class, // Verknüpfung, Zugriff nur über das Dokument (DocumentPolicy)

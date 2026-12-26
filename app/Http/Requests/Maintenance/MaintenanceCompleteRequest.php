@@ -17,6 +17,8 @@ class MaintenanceCompleteRequest extends FormRequest
             'completed_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
             'counter_value' => ['nullable', 'numeric', 'min:0'],
             'results' => ['nullable', 'array'],
+            'instrument_ids' => ['nullable', 'array', 'max:20'],
+            'instrument_ids.*' => ['uuid'],
             'note' => ['nullable', 'string', 'max:2000'],
         ];
     }

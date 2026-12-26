@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\V1\DeviceComponentController;
 use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\DeviceHandoverController;
 use App\Http\Controllers\Api\V1\DeviceQrController;
+use App\Http\Controllers\Api\V1\DeviceRecordController;
 use App\Http\Controllers\Api\V1\DeviceTypeController;
 use App\Http\Controllers\Api\V1\DeviceTypeVersionController;
 use App\Http\Controllers\Api\V1\DocumentController;
@@ -119,6 +120,14 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/qr-tokens/{qrToken}/deactivate', [DeviceQrController::class, 'deactivate'])->middleware('can:devices.manage');
         // QR-Auflösung: nur angemeldet, begrenzt je IP; Antwort enthält nur die Gerätekennung nach Policy-Prüfung
         Route::post('/qr/resolve', [DeviceQrController::class, 'resolve'])->middleware('throttle:qr');
+        // Register der Geräteakte: Installation und Einweisung (DB-063)
+        Route::get('/devices/{device}/installations', [DeviceRecordController::class, 'installations'])->middleware('can:devices.view');
+        Route::post('/devices/{device}/installations', [DeviceRecordController::class, 'storeInstallation'])->middleware('can:devices.manage');
+        Route::patch('/installations/{installation}', [DeviceRecordController::class, 'updateInstallation'])->middleware('can:devices.manage');
+        Route::get('/devices/{device}/trainings', [DeviceRecordController::class, 'trainings'])->middleware('can:devices.view');
+        Route::post('/devices/{device}/trainings', [DeviceRecordController::class, 'storeTraining'])->middleware('can:devices.manage');
+        Route::patch('/trainings/{training}', [DeviceRecordController::class, 'updateTraining'])->middleware('can:devices.manage');
+        Route::post('/trainings/{training}/anonymize', [DeviceRecordController::class, 'anonymizeTraining'])->middleware('can:devices.release');
         // Geräteübergabe an einen anderen Kunden (nur Serviceorganisation, devices.handover) und Archivkopien
         Route::get('/devices/{device}/handover', [DeviceHandoverController::class, 'preview'])->middleware('can:devices.handover');
         Route::post('/devices/{device}/handover', [DeviceHandoverController::class, 'store'])->middleware('can:devices.handover');

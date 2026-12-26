@@ -713,7 +713,9 @@
       "invoice": "Счёт",
       "delivery_note": "Накладная",
       "photo": "Фото",
-      "other": "Прочее"
+      "other": "Прочее",
+      "installation_proof": "Акт установки",
+      "training_proof": "Подтверждение инструктажа"
     },
     "visibility": {
       "internal": "Внутренний",

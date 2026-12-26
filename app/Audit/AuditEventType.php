@@ -60,6 +60,8 @@ enum AuditEventType: string
     case ComponentSwapped = 'device.component_swapped';
     case QrIssued = 'device.qr_issued';
     case DeviceHandedOver = 'device.handed_over';
+    case TrainingAnonymized = 'training.anonymized';
+    case TrainingParticipantsChanged = 'training.participants_changed';
     case QrDeactivated = 'device.qr_deactivated';
     case ModelCreated = 'model.created';
     case ModelUpdated = 'model.updated';

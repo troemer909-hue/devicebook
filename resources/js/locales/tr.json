@@ -713,7 +713,9 @@
       "invoice": "Fatura",
       "delivery_note": "İrsaliye",
       "photo": "Fotoğraf",
-      "other": "Diğer"
+      "other": "Diğer",
+      "installation_proof": "Kurulum belgesi",
+      "training_proof": "Eğitim belgesi"
     },
     "visibility": {
       "internal": "Dahili",

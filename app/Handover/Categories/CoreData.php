@@ -8,6 +8,7 @@ use App\Models\Device;
 use App\Models\DeviceAssignment;
 use App\Models\DeviceQrToken;
 use App\Models\DeviceStatusEvent;
+use App\Models\Installation;
 
 /** Stammdaten, technische Werte und Statusverlauf: immer übernommen. Neue Zuordnung (Standort Pflicht); der Vorbesitzer behält seine Zuordnungshistorie. */
 class CoreData implements HandoverCategory
@@ -51,6 +52,7 @@ class CoreData implements HandoverCategory
         ];
         DeviceAssignment::query()->where('device_id', $device->id)->whereNull('valid_until')->update(['valid_until' => now()]);
         DeviceStatusEvent::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
+        Installation::query()->where('device_id', $device->id)->update(['organization_id' => $ctx->to->id]);
         DeviceQrToken::query()->where('device_id', $device->id)->where('status', 'active')->update(['status' => 'deactivated', 'deactivated_at' => now(), 'deactivated_by' => $ctx->user->id, 'deactivation_reason' => 'handover']);
         $device->forceFill(['organization_id' => $ctx->to->id, 'site_id' => $ctx->place['site_id'], 'room_id' => $ctx->place['room_id'], 'department_id' => $ctx->place['department_id']])->save();
         DeviceAssignment::query()->create([

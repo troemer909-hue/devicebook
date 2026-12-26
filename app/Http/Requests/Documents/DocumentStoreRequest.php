@@ -25,6 +25,8 @@ class DocumentStoreRequest extends FormRequest
             'visibility' => ['sometimes', Rule::enum(Visibility::class)],
             'content_language' => ['nullable', Rule::enum(Locale::class)],
             'note' => ['nullable', 'string', 'max:300'],
+            'record_type' => ['nullable', Rule::in(['installation', 'training']), 'required_with:record_id'],
+            'record_id' => ['nullable', 'uuid', 'required_with:record_type'],
         ];
     }
 }

@@ -25,3 +25,6 @@ Schedule::command('documents:rescan')->everyFiveMinutes();
 
 // CSV-Exporte (DB-060): abgelaufene Dateien löschen
 Schedule::command('exports:purge')->hourly();
+
+// Einweisungen (DB-063): Personenbezogenes nach Ablauf der Frist anonymisieren
+Schedule::command('trainings:anonymize')->daily();

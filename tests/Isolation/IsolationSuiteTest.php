@@ -103,6 +103,8 @@ class IsolationSuiteTest extends TestCase
     /** Probe aller Routen mit Pfadparametern: fremder Mandant und fremder Kunde dürfen nichts erreichen. */
     public function test_probe_routen_verweigern_fremden_mandanten_und_kunden(): void
     {
+        // Die Probe ruft jede Route mehrfach auf; die Ratenbegrenzung wird an anderer Stelle geprüft (SecurityBaselineTest).
+        config(['security.rate_limits.api' => 100000]);
         app(PermissionSync::class)->handle();
         $this->actingAsSystem();
         $a = Tenant::factory()->create();

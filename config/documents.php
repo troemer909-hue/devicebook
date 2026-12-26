@@ -23,7 +23,7 @@ return [
     /* Nur diese Typen dürfen im Browser angezeigt werden (Vorschau); alles andere wird als Download ausgeliefert. */
     'previewable' => ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'],
 
-    'types' => ['manual', 'certificate', 'report', 'invoice', 'delivery_note', 'photo', 'other'],
+    'types' => ['manual', 'certificate', 'report', 'invoice', 'delivery_note', 'photo', 'installation_proof', 'training_proof', 'other'],
 
     /* Virenscanner: 'signature' (nur EICAR-Testsignatur, für Entwicklung/Tests), 'clamav' (Betrieb). Fehler beim Scan sperren die Datei. */
     'scanner' => env('DOCUMENTS_SCANNER', 'signature'),

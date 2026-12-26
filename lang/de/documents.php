@@ -8,4 +8,5 @@ return [
     'blocked' => 'Die Datei wurde bei der Sicherheitsprüfung gesperrt und wird nicht ausgeliefert.',
     'missing' => 'Die Datei ist nicht mehr verfügbar. Bitte den Support informieren.',
     'device_required' => 'Bitte ein Gerät angeben.',
+    'record_unknown' => 'Der Eintrag gehört nicht zu diesem Gerät.',
 ];

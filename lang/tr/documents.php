@@ -8,4 +8,5 @@ return [
     'blocked' => 'Dosya güvenlik denetiminde engellendi ve teslim edilmeyecek.',
     'missing' => 'Dosya artık mevcut değil. Lütfen destek ekibine bildirin.',
     'device_required' => 'Lütfen bir cihaz belirtin.',
+    'record_unknown' => 'Kayıt bu cihaza ait değil.',
 ];

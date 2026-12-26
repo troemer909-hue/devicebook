@@ -8,4 +8,5 @@ return [
     'blocked' => 'The file was blocked by the security check and will not be delivered.',
     'missing' => 'The file is no longer available. Please inform support.',
     'device_required' => 'Please specify a device.',
+    'record_unknown' => 'The record does not belong to this device.',
 ];

@@ -11,6 +11,7 @@ use App\Models\DeviceStatusEvent;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
 use App\Models\Role;
+use App\Models\TrainingParticipant;
 use App\Models\UserOrganization;
 use App\Models\UserSession;
 use App\Policies\BasePolicy;
@@ -41,6 +42,7 @@ class PolicyCoverageTest extends TestCase
         DeviceComponentLink::class, // Verknüpfungshistorie, Zugriff nur über das Trägergerät (DevicePolicy)
         DeviceQrToken::class, // Zugriff nur über das Gerät (DevicePolicy)
         DocumentVersion::class, // Zugriff nur über das Dokument (DocumentPolicy)
+        TrainingParticipant::class, // personenbezogen, Zugriff nur über die Einweisung (TrainingPolicy)
         DocumentLink::class, // Verknüpfung, Zugriff nur über das Dokument (DocumentPolicy)
         Role::class, // folgt mit den Rollenendpunkten (roles.manage)
     ];

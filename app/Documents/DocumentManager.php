@@ -10,6 +10,8 @@ use App\Models\Device;
 use App\Models\Document;
 use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
+use App\Models\Installation;
+use App\Models\Training;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +39,7 @@ class DocumentManager
                 'visibility' => $this->visibilityFor($user, $data['visibility'] ?? null), 'content_language' => $data['content_language'] ?? null, 'created_by' => $user->id,
             ]);
             DocumentLink::query()->create(['tenant_id' => $device->tenant_id, 'organization_id' => $device->organization_id, 'document_id' => $document->id, 'linkable_type' => 'device', 'linkable_id' => $device->id]);
+            $this->linkRecord($device, $document, $data['record_type'] ?? null, $data['record_id'] ?? null);
 
             return $this->storeVersion($user, $document, $file, $checked, $data['note'] ?? null);
         });
@@ -44,6 +47,19 @@ class DocumentManager
         ScanDocumentVersion::dispatch($version->id);
 
         return $version->refresh();
+    }
+
+    /** Nachweis zusätzlich an eine Installation oder Einweisung desselben Geräts binden. */
+    private function linkRecord(Device $device, Document $document, ?string $type, ?string $id): void
+    {
+        if ($type === null || $id === null) {
+            return;
+        }
+        $model = $type === 'installation' ? Installation::class : Training::class;
+        if (! $model::query()->where('device_id', $device->id)->whereKey($id)->exists()) {
+            throw ValidationException::withMessages(['record_id' => __('documents.record_unknown')]);
+        }
+        DocumentLink::query()->create(['tenant_id' => $device->tenant_id, 'organization_id' => $device->organization_id, 'document_id' => $document->id, 'linkable_type' => $type, 'linkable_id' => $id]);
     }
 
     public function addVersion(User $user, Document $document, UploadedFile $file, ?string $note): DocumentVersion

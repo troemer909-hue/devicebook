@@ -713,7 +713,9 @@
       "invoice": "Rechnung",
       "delivery_note": "Lieferschein",
       "photo": "Foto",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "installation_proof": "Installationsnachweis",
+      "training_proof": "Einweisungsnachweis"
     },
     "visibility": {
       "internal": "Intern",

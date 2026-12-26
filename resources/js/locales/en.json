@@ -713,7 +713,9 @@
       "invoice": "Invoice",
       "delivery_note": "Delivery note",
       "photo": "Photo",
-      "other": "Other"
+      "other": "Other",
+      "installation_proof": "Installation record",
+      "training_proof": "Training record"
     },
     "visibility": {
       "internal": "Internal",

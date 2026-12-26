@@ -23,6 +23,7 @@ use App\Models\ExportRun;
 use App\Models\FieldDefinition;
 use App\Models\FieldGroup;
 use App\Models\ImportRun;
+use App\Models\Installation;
 use App\Models\LabelBatch;
 use App\Models\Manufacturer;
 use App\Models\ModelDocument;
@@ -33,6 +34,8 @@ use App\Models\Site;
 use App\Models\SiteRoom;
 use App\Models\SupportAccessGrant;
 use App\Models\Tenant;
+use App\Models\Training;
+use App\Models\TrainingParticipant;
 use App\Models\TypeMigrationRun;
 use App\Models\User;
 use App\Models\UserOrganization;
@@ -179,6 +182,20 @@ final class IsolationFixtures
 
                 return ['id' => $h->id, 'marker' => $h->performed_by_name];
             },
+            // Installation und Einweisung am Gerät des Kunden A1; marker = Notiz bzw. Thema
+            'installation' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $i = Installation::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'installed_on' => '2025-01-10', 'notes' => 'Fixture-Installation '.uniqid()]);
+
+                return ['id' => $i->id, 'marker' => $i->notes];
+            },
+            'training' => function ($tenant, $org) {
+                $device = self::device($tenant, $org);
+                $t = Training::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'device_id' => $device->id, 'trained_on' => '2025-01-11', 'topic' => 'Fixture-Einweisung '.uniqid(), 'trainer_name' => 'Fixture-Einweiser']);
+                TrainingParticipant::query()->create(['tenant_id' => $tenant->id, 'organization_id' => $org->id, 'training_id' => $t->id, 'name' => 'Fixture-Teilnehmer '.uniqid()]);
+
+                return ['id' => $t->id, 'marker' => $t->topic];
+            },
             // Fertiger Export mit Datei; marker = Name der erstellenden Person
             'exportRun' => function ($tenant) {
                 $id = (string) Str::uuid();
@@ -304,6 +321,10 @@ final class IsolationFixtures
     {
         return match ($routeKey) {
             'POST api/v1/devices/{device}/release' => self::blocked($ids['device']),
+            'POST api/v1/devices/{device}/installations' => ['installed_on' => '2025-02-01', 'notes' => 'Probe'],
+            'PATCH api/v1/installations/{installation}' => ['notes' => 'Geändert '.uniqid()],
+            'POST api/v1/devices/{device}/trainings' => ['trained_on' => '2025-02-02', 'topic' => 'Probe', 'participants' => [['name' => 'Probe Person']]],
+            'PATCH api/v1/trainings/{training}' => ['topic' => 'Geändert '.uniqid()],
             'POST api/v1/devices/{device}/handover' => self::handoverTarget($org),
             'POST api/v1/devices/{device}/status' => ['status' => 'fault', 'reason' => 'Fixture-Störung'],
             'POST api/v1/devices/{device}/labels' => ['layout' => 'small'],

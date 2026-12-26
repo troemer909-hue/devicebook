@@ -30,5 +30,6 @@ return [
     'document_types' => [
         'manufacturer_documents' => ['manual', 'certificate'],
         'commercial' => ['invoice', 'delivery_note'],
+        'personal' => ['training_proof'],
     ],
 ];

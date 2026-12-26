@@ -78,6 +78,7 @@ echo "== Wartungsmodus, Migration, Caches"
 "$PHP" artisan view:cache
 
 echo "== Umschalten"
+if [ -e "$BASE/current" ] && [ ! -L "$BASE/current" ]; then echo "$BASE/current ist ein echtes Verzeichnis, kein Symlink (z. B. von Plesk angelegt). Bitte entfernen und neu starten." >&2; exit 1; fi
 ln -sfn "$REL" "$BASE/current"
 reload_services
 [ -n "$PREVIOUS" ] && "$PHP" artisan up || true

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AppointmentController;
 use App\Http\Controllers\Api\V1\AuditEventController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BizzifyController;
 use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\ChecklistController;
 use App\Http\Controllers\Api\V1\CounterReadingController;
@@ -149,6 +150,19 @@ Route::prefix('v1')->middleware('throttle:api')->group(function () {
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->middleware('can:service.reply');
         Route::post('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])->middleware('can:service.reply');
         Route::post('/service-requests/{serviceRequest}/work-orders', [ServiceRequestController::class, 'documentWork'])->middleware('can:service.work');
+        // Bizzify nur für den Eastcon-Mandanten (DB-097/098); andere Mandanten erhalten 404
+        Route::get('/integrations/bizzify', [BizzifyController::class, 'status'])->middleware('can:settings.view');
+        Route::put('/integrations/bizzify', [BizzifyController::class, 'setEnabled'])->middleware('can:settings.manage');
+        Route::get('/integrations/bizzify/contacts', [BizzifyController::class, 'contacts'])->middleware('can:organizations.manage');
+        Route::post('/integrations/bizzify/matches', [BizzifyController::class, 'matches'])->middleware('can:organizations.manage');
+        Route::put('/integrations/bizzify/links', [BizzifyController::class, 'link'])->middleware('can:organizations.manage');
+        Route::delete('/integrations/bizzify/links', [BizzifyController::class, 'unlink'])->middleware('can:organizations.manage');
+        Route::get('/integrations/bizzify/suggestions', [BizzifyController::class, 'suggestions'])->middleware('can:devices.import');
+        Route::post('/integrations/bizzify/pull', [BizzifyController::class, 'pull'])->middleware('can:devices.import');
+        Route::post('/integrations/bizzify/suggestions/accept', [BizzifyController::class, 'accept'])->middleware('can:devices.import');
+        Route::post('/integrations/bizzify/suggestions/dismiss', [BizzifyController::class, 'dismiss'])->middleware('can:devices.import');
+        Route::get('/integrations/bizzify/outbox', [BizzifyController::class, 'outbox'])->middleware('can:settings.view');
+        Route::post('/integrations/bizzify/outbox/retry', [BizzifyController::class, 'retryOutbox'])->middleware('can:settings.manage');
         // KI-Übersetzung auf Anforderung (DB-095)
         Route::post('/translations', [TranslationController::class, 'store'])->middleware('can:translations.use');
         Route::get('/settings/ai-translation', [TranslationController::class, 'settings'])->middleware('can:settings.view');

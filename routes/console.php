@@ -40,3 +40,7 @@ Schedule::command('notifications:deadlines')->hourlyAt(20)->withoutOverlapping()
 
 // Tägliche Zusammenfassung (DB-089)
 Schedule::command('notifications:digest')->dailyAt('07:10');
+
+// Bizzify (DB-097/098): nur für den Eastcon-Mandanten; ohne Konfiguration ohne Wirkung
+Schedule::command('integrations:bizzify --pull')->hourly();
+Schedule::command('integrations:bizzify --outbox')->everyTenMinutes();

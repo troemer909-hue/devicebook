@@ -14,7 +14,12 @@ use App\Models\DocumentLink;
 use App\Models\DocumentVersion;
 use App\Models\DueDate;
 use App\Models\DueDateChange;
+use App\Models\ExternalReference;
 use App\Models\InstrumentUsage;
+use App\Models\IntegrationConfig;
+use App\Models\IntegrationLog;
+use App\Models\IntegrationOutbox;
+use App\Models\IntegrationSuggestion;
 use App\Models\NotificationDigestItem;
 use App\Models\NotificationLog;
 use App\Models\NotificationPreference;
@@ -68,6 +73,11 @@ class PolicyCoverageTest extends TestCase
         NotificationPreference::class,
         Translation::class, // Zugriff nur über die Quelle des Textes (Vorgang, Policy des Vorgangs)
         TranslationUsage::class,
+        IntegrationConfig::class, // nur über BizzifyService, Route je Berechtigung settings.*
+        ExternalReference::class,
+        IntegrationLog::class,
+        IntegrationSuggestion::class,
+        IntegrationOutbox::class,
         NotificationLog::class,
         NotificationDigestItem::class,
         WarrantyExtension::class, // Verlängerungen, Zugriff nur über die Garantie (WarrantyPolicy)

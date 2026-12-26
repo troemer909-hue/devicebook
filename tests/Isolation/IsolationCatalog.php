@@ -21,6 +21,7 @@ use Tests\Feature\Documents\DocumentTest;
 use Tests\Feature\Exports\ExportTest;
 use Tests\Feature\Exports\ReportCenterTest;
 use Tests\Feature\Imports\ImportTest;
+use Tests\Feature\Integrations\BizzifyTest;
 use Tests\Feature\Maintenance\CalendarTest;
 use Tests\Feature\Maintenance\InspectionTest;
 use Tests\Feature\Maintenance\InstrumentTest;
@@ -186,6 +187,18 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
+            'GET api/v1/integrations/bizzify' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_nur_eastcon_mandant_und_ohne_bizzify_nutzbar'],
+            'PUT api/v1/integrations/bizzify' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_nur_eastcon_mandant_und_ohne_bizzify_nutzbar'],
+            'GET api/v1/integrations/bizzify/contacts' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_kontaktabgleich_und_verknuepfung'],
+            'POST api/v1/integrations/bizzify/matches' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_kontaktabgleich_und_verknuepfung'],
+            'PUT api/v1/integrations/bizzify/links' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_kontaktabgleich_und_verknuepfung'],
+            'DELETE api/v1/integrations/bizzify/links' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_kontaktabgleich_und_verknuepfung'],
+            'GET api/v1/integrations/bizzify/suggestions' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_importvorschlaege_nur_nach_bestaetigung'],
+            'POST api/v1/integrations/bizzify/pull' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_importvorschlaege_nur_nach_bestaetigung'],
+            'POST api/v1/integrations/bizzify/suggestions/accept' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_importvorschlaege_nur_nach_bestaetigung'],
+            'POST api/v1/integrations/bizzify/suggestions/dismiss' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_importvorschlaege_nur_nach_bestaetigung'],
+            'GET api/v1/integrations/bizzify/outbox' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_rueckmeldung_mit_wiederholung_und_ohne_personendaten'],
+            'POST api/v1/integrations/bizzify/outbox/retry' => ['type' => 'self', 'test' => BizzifyTest::class.'::test_rueckmeldung_mit_wiederholung_und_ohne_personendaten'],
             'POST api/v1/translations' => ['type' => 'self', 'test' => TranslationTest::class.'::test_nur_auf_anforderung_mit_zwischenspeicher_und_ohne_fremde_texte'],
             'GET api/v1/settings/ai-translation' => ['type' => 'self', 'test' => TranslationTest::class.'::test_aktivierung_braucht_lizenz_freigabe_und_zustimmung'],
             'PUT api/v1/settings/ai-translation' => ['type' => 'self', 'test' => TranslationTest::class.'::test_aktivierung_braucht_lizenz_freigabe_und_zustimmung'],

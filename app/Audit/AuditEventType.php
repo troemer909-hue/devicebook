@@ -53,6 +53,10 @@ enum AuditEventType: string
     case AiTranslationConfigured = 'ai.translation_configured';
     case AiTranslationRequested = 'ai.translation_requested';
     case AiTranslationFailed = 'ai.translation_failed';
+    case IntegrationConfigured = 'integration.configured';
+    case IntegrationLinked = 'integration.linked';
+    case IntegrationUnlinked = 'integration.unlinked';
+    case IntegrationImported = 'integration.imported';
     case ExportCreated = 'export.created';
     case ExportDownloaded = 'export.downloaded';
     case StatusChanged = 'status.changed';

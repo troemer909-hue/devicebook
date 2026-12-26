@@ -15,6 +15,9 @@ use App\Documents\Scan\VirusScanner;
 use App\Events\CounterReadingRecorded;
 use App\Events\ServiceAppointmentChanged;
 use App\Events\ServiceRequestChanged;
+use App\Integrations\Bizzify\BizzifyClient;
+use App\Integrations\Bizzify\BizzifyService;
+use App\Integrations\Bizzify\HttpBizzifyClient;
 use App\Maintenance\MaintenanceManager;
 use App\Models\Appointment;
 use App\Models\Brand;
@@ -132,6 +135,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(BizzifyClient::class, HttpBizzifyClient::class);
         $this->app->bind(TranslationProvider::class, fn () => match (config('ai.translation.provider')) {
             default => new AnthropicProvider,
         });
@@ -213,6 +217,17 @@ class AppServiceProvider extends ServiceProvider
                 app(ServiceNotifier::class)->request($e);
             } catch (\Throwable $x) {
                 report($x);
+            }
+        });
+        // Bizzify (DB-098): abgeschlossener Serviceeinsatz → Rückmeldung vormerken (nur Eastcon-Mandant, nur wenn aktiviert)
+        Event::listen(ServiceRequestChanged::class, function (ServiceRequestChanged $e) {
+            if ($e->change === 'status' && $e->status === 'completed') {
+                try {
+                    $r = ServiceRequest::query()->find($e->serviceRequestId);
+                    $r && app(BizzifyService::class)->queueFeedback($r);
+                } catch (\Throwable $x) {
+                    report($x);
+                }
             }
         });
         Event::listen(ServiceAppointmentChanged::class, function (ServiceAppointmentChanged $e) {

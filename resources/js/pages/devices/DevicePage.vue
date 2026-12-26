@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WarrantiesPanel from '../warranties/WarrantiesPanel.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
@@ -53,8 +54,8 @@ const canHandover = computed(() => auth.can('devices.handover') && !device.value
 const handingOver = ref(false);
 const canDecommission = computed(() => auth.can('devices.decommission') && !device.value?.decommissioned_on);
 
-const TABS = ['overview', 'master', 'technical', 'components', 'documents', 'history', 'installation'];
-const tabs = computed(() => TABS.map((id) => ({ id, label: t(`devices.tabs.${id}`) })));
+const TABS = computed(() => ['overview', 'master', 'technical', 'components', 'documents', ...(auth.can('warranties.view') ? ['warranty'] : []), 'history', 'installation']);
+const tabs = computed(() => TABS.value.map((id) => ({ id, label: t(`devices.tabs.${id}`) })));
 
 const master = reactive({ name: '', serial_number: '', inventory_number: '', purchased_on: '', commissioned_on: '', site_id: '', room_id: '', department_id: '' });
 const values = ref<FieldValues>({});
@@ -250,6 +251,7 @@ const shown = (f: FieldDef) => {
                 </div>
             </div>
 
+            <div v-else-if="tab === 'warranty'" class="mt-4" role="tabpanel" data-test="panel-warranty"><WarrantiesPanel :device-id="device.id" /></div>
             <form v-else-if="tab === 'master'" novalidate class="mt-4 flex max-w-xl flex-col gap-4" role="tabpanel" data-test="panel-master" @submit.prevent="saveMaster">
                 <UiInput v-model="master.name" :label="t('devices.colName')" :disabled="!editable" :error="err('name')" data-test="name" />
                 <UiInput v-model="master.serial_number" :label="t('devices.serialNumber')" :disabled="!editable" :error="err('serial_number')" data-test="serial" />

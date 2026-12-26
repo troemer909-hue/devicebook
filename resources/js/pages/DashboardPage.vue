@@ -94,8 +94,8 @@ const tiles = computed(() => {
         { key: 'blocked', to: devices({ operating_status: 'blocked' }), value: c.devices_blocked, tone: 'lock' as const },
         { key: 'fault', to: devices({ operating_status: 'fault' }), value: c.devices_fault, tone: 'over' as const },
         { key: 'appointments', to: { name: 'calendar' }, value: c.appointments, tone: 'svc' as const, hint: t('dashboard.nextDays', { n: summary.value?.appointment_days ?? 14 }) },
-        { key: 'serviceRequests', value: c.service_requests, tone: 'na' as const },
-        { key: 'warranties', value: c.warranties_expiring, tone: 'na' as const },
+        { key: 'serviceRequests', to: '/service', value: c.service_requests, tone: 'svc' as const },
+        { key: 'warranties', to: '/garantien', value: c.warranties_expiring, tone: 'soon' as const },
         ...(c.instruments_overdue !== undefined ? [{ key: 'instruments', value: (c.instruments_overdue ?? 0) + (c.instruments_soon ?? 0), tone: 'soon' as const, hint: t('dashboard.instrumentsOverdue', { n: c.instruments_overdue ?? 0 }) }] : []),
     ];
 });

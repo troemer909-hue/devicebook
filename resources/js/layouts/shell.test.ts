@@ -84,7 +84,7 @@ describe('App-Shell', () => {
 
     it('Hinweisleiste „Support-Zugriff aktiv“ nur bei aktivem Support-Zugriff', async () => {
         mockApi({ ...base });
-        expect((await mountAt('/')).w.find('[role=status]').exists()).toBe(false);
+        expect((await mountAt('/')).w.text()).not.toContain('Support-Zugriff aktiv');
         mockApi({ ...base, support_access: { until: '2026-12-31T12:00:00Z' } });
         expect((await mountAt('/')).w.text()).toContain('Support-Zugriff aktiv bis');
     });

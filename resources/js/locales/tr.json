@@ -19,7 +19,9 @@
     "audit": "Kayıt defteri",
     "support": "Destek erişimi",
     "tenants": "Kiracılar",
-    "scan": "QR tarama"
+    "scan": "QR tarama",
+    "portal": "Müşteri portalı",
+    "reports": "Raporlar"
   },
   "theme": {
     "dark": "Koyu",
@@ -664,7 +666,8 @@
       "components": "Bileşenler",
       "documents": "Belgeler",
       "history": "Geçmiş",
-      "installation": "Kurulum ve eğitim"
+      "installation": "Kurulum ve eğitim",
+      "warranty": "Garanti"
     },
     "tabSoon": "Bu alan sonraki sürümlerde eklenecek.",
     "location": "Konum",
@@ -1039,5 +1042,192 @@
     "moveNote": "Randevuyu değiştirmek süreyi kaydırmaz. Vade tarihi kalır: {due}.",
     "moveInvalid": "Randevu geçersiz.",
     "moved": "Randevu değiştirildi"
+  },
+  "pwa": {
+    "updateReady": "Yeni bir sürüm mevcut.",
+    "reload": "Şimdi güncelle"
+  },
+  "notif": {
+    "bell": "Bildirimler",
+    "title": "Bildirimler",
+    "newAnnounce": "{n} okunmamış bildirim",
+    "readAll": "Tümünü okundu say",
+    "empty": "Bildirim yok.",
+    "settings": "Ayarlar",
+    "settingsTitle": "Bildirim ayarları",
+    "settingsSubtitle": "Her kategori için nasıl bilgilendirileceğinizi seçin.",
+    "loadFailed": "Ayarlar yüklenemedi.",
+    "saveFailed": "Kaydedilemedi.",
+    "frequency": "E-posta",
+    "immediate": "Hemen",
+    "daily": "Günlük özet",
+    "channels": {
+      "in_app": "Uygulamada",
+      "email": "E-posta ile"
+    },
+    "categories": {
+      "deadline": "Süreler",
+      "service": "Servis",
+      "appointment": "Randevular",
+      "system": "Sistem"
+    }
+  },
+  "ai": {
+    "translate": "Çevir",
+    "showOriginal": "Orijinali göster",
+    "showTranslation": "Çeviriyi göster",
+    "machineLabel": "makine çevirisi",
+    "originalAuthoritative": "Orijinal esastır",
+    "noticeTitle": "Yapay zekâ çevirisi bildirimi",
+    "noticeFallback": "Metin çeviri için bir yapay zekâ hizmetine gönderilir.",
+    "confirm": "Anladım, çevir",
+    "quota": "Çeviri kotası doldu.",
+    "unavailable": "Çeviri şu anda kullanılamıyor."
+  },
+  "svc": {
+    "title": "Servis talepleri",
+    "subtitle": "Arızaları ve talepleri takip edin.",
+    "new": "Arıza bildir",
+    "newTitle": "Arıza bildir",
+    "newSubtitle": "Sorunu kısaca açıklayın. Taslağınız bu cihazda saklanır.",
+    "device": "Cihaz",
+    "fieldTitle": "Kısa açıklama",
+    "fieldDescription": "Arıza açıklaması",
+    "priority": "Öncelik",
+    "photos": "Fotoğraflar",
+    "patientNotice": "Metin veya fotoğraflarda hasta verisi ya da kişisel bilgi göndermeyin.",
+    "submit": "Gönder",
+    "created": "Talep gönderildi.",
+    "createdPartial": "Talep gönderildi, ancak şu fotoğraflar eksik: {names}",
+    "createFailed": "Talep gönderilemedi. Taslağınız korunur.",
+    "loadFailed": "Veriler yüklenemedi.",
+    "all": "Tümü",
+    "status": "Durum",
+    "empty": "Servis talebi yok",
+    "emptyText": "Seçiminize uyan talep yok.",
+    "openDevice": "Cihaz dosyasını aç",
+    "moveTo": "Yeni durum",
+    "reason": "Gerekçe",
+    "move": "Durumu değiştir",
+    "moved": "Durum değiştirildi.",
+    "messages": "Mesajlar",
+    "reply": "Yanıt",
+    "send": "Gönder",
+    "replied": "Mesaj gönderildi.",
+    "visibility": "Görünürlük",
+    "forCustomer": "Müşteriye görünür",
+    "internal": "Dahili",
+    "history": "Geçmiş",
+    "linkedTasks": "Bağlı bakım ve denetimler",
+    "appointments": "Randevular",
+    "attachments": "{n} ek",
+    "priorities": {
+      "low": "Düşük",
+      "normal": "Normal",
+      "high": "Yüksek",
+      "urgent": "Acil"
+    },
+    "statuses": {
+      "new": "Yeni",
+      "in_review": "İncelemede",
+      "scheduled": "Planlandı",
+      "in_progress": "İşlemde",
+      "waiting_customer": "Müşteri bekleniyor",
+      "waiting_parts": "Parça bekleniyor",
+      "completed": "Tamamlandı",
+      "closed": "Kapatıldı",
+      "rejected": "Reddedildi"
+    }
+  },
+  "warr": {
+    "title": "Garantiler",
+    "subtitle": "Garanti süreleri, uzatmalar ve talepler.",
+    "new": "Garanti ekle",
+    "empty": "Kayıtlı garanti yok.",
+    "loadFailed": "Garantiler yüklenemedi.",
+    "saveFailed": "Kaydedilemedi.",
+    "details": "Ayrıntılar",
+    "extensions": "Uzatmalar",
+    "claims": "Garanti talepleri",
+    "extend": "Uzat",
+    "claim": "Talep kaydet",
+    "newEnd": "Yeni bitiş tarihi",
+    "reason": "Gerekçe",
+    "reportedOn": "Bildirim tarihi",
+    "description": "Açıklama",
+    "provider": "Garanti veren",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "daysRemaining": "{n} gün kaldı",
+    "status": {
+      "ok": "Geçerli",
+      "soon": "Yakında bitiyor",
+      "overdue": "Süresi doldu",
+      "na": "Bilinmiyor"
+    },
+    "claimStatus": {
+      "open": "Açık",
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "closed": "Kapatıldı"
+    }
+  },
+  "rep": {
+    "title": "Raporlar",
+    "subtitle": "Raporları isteyin ve indirin.",
+    "type": "Rapor türü",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "deviceId": "Cihaz kimliği",
+    "start": "Rapor oluştur",
+    "started": "Rapor oluşturuluyor.",
+    "startFailed": "Rapor başlatılamadı.",
+    "history": "Geçmiş",
+    "empty": "Henüz rapor yok.",
+    "loadFailed": "Raporlar yüklenemedi.",
+    "failed": "Başarısız",
+    "download": "İndir",
+    "downloadFailed": "İndirilemedi.",
+    "types": {
+      "inventory": "Cihaz listesi",
+      "devices": "Cihaz dışa aktarımı",
+      "deadlines": "Süreler",
+      "service": "Servis",
+      "warranties": "Garantiler",
+      "device_file": "Cihaz dosyası (ZIP)"
+    },
+    "statuses": {
+      "pending": "Bekliyor",
+      "running": "Çalışıyor",
+      "done": "Hazır",
+      "failed": "Başarısız"
+    }
+  },
+  "set": {
+    "title": "Ayarlar",
+    "subtitle": "Kiracı ayarlarınız.",
+    "loadFailed": "Ayarlar yüklenemedi.",
+    "notifications": "Bildirimler",
+    "notificationsLink": "Bildirimlerinizi ayarlayın",
+    "ai": "Yapay zekâ çevirisi",
+    "aiNotLicensed": "Yapay zekâ çevirisi lisansınıza dahil değil.",
+    "aiNotApproved": "Yapay zekâ çevirisi henüz onaylanmadı (veri koruma).",
+    "aiConsent": "Bildirimi okudum ve kabul ediyorum.",
+    "aiQuota": "Bu ay kullanım: {quota} karakterden {used}",
+    "aiEnable": "Yapay zekâ çevirisini etkinleştir",
+    "bizzify": "Bizzify",
+    "bizzifyHint": "Kişi ve seri numarası eşleştirmesi; DeviceBook onsuz da çalışır.",
+    "bizzifyEnable": "Bizzify bağlantısını etkinleştir"
+  },
+  "portal": {
+    "title": "Müşteri portalı",
+    "subtitle": "Cihazlarınız ve talepleriniz.",
+    "reportFault": "Arıza bildir",
+    "myRequests": "Taleplerim",
+    "export": "Verilerimi dışa aktar",
+    "exportStarted": "Dışa aktarım hazırlanıyor, Raporlar bölümüne bakın.",
+    "reports": "Raporlar",
+    "noDevices": "Cihaz yok.",
+    "loadFailed": "Cihazlar yüklenemedi."
   }
 }

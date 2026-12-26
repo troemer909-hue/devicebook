@@ -19,7 +19,9 @@
     "audit": "Audit log",
     "support": "Support access",
     "tenants": "Tenants",
-    "scan": "QR scan"
+    "scan": "QR scan",
+    "portal": "Customer portal",
+    "reports": "Reports"
   },
   "theme": {
     "dark": "Dark",
@@ -664,7 +666,8 @@
       "components": "Components",
       "documents": "Documents",
       "history": "History",
-      "installation": "Installation and training"
+      "installation": "Installation and training",
+      "warranty": "Warranty"
     },
     "tabSoon": "This area follows in an upcoming release.",
     "location": "Location",
@@ -1039,5 +1042,192 @@
     "moveNote": "Changing the appointment does not move the deadline. Due date stays: {due}.",
     "moveInvalid": "The appointment is invalid.",
     "moved": "Appointment changed"
+  },
+  "pwa": {
+    "updateReady": "A new version is available.",
+    "reload": "Update now"
+  },
+  "notif": {
+    "bell": "Notifications",
+    "title": "Notifications",
+    "newAnnounce": "{n} unread notifications",
+    "readAll": "Mark all read",
+    "empty": "No notifications.",
+    "settings": "Settings",
+    "settingsTitle": "Notification settings",
+    "settingsSubtitle": "Choose per category how you are informed.",
+    "loadFailed": "Settings could not be loaded.",
+    "saveFailed": "Saving failed.",
+    "frequency": "E-mail",
+    "immediate": "Immediately",
+    "daily": "Daily digest",
+    "channels": {
+      "in_app": "In the app",
+      "email": "By e-mail"
+    },
+    "categories": {
+      "deadline": "Deadlines",
+      "service": "Service",
+      "appointment": "Appointments",
+      "system": "System"
+    }
+  },
+  "ai": {
+    "translate": "Translate",
+    "showOriginal": "Show original",
+    "showTranslation": "Show translation",
+    "machineLabel": "machine translated",
+    "originalAuthoritative": "Original is authoritative",
+    "noticeTitle": "Notice on AI translation",
+    "noticeFallback": "The text is sent to an AI service for translation.",
+    "confirm": "Understood, translate",
+    "quota": "The translation quota is used up.",
+    "unavailable": "Translation is currently unavailable."
+  },
+  "svc": {
+    "title": "Service requests",
+    "subtitle": "Track faults and requests.",
+    "new": "Report a fault",
+    "newTitle": "Report a fault",
+    "newSubtitle": "Describe the problem briefly. Your draft stays saved on this device.",
+    "device": "Device",
+    "fieldTitle": "Short description",
+    "fieldDescription": "Error description",
+    "priority": "Priority",
+    "photos": "Photos",
+    "patientNotice": "Please do not submit patient data or personal information in text or photos.",
+    "submit": "Submit",
+    "created": "Request sent.",
+    "createdPartial": "Request sent, but these photos are missing: {names}",
+    "createFailed": "The request could not be sent. Your draft is kept.",
+    "loadFailed": "Data could not be loaded.",
+    "all": "All",
+    "status": "Status",
+    "empty": "No service requests",
+    "emptyText": "There are no requests matching your selection.",
+    "openDevice": "Open device file",
+    "moveTo": "New status",
+    "reason": "Reason",
+    "move": "Change status",
+    "moved": "Status changed.",
+    "messages": "Messages",
+    "reply": "Reply",
+    "send": "Send",
+    "replied": "Message sent.",
+    "visibility": "Visibility",
+    "forCustomer": "Visible to customer",
+    "internal": "Internal",
+    "history": "History",
+    "linkedTasks": "Linked maintenance and inspections",
+    "appointments": "Appointments",
+    "attachments": "{n} attachments",
+    "priorities": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "statuses": {
+      "new": "New",
+      "in_review": "In review",
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "waiting_customer": "Waiting for customer",
+      "waiting_parts": "Waiting for parts",
+      "completed": "Completed",
+      "closed": "Closed",
+      "rejected": "Rejected"
+    }
+  },
+  "warr": {
+    "title": "Warranties",
+    "subtitle": "Warranty periods, extensions and claims.",
+    "new": "Add warranty",
+    "empty": "No warranties recorded.",
+    "loadFailed": "Warranties could not be loaded.",
+    "saveFailed": "Saving failed.",
+    "details": "Details",
+    "extensions": "Extensions",
+    "claims": "Claims",
+    "extend": "Extend",
+    "claim": "Document a claim",
+    "newEnd": "New end date",
+    "reason": "Reason",
+    "reportedOn": "Reported on",
+    "description": "Description",
+    "provider": "Provider",
+    "start": "Start",
+    "end": "End",
+    "daysRemaining": "{n} days left",
+    "status": {
+      "ok": "Valid",
+      "soon": "Expiring soon",
+      "overdue": "Expired",
+      "na": "Unknown"
+    },
+    "claimStatus": {
+      "open": "Open",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "closed": "Closed"
+    }
+  },
+  "rep": {
+    "title": "Reports",
+    "subtitle": "Request and download reports.",
+    "type": "Report type",
+    "from": "From",
+    "to": "To",
+    "deviceId": "Device ID",
+    "start": "Create report",
+    "started": "Report is being created.",
+    "startFailed": "The report could not be started.",
+    "history": "History",
+    "empty": "No reports yet.",
+    "loadFailed": "Reports could not be loaded.",
+    "failed": "Failed",
+    "download": "Download",
+    "downloadFailed": "Download not possible.",
+    "types": {
+      "inventory": "Device list",
+      "devices": "Device export",
+      "deadlines": "Deadlines",
+      "service": "Service",
+      "warranties": "Warranties",
+      "device_file": "Device file (ZIP)"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed"
+    }
+  },
+  "set": {
+    "title": "Settings",
+    "subtitle": "Settings of your tenant.",
+    "loadFailed": "Settings could not be loaded.",
+    "notifications": "Notifications",
+    "notificationsLink": "Set up your notifications",
+    "ai": "AI translation",
+    "aiNotLicensed": "AI translation is not part of your license.",
+    "aiNotApproved": "AI translation is not yet approved (data protection).",
+    "aiConsent": "I have read the notice and agree.",
+    "aiQuota": "Usage this month: {used} of {quota} characters",
+    "aiEnable": "Enable AI translation",
+    "bizzify": "Bizzify",
+    "bizzifyHint": "Matching of contacts and serial numbers; DeviceBook works without it as well.",
+    "bizzifyEnable": "Enable Bizzify connection"
+  },
+  "portal": {
+    "title": "Customer portal",
+    "subtitle": "Your devices and requests at a glance.",
+    "reportFault": "Report a fault",
+    "myRequests": "My requests",
+    "export": "Export my data",
+    "exportStarted": "Export is being created, see Reports.",
+    "reports": "Reports",
+    "noDevices": "No devices.",
+    "loadFailed": "Devices could not be loaded."
   }
 }

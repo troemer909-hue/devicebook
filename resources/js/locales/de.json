@@ -19,7 +19,9 @@
     "audit": "Protokoll",
     "support": "Support-Zugriff",
     "tenants": "Mandanten",
-    "scan": "QR-Scan"
+    "scan": "QR-Scan",
+    "portal": "Kundenportal",
+    "reports": "Berichte"
   },
   "theme": {
     "dark": "Dunkel",
@@ -664,7 +666,8 @@
       "components": "Komponenten",
       "documents": "Dokumente",
       "history": "Verlauf",
-      "installation": "Installation und Einweisung"
+      "installation": "Installation und Einweisung",
+      "warranty": "Garantie"
     },
     "tabSoon": "Dieser Bereich folgt in einer der nächsten Ausbaustufen.",
     "location": "Standort",
@@ -1039,5 +1042,192 @@
     "moveNote": "Das Ändern des Termins verschiebt die Frist nicht. Fälligkeit bleibt: {due}.",
     "moveInvalid": "Der Termin ist ungültig.",
     "moved": "Termin geändert"
+  },
+  "pwa": {
+    "updateReady": "Eine neue Version ist verfügbar.",
+    "reload": "Jetzt aktualisieren"
+  },
+  "notif": {
+    "bell": "Benachrichtigungen",
+    "title": "Benachrichtigungen",
+    "newAnnounce": "{n} ungelesene Benachrichtigungen",
+    "readAll": "Alle gelesen",
+    "empty": "Keine Benachrichtigungen.",
+    "settings": "Einstellungen",
+    "settingsTitle": "Benachrichtigungen einstellen",
+    "settingsSubtitle": "Legen Sie je Kategorie fest, wie Sie informiert werden.",
+    "loadFailed": "Einstellungen konnten nicht geladen werden.",
+    "saveFailed": "Speichern fehlgeschlagen.",
+    "frequency": "E-Mail",
+    "immediate": "Sofort",
+    "daily": "Täglich gesammelt",
+    "channels": {
+      "in_app": "In der Anwendung",
+      "email": "Per E-Mail"
+    },
+    "categories": {
+      "deadline": "Fristen",
+      "service": "Service",
+      "appointment": "Termine",
+      "system": "System"
+    }
+  },
+  "ai": {
+    "translate": "Übersetzen",
+    "showOriginal": "Original anzeigen",
+    "showTranslation": "Übersetzung anzeigen",
+    "machineLabel": "maschinell übersetzt",
+    "originalAuthoritative": "Original maßgeblich",
+    "noticeTitle": "Hinweis zur KI-Übersetzung",
+    "noticeFallback": "Der Text wird zur Übersetzung an einen KI-Dienst übermittelt.",
+    "confirm": "Verstanden, übersetzen",
+    "quota": "Das Übersetzungskontingent ist aufgebraucht.",
+    "unavailable": "Die Übersetzung ist gerade nicht verfügbar."
+  },
+  "svc": {
+    "title": "Serviceanfragen",
+    "subtitle": "Störungen und Anfragen verfolgen.",
+    "new": "Störung melden",
+    "newTitle": "Störung melden",
+    "newSubtitle": "Beschreiben Sie das Problem kurz. Ihr Entwurf bleibt auf diesem Gerät gespeichert.",
+    "device": "Gerät",
+    "fieldTitle": "Kurzbeschreibung",
+    "fieldDescription": "Fehlerbeschreibung",
+    "priority": "Priorität",
+    "photos": "Fotos",
+    "patientNotice": "Bitte keine Patientendaten oder personenbezogenen Angaben in Text oder Fotos übermitteln.",
+    "submit": "Absenden",
+    "created": "Anfrage gesendet.",
+    "createdPartial": "Anfrage gesendet, aber diese Fotos fehlen: {names}",
+    "createFailed": "Die Anfrage konnte nicht gesendet werden. Ihr Entwurf bleibt erhalten.",
+    "loadFailed": "Daten konnten nicht geladen werden.",
+    "all": "Alle",
+    "status": "Status",
+    "empty": "Keine Serviceanfragen",
+    "emptyText": "Es liegen keine Anfragen vor, die zu Ihrer Auswahl passen.",
+    "openDevice": "Geräteakte öffnen",
+    "moveTo": "Neuer Status",
+    "reason": "Begründung",
+    "move": "Status ändern",
+    "moved": "Status geändert.",
+    "messages": "Nachrichten",
+    "reply": "Antwort",
+    "send": "Senden",
+    "replied": "Nachricht gesendet.",
+    "visibility": "Sichtbarkeit",
+    "forCustomer": "Für Kunden sichtbar",
+    "internal": "Intern",
+    "history": "Verlauf",
+    "linkedTasks": "Verknüpfte Wartungen und Prüfungen",
+    "appointments": "Termine",
+    "attachments": "{n} Anhänge",
+    "priorities": {
+      "low": "Niedrig",
+      "normal": "Normal",
+      "high": "Hoch",
+      "urgent": "Dringend"
+    },
+    "statuses": {
+      "new": "Neu",
+      "in_review": "In Prüfung",
+      "scheduled": "Terminiert",
+      "in_progress": "In Bearbeitung",
+      "waiting_customer": "Rückfrage an Kunden",
+      "waiting_parts": "Wartet auf Teile",
+      "completed": "Erledigt",
+      "closed": "Geschlossen",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "warr": {
+    "title": "Garantien",
+    "subtitle": "Garantiezeiträume, Verlängerungen und Garantiefälle.",
+    "new": "Garantie anlegen",
+    "empty": "Keine Garantien erfasst.",
+    "loadFailed": "Garantien konnten nicht geladen werden.",
+    "saveFailed": "Speichern fehlgeschlagen.",
+    "details": "Details",
+    "extensions": "Verlängerungen",
+    "claims": "Garantiefälle",
+    "extend": "Verlängern",
+    "claim": "Garantiefall dokumentieren",
+    "newEnd": "Neues Ende",
+    "reason": "Grund",
+    "reportedOn": "Gemeldet am",
+    "description": "Beschreibung",
+    "provider": "Garantiegeber",
+    "start": "Beginn",
+    "end": "Ende",
+    "daysRemaining": "noch {n} Tage",
+    "status": {
+      "ok": "Gültig",
+      "soon": "Läuft bald ab",
+      "overdue": "Abgelaufen",
+      "na": "Unbekannt"
+    },
+    "claimStatus": {
+      "open": "Offen",
+      "accepted": "Anerkannt",
+      "rejected": "Abgelehnt",
+      "closed": "Abgeschlossen"
+    }
+  },
+  "rep": {
+    "title": "Berichte",
+    "subtitle": "Berichte anfordern und herunterladen.",
+    "type": "Berichtsart",
+    "from": "Von",
+    "to": "Bis",
+    "deviceId": "Gerätekennung",
+    "start": "Bericht erstellen",
+    "started": "Bericht wird erstellt.",
+    "startFailed": "Der Bericht konnte nicht gestartet werden.",
+    "history": "Verlauf",
+    "empty": "Noch keine Berichte.",
+    "loadFailed": "Berichte konnten nicht geladen werden.",
+    "failed": "Fehlgeschlagen",
+    "download": "Herunterladen",
+    "downloadFailed": "Download nicht möglich.",
+    "types": {
+      "inventory": "Geräteliste",
+      "devices": "Geräteexport",
+      "deadlines": "Fristen",
+      "service": "Service",
+      "warranties": "Garantien",
+      "device_file": "Geräteakte (ZIP)"
+    },
+    "statuses": {
+      "pending": "Wartet",
+      "running": "Läuft",
+      "done": "Fertig",
+      "failed": "Fehlgeschlagen"
+    }
+  },
+  "set": {
+    "title": "Einstellungen",
+    "subtitle": "Einstellungen Ihres Mandanten.",
+    "loadFailed": "Einstellungen konnten nicht geladen werden.",
+    "notifications": "Benachrichtigungen",
+    "notificationsLink": "Eigene Benachrichtigungen einstellen",
+    "ai": "KI-Übersetzung",
+    "aiNotLicensed": "Die KI-Übersetzung ist in Ihrer Lizenz nicht enthalten.",
+    "aiNotApproved": "Die KI-Übersetzung ist noch nicht freigegeben (Datenschutz).",
+    "aiConsent": "Ich habe den Hinweis gelesen und stimme zu.",
+    "aiQuota": "Verbrauch diesen Monat: {used} von {quota} Zeichen",
+    "aiEnable": "KI-Übersetzung aktivieren",
+    "bizzify": "Bizzify",
+    "bizzifyHint": "Abgleich von Kontakten und Seriennummern; DeviceBook funktioniert auch ohne.",
+    "bizzifyEnable": "Bizzify-Anbindung aktivieren"
+  },
+  "portal": {
+    "title": "Kundenportal",
+    "subtitle": "Ihre Geräte und Anfragen auf einen Blick.",
+    "reportFault": "Störung melden",
+    "myRequests": "Meine Anfragen",
+    "export": "Meine Daten exportieren",
+    "exportStarted": "Export wird erstellt, siehe Berichte.",
+    "reports": "Berichte",
+    "noDevices": "Keine Geräte vorhanden.",
+    "loadFailed": "Geräte konnten nicht geladen werden."
   }
 }

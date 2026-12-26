@@ -8,6 +8,8 @@ import { useAuthStore } from '../stores/auth';
 import { useOrganizationStore } from '../stores/organizations';
 import { useThemeStore } from '../stores/theme';
 import CustomerSwitcher from '../components/app/CustomerSwitcher.vue';
+import UpdateHint from '../components/app/UpdateHint.vue';
+import NotificationBell from '../components/app/NotificationBell.vue';
 import SupportBanner from '../components/app/SupportBanner.vue';
 import UiToaster from '../components/ui/UiToaster.vue';
 
@@ -52,6 +54,7 @@ async function signOut() {
             <div class="min-w-0 flex-[999_1_560px] px-8 py-6">
                 <header class="mb-6 flex flex-wrap items-center justify-end gap-2">
                     <CustomerSwitcher />
+                    <NotificationBell v-if="auth.user" />
                     <select
                         :value="locale"
                         class="min-h-11 rounded-lg border px-3 text-sm"
@@ -83,6 +86,7 @@ async function signOut() {
                     <slot />
                 </main>
                 <UiToaster />
+                <UpdateHint />
             </div>
         </div>
     </div>

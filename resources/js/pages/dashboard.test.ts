@@ -94,7 +94,8 @@ describe('Dashboard', () => {
         expect(href('blocked')).toBe('/geraete?operating_status=blocked');
         expect(href('overdue')).toBe('/geraete?deadline_status=overdue');
         expect(href('appointments')).toBe('/wartungen');
-        expect(w.find('[data-test=tile-serviceRequests] a').exists()).toBe(false);
+        expect(href('serviceRequests')).toBe('/service');
+        expect(href('warranties')).toBe('/garantien');
         await set('[data-test=filter-site] select', 's1');
         await set('[data-test=filter-status] select', 'fault');
         expect(href('soon')).toBe('/geraete?site_id=s1&operating_status=fault&deadline_status=soon');

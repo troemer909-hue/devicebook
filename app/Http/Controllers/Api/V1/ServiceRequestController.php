@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Service\ServiceAssignRequest;
 use App\Http\Requests\Service\ServiceAttachmentReportRequest;
 use App\Http\Requests\Service\ServiceAttachmentRequest;
+use App\Http\Requests\Service\ServiceLinkTaskRequest;
 use App\Http\Requests\Service\ServiceReopenRequest;
 use App\Http\Requests\Service\ServiceReplyRequest;
 use App\Http\Requests\Service\ServiceRequestCreateRequest;
@@ -100,6 +101,14 @@ class ServiceRequestController extends Controller
         $a = $attachments->report($request->user(), $serviceAttachment, $request->validated('reason'));
 
         return response()->json(['data' => ['id' => $a->id, 'reported' => $a->reported]]);
+    }
+
+    public function linkTask(ServiceLinkTaskRequest $request, ServiceRequest $serviceRequest, ServiceRequestManager $service): JsonResponse
+    {
+        $this->authorize('work', $serviceRequest);
+        $task = $service->linkTask($request->user(), $serviceRequest, $request->validated('task_id'));
+
+        return response()->json(['data' => ['id' => $task->id, 'kind' => $task->kind, 'title' => $task->title]], 201);
     }
 
     public function documentWork(WorkOrderRequest $request, ServiceRequest $serviceRequest, ServiceRequestManager $service): JsonResponse

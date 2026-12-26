@@ -5,6 +5,7 @@ namespace App\Service;
 use App\Audit\AuditEventType;
 use App\Audit\AuditLogger;
 use App\Models\Device;
+use App\Models\MaintenanceTask;
 use App\Models\ServiceCounter;
 use App\Models\ServiceMessage;
 use App\Models\ServiceRequest;
@@ -208,6 +209,22 @@ class ServiceRequestManager
         $this->audit->record(AuditEventType::ServiceWorkDocumented, $request, ['work_order' => $order->id], $user);
 
         return $order;
+    }
+
+    /** Eine abgeschlossene Wartung oder Prüfung desselben Geräts mit dem Vorgang verknüpfen; sie erscheint dann im Abschlussbericht. */
+    public function linkTask(User $user, ServiceRequest $request, string $taskId): MaintenanceTask
+    {
+        if (in_array($request->status, ['completed', 'cancelled'], true)) {
+            throw ValidationException::withMessages(['status' => __('service.closed')]);
+        }
+        $task = MaintenanceTask::query()->where('device_id', $request->device_id)->where('status', 'done')->find($taskId);
+        if (! $task) {
+            throw ValidationException::withMessages(['task_id' => __('service.task_unknown')]);
+        }
+        $task->forceFill(['service_request_id' => $request->id])->save();
+        $this->audit->record(AuditEventType::ServiceWorkDocumented, $request, ['linked_task' => $task->id], $user);
+
+        return $task;
     }
 
     private function log(ServiceRequest $request, ?string $from, string $to, ?string $reason, User $user): void

@@ -8,6 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Verknüpfung von Wartungs-/Prüfaufgaben mit einem Service-Vorgang (DB-083/085)
+        Schema::table('maintenance_tasks', function (Blueprint $table) {
+            $table->uuid('service_request_id')->nullable()->index();
+        });
+
         Schema::create('service_requests', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('tenant_id')->constrained('tenants')->restrictOnDelete();
@@ -99,6 +104,9 @@ return new class extends Migration
 
     public function down(): void
     {
+        Schema::table('maintenance_tasks', function (Blueprint $table) {
+            $table->dropColumn('service_request_id');
+        });
         foreach (['service_counters', 'work_orders', 'service_attachments', 'service_messages', 'service_status_changes', 'service_requests'] as $t) {
             Schema::dropIfExists($t);
         }

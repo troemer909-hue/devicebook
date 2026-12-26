@@ -180,6 +180,7 @@ final class IsolationCatalog
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['type' => 'probe'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['type' => 'probe'],
+            'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/reopen' => ['type' => 'probe'],
             'POST api/v1/service-requests/{serviceRequest}/work-orders' => ['type' => 'probe'],
             'GET api/v1/calendar' => ['type' => 'list', 'test' => CalendarTest::class.'::test_kunden_und_mandantentrennung'],

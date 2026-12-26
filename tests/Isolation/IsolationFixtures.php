@@ -338,6 +338,17 @@ final class IsolationFixtures
     }
 
     /** Für die Freigabe-Probe muss das Gerät gesperrt sein; Anbauen und Tauschen brauchen eine weitere Komponente des Kunden. */
+    /** Für die Verknüpfung: eine abgeschlossene Wartung am Gerät des Vorgangs. */
+    private static function doneTaskFor(string $requestId): array
+    {
+        return app(TenantContext::class)->runAsSystem('isolation.fixture', function () use ($requestId) {
+            $r = ServiceRequest::query()->findOrFail($requestId);
+            $t = MaintenanceTask::query()->create(['tenant_id' => $r->tenant_id, 'organization_id' => $r->organization_id, 'device_id' => $r->device_id, 'title' => 'Fixture-Wartung', 'status' => 'done', 'kind' => 'maintenance', 'completed_on' => '2026-06-02']);
+
+            return ['task_id' => $t->id];
+        });
+    }
+
     /** Wiedereröffnung braucht einen abgeschlossenen, Arbeitsdokumentation einen laufenden Vorgang. */
     private static function closedRequest(string $id, string $status, array $payload): array
     {
@@ -433,6 +444,7 @@ final class IsolationFixtures
             'POST api/v1/service-requests/{serviceRequest}/transition' => ['status' => 'in_progress'],
             'POST api/v1/service-attachments/{serviceAttachment}/report' => ['reason' => 'Fixture-Meldung'],
             'POST api/v1/service-requests/{serviceRequest}/attachments' => ['__files' => ['file' => UploadedFile::fake()->image('probe.png', 20, 20)]],
+            'POST api/v1/service-requests/{serviceRequest}/linked-tasks' => self::doneTaskFor($ids['serviceRequest']),
             'POST api/v1/service-requests/{serviceRequest}/assign' => ['assignee_id' => null],
             'POST api/v1/service-requests/{serviceRequest}/reply' => ['body' => 'Fixture-Antwort'],
             'POST api/v1/devices/{device}/reports' => ['report_type' => 'device_sheet', 'locale' => 'de'],

@@ -12,4 +12,5 @@ return [
     'attachment_notice' => 'Bitte keine Patienten- oder Behandlungsdaten hochladen. Fotos nur vom Gerät.',
     'attachment_not_found' => 'Der Anhang wurde nicht gefunden.',
     'already_reported' => 'Der Anhang wurde bereits gemeldet.',
+    'task_unknown' => 'Die Aufgabe wurde nicht gefunden, gehört zu einem anderen Gerät oder ist nicht abgeschlossen.',
 ];

@@ -54,6 +54,9 @@ class ReportManager
         if ($device->id !== $expected->id) {
             throw ValidationException::withMessages(['subject_id' => __('reports.subject_unknown')]);
         }
+        if ($definition instanceof StoresReportLinks) {
+            $visibility = $definition->defaultVisibility();
+        }
         $hash = $definition->build($subject, $locale)->hash();
         $existing = Report::query()->where('report_type', $type)->where('subject_id', $subjectId)->where('locale', $locale)->where('input_hash', $hash)->where('status', 'done')->orderByDesc('created_at')->first();
         if ($existing) {
@@ -86,6 +89,9 @@ class ReportManager
             $bytes = $this->renderer->render($doc);
             $version = $this->store($user, $device, $report, $doc, $bytes);
             $report->update(['status' => 'done', 'input_hash' => $doc->hash(), 'pdf_sha256' => hash('sha256', $bytes), 'document_id' => $version->document_id, 'document_version_id' => $version->id, 'error' => null]);
+            if ($definition instanceof StoresReportLinks) {
+                $definition->stored($subject, $report->refresh());
+            }
             $this->audit->record(AuditEventType::ReportGenerated, $report, ['type' => $report->report_type, 'locale' => $report->locale, 'version' => $version->version_no], $user);
         } catch (Throwable $e) {
             $report->update(['status' => 'failed', 'error' => mb_substr($e->getMessage(), 0, 200)]);

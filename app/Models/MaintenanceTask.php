@@ -17,7 +17,7 @@ class MaintenanceTask extends Model
 
     protected $fillable = [
         'tenant_id', 'organization_id', 'device_id', 'maintenance_plan_id', 'rule_version_id', 'checklist_version_id', 'title', 'status', 'open_key', 'due_on', 'due_counter',
-        'planned_for', 'planned_note', 'assignee_id', 'completed_on', 'completed_by', 'counter_at_completion', 'kind', 'inspection_type_id', 'result', 'measurements', 'results', 'has_deviations', 'note',
+        'planned_for', 'planned_note', 'assignee_id', 'completed_on', 'completed_by', 'counter_at_completion', 'kind', 'inspection_type_id', 'result', 'measurements', 'results', 'has_deviations', 'note', 'service_request_id',
     ];
 
     protected array $auditExclude = ['results', 'measurements'];

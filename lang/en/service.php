@@ -12,4 +12,5 @@ return [
     'attachment_notice' => 'Please do not upload patient or treatment data. Photos of the device only.',
     'attachment_not_found' => 'The attachment was not found.',
     'already_reported' => 'The attachment has already been reported.',
+    'task_unknown' => 'The task was not found, belongs to another device or is not completed.',
 ];

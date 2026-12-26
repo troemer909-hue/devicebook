@@ -33,3 +33,10 @@ Abgeschlossene oder stornierte Vorgänge bleiben unverändert. Die Wiedereröffn
 - Hinweis zu Patienten- und Behandlungsdaten: `attachment_notice` in der Detailantwort (vier Sprachen).
 - Meldefunktion: `POST /service-attachments/{id}/report` (Begründung Pflicht) sperrt die Auslieferung sofort (Status „blocked“, HTTP 423); die Datei bleibt zur Klärung erhalten, das Ereignis steht im Audit-Log.
 - Offen: keine Benachrichtigung der Serviceleitung bei einer Meldung; Aufheben der Sperre nach Klärung ist nicht vorgesehen (neue Datei hochladen).
+
+## Abschlussbericht und verknüpfte Protokolle (DB-085)
+- `POST /service-requests/{id}/linked-tasks` verknüpft eine abgeschlossene Wartung oder Prüfung desselben Geräts mit dem Vorgang (Recht `service.work`, nur solange der Vorgang offen ist). Die Detailantwort nennt `linked_tasks`.
+- Protokolltyp `service_report` (über `POST /devices/{device}/reports`, wie die übrigen Protokolle): nur für **abgeschlossene** Vorgänge, deshalb unveränderlich. Inhalt: Kopfdaten, Anfrage, durchgeführte Arbeiten, verknüpfte Protokolle, Ergebnis, Hinweis ohne Rechtskonformitätsaussage; nie interne Nachrichten. In vier Sprachen, Sichtbarkeit immer „für Kunde“.
+- Nach der Erzeugung erscheint der Bericht als Anhang im Vorgang und in der Geräteakte (Dokumentenzentrum), und der Betreiber erhält eine Nachricht im Vorgang (Rückmeldung). Gleiche Eingabe ergibt denselben Bericht; die Rückmeldung entsteht nur einmal je Dokument.
+- Korrektur: Ein abgeschlossener Vorgang ändert sich nicht. Eine Korrektur läuft über die Wiedereröffnung als neuer Vorgang mit eigenem Bericht; Fassungen desselben Vorgangs entstehen nur bei anderer Sprache.
+- Offen: Der Bericht enthält keine Fotos aus dem Vorgang; die Rückmeldung ist eine Nachricht im Vorgang, keine E-Mail (Benachrichtigungen folgen mit DB-088/089).
